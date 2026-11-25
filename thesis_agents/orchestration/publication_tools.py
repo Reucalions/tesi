@@ -118,6 +118,13 @@ class PublicationTools:
     def resolve(self, name: str):
         from thesis_agents.tools.cti_mcp import CTIVulnerabilityTool
 
+        if name == "publish_candidate_strategies" and hasattr(
+            self.session, "publish_catalog_reviews"
+        ):
+            method = self.session.publish_catalog_reviews
+            schema = get_openai_tool_schema(method)
+            schema["function"]["name"] = name
+            return FunctionTool(method, openai_tool_schema=schema)
         if name == "publish_vulnerability_report" and isinstance(
             self.session.vulnerability_tool, CTIVulnerabilityTool
         ):

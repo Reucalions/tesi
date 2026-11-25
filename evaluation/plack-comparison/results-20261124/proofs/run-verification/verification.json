@@ -1,0 +1,1068 @@
+{
+  "status": "passed",
+  "observed_slots": 12,
+  "completed_runs": 11,
+  "results": {
+    "s01-tenant-a-deterministic-r1": {
+      "attempt": "s01-tenant-a-deterministic-r1-a1",
+      "slot": 1,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 1,
+      "slot_id": "s01-tenant-a-deterministic-r1",
+      "proof": {
+        "run_id": "run-3e15028761144de7b7e03ea176c7eaca",
+        "tenant_msp": "Org1MSP",
+        "llm_requests": 0,
+        "controller_id": "controller-bad3edb8c2994f28b248861dff92a28b",
+        "process_id": 63985,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s01-tenant-a-deterministic-r1-a1",
+        "tool_calls": 26,
+        "contexts": 8,
+        "preparation_origin": "tool_findings_with_operator_case_catalog",
+        "original_observed_facts_preserved": true,
+        "same_profiles_catalog_graphs_and_outcomes": true,
+        "comparisons": [
+          {
+            "cve_id": "CVE-2025-40923",
+            "selected_strategy_id": "S_PLACK_UPGRADE",
+            "validation": [
+              {
+                "strategy_id": "S_PLACK_UPGRADE",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              },
+              {
+                "strategy_id": "S_PLACK_SECURE_SID",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              }
+            ]
+          }
+        ],
+        "commit": {
+          "transaction_id": "a9dcb27256482aa050cd4171ec5c034586b70cb1540b842d3063636ed6f8a09d",
+          "block_number": "58",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_b1316a94f0d8bbdfec8c6499f6ff77ab0968365001228c5c85c9c3216c7d21f1",
+        "camel_reference_run_id": "run-a7733d6567f74da1a4628601b27bc017",
+        "action_execution": "not_performed",
+        "camel_reference_same_repetition": true
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s02-tenant-b-camel-r1": {
+      "attempt": "s02-tenant-b-camel-r1-a1",
+      "slot": 2,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 1,
+      "slot_id": "s02-tenant-b-camel-r1",
+      "proof": {
+        "run_id": "run-9e06213559cf49e5b52c3ad46a5a9bba",
+        "community_id": "community-0273b2683c064bd2864f8429094abb7e",
+        "process_id": 69415,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s02-tenant-b-camel-r1-a1",
+        "tenant_msp": "Org2MSP",
+        "agent_ids": [
+          "02d95bff-433c-40e0-9b4c-8af1a36a4fec",
+          "10cea40b-0d40-4bf6-b12b-19c6441523ec",
+          "1f6c36bc-b666-4c37-8113-fc0e10962e32",
+          "2d41bd8c-719f-435e-acd0-0562596ab739",
+          "3796cb17-37bb-448d-93dc-8dc0f1e8f8a1",
+          "49af6bc5-e017-4291-9bd7-0aff3fb38511",
+          "4ab4662f-4075-4b42-a63b-78880c47aa28",
+          "4dcefdba-c714-403d-abfe-7ce99eacb5ee",
+          "69189ac5-cc8b-437f-9ed0-f4d4ad392431",
+          "95daff91-83a0-4b1a-85d0-e6d22835f98c",
+          "a9708f84-dc0d-43b4-9df9-03daa16b1389",
+          "cc35c98a-54f4-4931-8c1a-78121c3f1795",
+          "d500a474-1ed8-47e4-b6a9-837a8a985962",
+          "de3b9c1e-6c50-4792-b400-332acb046b76",
+          "e561f600-d953-4710-a1ef-d30ad9c180c6",
+          "f623cc90-0c32-41f2-acbe-434481f6ea13"
+        ],
+        "audited_agent_count": 14,
+        "sdk_management_agents": {
+          "95daff91-83a0-4b1a-85d0-e6d22835f98c": "SDKTaskPlanner",
+          "f623cc90-0c32-41f2-acbe-434481f6ea13": "SDKCoordinator"
+        },
+        "memory_ids": [
+          "memory-00bc5de12066435288484d57850d52ee",
+          "memory-042303c4b3234f30a1c1131c3457986c",
+          "memory-153c445da8b44c32a98c50729e0803af",
+          "memory-24bd9ffa7465449a8f37c25ab3c9f718",
+          "memory-2b6aa83dbea1432ab87092329634de2e",
+          "memory-6391a2c69dfe4d1494749aaeadc5ba78",
+          "memory-6cbf63f07bf94db5b0053aa31fedeae3",
+          "memory-741e0b8ee0e848cda24cb12f672f05cc",
+          "memory-abb295cbfbf84b28a1fa8fc02076ddb2",
+          "memory-bb08ac8ca9c242cd86cc5c9bde28d85d",
+          "memory-ca1aade959184192a08e0e2b19771820",
+          "memory-dac7b97e3fd0455382068a5911f6fd44",
+          "memory-fb0065c900dc43529e35ddaa348c82b0",
+          "memory-fcb7bc046cd145df906677c54e86ba98"
+        ],
+        "llm_requests": 42,
+        "token_usage": {
+          "prompt_tokens": 475502,
+          "completion_tokens": 3044,
+          "total_tokens": 478546
+        },
+        "tool_calls": 27,
+        "contexts": 9,
+        "model_result_deliveries": 27,
+        "selected_strategy_id": "S_PLACK_SECURE_SID",
+        "commit": {
+          "transaction_id": "6287d30b9962e9f8cecbf06f63470f262603de90e0d602559e4820b1d3ac9f1d",
+          "block_number": "61",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_3a932a7ada2cf5d29362c9e92e103fcf085c5841391482f389018c419624038b",
+        "snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+        "catalog_sha256": "5468deb5ebd348bd9135a0c2b9c07a8266c37d368c2c3f1af0015b16728f10f4",
+        "acquired_snapshot_changed": true,
+        "original_observed_facts_preserved": true,
+        "action_execution": "not_performed"
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 1,
+      "observed_recoveries": 1,
+      "collection_errors": {
+        "fabric_sample_error": 10
+      },
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 10
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s03-tenant-a-camel-r1": {
+      "attempt": "s03-tenant-a-camel-r1-a1",
+      "slot": 3,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 1,
+      "slot_id": "s03-tenant-a-camel-r1",
+      "proof": {
+        "run_id": "run-a7733d6567f74da1a4628601b27bc017",
+        "community_id": "community-e96bd00944e045e5a859b0db1fe4999b",
+        "process_id": 26698,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s03-tenant-a-camel-r1-a1",
+        "tenant_msp": "Org1MSP",
+        "agent_ids": [
+          "2625e9d0-c15e-44ed-9898-60d79a99969b",
+          "29987e35-814b-4adc-b857-5608765a29b6",
+          "6cf9209f-88bc-45cc-8de9-863423b40c21",
+          "78b4973f-6919-4408-ad2d-6483455844e5",
+          "88d79714-e717-4a3f-b7fa-cfa7639d08cb",
+          "8bca1cfe-9a06-4557-a45e-671f5c3450b6",
+          "93b7a219-6fc8-4100-8d81-d83964365048",
+          "9d215140-82a3-4898-8ba2-c397e5147b6d",
+          "afcdab6f-5f2d-4461-afd6-e07812be4097",
+          "b492787e-7df8-44e7-b94d-d935635076fb",
+          "b93f4ad7-d2a7-43cc-81dd-2ad5a952d041",
+          "c044c19f-453f-48c9-8d65-d61fd3c02675",
+          "d0af7293-6466-4e48-97d4-2750f5a3746b",
+          "e506c0cb-0b9e-4471-9d1f-269bacc52b5f",
+          "ef4fa97e-d4a0-4269-abcf-ad498de566c5",
+          "f25ee1cb-be3f-4bde-a405-09c496974e36"
+        ],
+        "audited_agent_count": 14,
+        "sdk_management_agents": {
+          "afcdab6f-5f2d-4461-afd6-e07812be4097": "SDKCoordinator",
+          "d0af7293-6466-4e48-97d4-2750f5a3746b": "SDKTaskPlanner"
+        },
+        "memory_ids": [
+          "memory-0b2d23a96f854b0c8784104801dcf5dd",
+          "memory-0f28973995a44be28a2bbb5c238ae3f3",
+          "memory-1cdc783d7b10442c8ad19d333b15c285",
+          "memory-415847ba93604332be27b97264bdbe22",
+          "memory-672a273634e74547b50a96d1c2ebadaf",
+          "memory-7c8af3c4dbd042b99c46f2bc48fe9fdb",
+          "memory-80767b6efac94277b08b3798864be857",
+          "memory-834ea0d5fa1b4f79afb471e487ce6780",
+          "memory-a39ec6f5266547ceae40c036cd2e6949",
+          "memory-a506ec21dc4040ffbe9e72da06060fbd",
+          "memory-aed168423800403297ef8006ea0be141",
+          "memory-bf9006fdd3b648c0be599d33d5d2a5d4",
+          "memory-c0c42454c946434f9d56f2867b02ce0c",
+          "memory-f046d0626fc14341a90351decd2d2fe4"
+        ],
+        "llm_requests": 41,
+        "token_usage": {
+          "prompt_tokens": 456829,
+          "completion_tokens": 2561,
+          "total_tokens": 459390
+        },
+        "tool_calls": 27,
+        "contexts": 9,
+        "model_result_deliveries": 27,
+        "selected_strategy_id": "S_PLACK_UPGRADE",
+        "commit": {
+          "transaction_id": "7da8e2ce2247dcbc84df462c66858dc93a8e7c671bf4eed4e264fd6676ebcf69",
+          "block_number": "64",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_ce9424c4fa178f88c024ac771a49aba83cb280e5374380fad9e7d707c9cfd23c",
+        "snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+        "catalog_sha256": "5468deb5ebd348bd9135a0c2b9c07a8266c37d368c2c3f1af0015b16728f10f4",
+        "acquired_snapshot_changed": true,
+        "original_observed_facts_preserved": true,
+        "action_execution": "not_performed"
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 1,
+      "observed_recoveries": 1,
+      "collection_errors": {
+        "fabric_sample_error": 3
+      },
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 3
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s04-tenant-b-deterministic-r1": {
+      "attempt": "s04-tenant-b-deterministic-r1-a1",
+      "slot": 4,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 1,
+      "slot_id": "s04-tenant-b-deterministic-r1",
+      "proof": {
+        "run_id": "run-e5bfcd2dede84d80996ca83ff6a55026",
+        "tenant_msp": "Org2MSP",
+        "llm_requests": 0,
+        "controller_id": "controller-f6d0661a3d3e48119de25fcaad1b6554",
+        "process_id": 81064,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s04-tenant-b-deterministic-r1-a1",
+        "tool_calls": 26,
+        "contexts": 8,
+        "preparation_origin": "tool_findings_with_operator_case_catalog",
+        "original_observed_facts_preserved": true,
+        "same_profiles_catalog_graphs_and_outcomes": true,
+        "comparisons": [
+          {
+            "cve_id": "CVE-2025-40923",
+            "selected_strategy_id": "S_PLACK_SECURE_SID",
+            "validation": [
+              {
+                "strategy_id": "S_PLACK_UPGRADE",
+                "semantic": "rejected",
+                "operational": "rejected",
+                "effective": "rejected"
+              },
+              {
+                "strategy_id": "S_PLACK_SECURE_SID",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              }
+            ]
+          }
+        ],
+        "commit": {
+          "transaction_id": "9ea406e7f768eaaa9de2f6fc0efc362ecb8e0535821efab4d385b95262af2b44",
+          "block_number": "67",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_22ade905fe4c9e8ebc0a4e2429390655b3980282fd97e0297a361246a07c104d",
+        "camel_reference_run_id": "run-9e06213559cf49e5b52c3ad46a5a9bba",
+        "action_execution": "not_performed",
+        "camel_reference_same_repetition": true
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s05-tenant-b-deterministic-r2": {
+      "attempt": "s05-tenant-b-deterministic-r2-a1",
+      "slot": 5,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 2,
+      "slot_id": "s05-tenant-b-deterministic-r2",
+      "proof": {
+        "run_id": "run-699f5ff2bc7349dface1eae563b98542",
+        "tenant_msp": "Org2MSP",
+        "llm_requests": 0,
+        "controller_id": "controller-8b5d4d73f950426ab04976fb6084f0ee",
+        "process_id": 86883,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s05-tenant-b-deterministic-r2-a1",
+        "tool_calls": 26,
+        "contexts": 8,
+        "preparation_origin": "tool_findings_with_operator_case_catalog",
+        "original_observed_facts_preserved": true,
+        "same_profiles_catalog_graphs_and_outcomes": true,
+        "comparisons": [
+          {
+            "cve_id": "CVE-2025-40923",
+            "selected_strategy_id": "S_PLACK_SECURE_SID",
+            "validation": [
+              {
+                "strategy_id": "S_PLACK_UPGRADE",
+                "semantic": "rejected",
+                "operational": "rejected",
+                "effective": "rejected"
+              },
+              {
+                "strategy_id": "S_PLACK_SECURE_SID",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              }
+            ]
+          }
+        ],
+        "commit": {
+          "transaction_id": "c20cfbdf88e56fdfd48f99c1f3dae89004ca3349ed5bbcabcaddb583e5ea80b7",
+          "block_number": "70",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_3841f346668814ee1d5ff7fe4ce375d2c90e27393e99f7a81cd1a2405696720f",
+        "camel_reference_run_id": "run-b0fbbea6531045c8934b10868240e2c2",
+        "action_execution": "not_performed",
+        "camel_reference_same_repetition": true
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s07-tenant-b-camel-r2": {
+      "attempt": "s07-tenant-b-camel-r2-a3",
+      "slot": 7,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 2,
+      "slot_id": "s07-tenant-b-camel-r2",
+      "proof": {
+        "run_id": "run-b0fbbea6531045c8934b10868240e2c2",
+        "community_id": "community-0c679f1a3c07475aaec6f2616d6aa321",
+        "process_id": 62700,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a3",
+        "tenant_msp": "Org2MSP",
+        "agent_ids": [
+          "1cbb190e-fccd-44ef-a118-642eb6292fe2",
+          "257714fa-68c0-4310-9837-5cc7decd44b1",
+          "2bb91763-c994-44b7-9219-06e7295827c7",
+          "37215d98-9401-4ddc-b777-cd2ded0ab3c5",
+          "3cfee62b-a382-4d0d-9fab-ae8de4357eb0",
+          "4b517b17-4cb7-4808-b6c6-c5addbea0f3a",
+          "7c09b97e-18ca-4f9d-b4e5-8574162a09fc",
+          "9db421d8-2be4-4e21-98b9-cef58bdccf49",
+          "bb5348a0-81c5-4f68-acc9-8405b4babcf5",
+          "d1b10642-0dc8-4bb8-b768-0aacbe93ed3f",
+          "d5976db3-f724-43af-8802-3b87fa573d52",
+          "db3f2073-04a6-44eb-9ea4-212117f25e94",
+          "e1bf4ef4-7b6b-4688-a766-4448d823697f",
+          "e327fd3a-2abd-4a1d-a700-e2a5ed6a211b",
+          "f2b1dd83-13cc-4c32-90cc-dc5e2dd2d529",
+          "f38616d3-4627-4784-b764-6b0913011e05"
+        ],
+        "audited_agent_count": 14,
+        "sdk_management_agents": {
+          "7c09b97e-18ca-4f9d-b4e5-8574162a09fc": "SDKCoordinator",
+          "bb5348a0-81c5-4f68-acc9-8405b4babcf5": "SDKTaskPlanner"
+        },
+        "memory_ids": [
+          "memory-100ce4102f99400d9cef24d5064e2c3b",
+          "memory-14c9c31ab3df4e918b24fbe55b027403",
+          "memory-175a5da85a4946178ab416dda33ebb33",
+          "memory-176924095efc40b3875a3eb3f1592a7f",
+          "memory-4579838e12cc42b5a6460f984234b2a6",
+          "memory-589a7d3b08d941408cdbe6aa262d170a",
+          "memory-6689ce27e2b6460bb07b1dc2f4899ab7",
+          "memory-7b72285e38fd4c5a9e4242909d4c1e63",
+          "memory-7e86ceac881e4913a81fec4b263d123a",
+          "memory-93e3eb50295944148841ad23ca540ea1",
+          "memory-b40d1f98b4464bf9a3c6c319c722c028",
+          "memory-cd376cf15f9e4afcaf1e77266742ce1c",
+          "memory-d022d780134342cab7d5f0b38202b167",
+          "memory-e241374259b94c8d80a8322bf49abfb7"
+        ],
+        "llm_requests": 39,
+        "token_usage": {
+          "prompt_tokens": 465326,
+          "completion_tokens": 3302,
+          "total_tokens": 468628
+        },
+        "tool_calls": 27,
+        "contexts": 9,
+        "model_result_deliveries": 27,
+        "selected_strategy_id": "S_PLACK_SECURE_SID",
+        "commit": {
+          "transaction_id": "326b94b25f3a580e61d127235e210d7ae11a343c36a1c404ef326ae392872882",
+          "block_number": "76",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_e9570ed2de6005357c7e0ed12e19e59ff4c4f09a2018cb6086d3969ab5b37d85",
+        "snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+        "catalog_sha256": "5468deb5ebd348bd9135a0c2b9c07a8266c37d368c2c3f1af0015b16728f10f4",
+        "acquired_snapshot_changed": true,
+        "original_observed_facts_preserved": true,
+        "action_execution": "not_performed"
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s08-tenant-a-deterministic-r2": {
+      "attempt": "s08-tenant-a-deterministic-r2-a1",
+      "slot": 8,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 2,
+      "slot_id": "s08-tenant-a-deterministic-r2",
+      "proof": {
+        "run_id": "run-c5afdebb3e414446924f45274e1f4c75",
+        "tenant_msp": "Org1MSP",
+        "llm_requests": 0,
+        "controller_id": "controller-b4c3bfbd4df9452c8559d7568a26bf14",
+        "process_id": 26721,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s08-tenant-a-deterministic-r2-a1",
+        "tool_calls": 26,
+        "contexts": 8,
+        "preparation_origin": "tool_findings_with_operator_case_catalog",
+        "original_observed_facts_preserved": true,
+        "same_profiles_catalog_graphs_and_outcomes": true,
+        "comparisons": [
+          {
+            "cve_id": "CVE-2025-40923",
+            "selected_strategy_id": "S_PLACK_UPGRADE",
+            "validation": [
+              {
+                "strategy_id": "S_PLACK_UPGRADE",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              },
+              {
+                "strategy_id": "S_PLACK_SECURE_SID",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              }
+            ]
+          }
+        ],
+        "commit": {
+          "transaction_id": "92102f7ed16924a563e97dd2e79690ddd5ca8293d991c4f59fb360ba3b893421",
+          "block_number": "79",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_e3f6d5ee5e6ba055020c27b6f04bbc82f68177b43726ff1e0714660e783a3cb1",
+        "camel_reference_run_id": "run-a7733d6567f74da1a4628601b27bc017",
+        "action_execution": "not_performed",
+        "camel_reference_same_repetition": false
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s09-tenant-a-camel-r3": {
+      "attempt": "s09-tenant-a-camel-r3-a1",
+      "slot": 9,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 3,
+      "slot_id": "s09-tenant-a-camel-r3",
+      "proof": {
+        "run_id": "run-f994be2b06bb465c8d54f7fba2f5b2da",
+        "community_id": "community-577d056780664b8e97a4c319838ecf55",
+        "process_id": 32310,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s09-tenant-a-camel-r3-a1",
+        "tenant_msp": "Org1MSP",
+        "agent_ids": [
+          "1533b6f0-8bfd-4c2b-b908-2713613d2807",
+          "18ac2ea5-6349-4d07-945b-d538daa92dd8",
+          "2a9692a4-c960-42a6-a4bf-7dcd451a13fd",
+          "3dbf83db-3651-4e06-9c52-e0692fb95d64",
+          "44de82d9-b77b-4a8c-aa8f-946f93c0d9c2",
+          "558b4464-9489-438e-9565-2857630f00dc",
+          "a9383e2e-b94e-4506-abc9-11e34f75219b",
+          "ac24704b-528f-4e38-9c02-2cbf6437534a",
+          "c78fd134-9680-4714-b379-a66818cbd85a",
+          "cf7931b9-61c7-4c10-bb3e-79d2d120d72d",
+          "d3e16408-a8ed-4c23-9cc7-d86ddf171c7d",
+          "d60fe777-68db-4679-acc5-549862b85b09",
+          "dacafc05-90a1-494f-b3f7-913b43d0add2",
+          "dd126634-f33e-47ca-a068-c2f27bc96a76",
+          "e01724a6-e86d-40ba-9a76-4f14e204b9d2",
+          "f30c9cc5-91bb-4907-9b8f-9708bfaf02f0"
+        ],
+        "audited_agent_count": 14,
+        "sdk_management_agents": {
+          "1533b6f0-8bfd-4c2b-b908-2713613d2807": "SDKTaskPlanner",
+          "e01724a6-e86d-40ba-9a76-4f14e204b9d2": "SDKCoordinator"
+        },
+        "memory_ids": [
+          "memory-067aa755918f428fb0f4d7aa49461148",
+          "memory-14246077939a4337b13781f089a0da62",
+          "memory-164831a65ed54257ab62be6056356a12",
+          "memory-35105f1e5acc4a2e8840d6f28dbf6e18",
+          "memory-3c136779b8064946bdf6c804b81da663",
+          "memory-7e0421e660d445309e89332daf56f38f",
+          "memory-8252af5f4fb845d185ec3d53f2e2858f",
+          "memory-8c9c5239debf443190fc2d5e309fc33e",
+          "memory-90828dcd57b54a27b6f2f549ffc88fa7",
+          "memory-95e3c4c4887a428fa1fc0e84836b3b05",
+          "memory-9e9d83ffbde14df89f6bcda51de81ded",
+          "memory-a9ad4dc6dd9a4c6e8357480c4ac5f974",
+          "memory-b61fdd7b12b3441198b3409565d03e70",
+          "memory-d4caea5fb33f47f992ee038f41811af6"
+        ],
+        "llm_requests": 42,
+        "token_usage": {
+          "prompt_tokens": 474834,
+          "completion_tokens": 2845,
+          "total_tokens": 477679
+        },
+        "tool_calls": 27,
+        "contexts": 9,
+        "model_result_deliveries": 27,
+        "selected_strategy_id": "S_PLACK_UPGRADE",
+        "commit": {
+          "transaction_id": "8e89053161bd6a4976f1274eae6f67282641d3f076301a318f364e4cf7786bc6",
+          "block_number": "82",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_a175261ba00a55074c1a012d7b2b58a9637aabf77108a76ff10a399adbb80256",
+        "snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+        "catalog_sha256": "5468deb5ebd348bd9135a0c2b9c07a8266c37d368c2c3f1af0015b16728f10f4",
+        "acquired_snapshot_changed": true,
+        "original_observed_facts_preserved": true,
+        "action_execution": "not_performed"
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 1,
+      "observed_recoveries": 1,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s10-tenant-b-deterministic-r3": {
+      "attempt": "s10-tenant-b-deterministic-r3-a1",
+      "slot": 10,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 3,
+      "slot_id": "s10-tenant-b-deterministic-r3",
+      "proof": {
+        "run_id": "run-34ff37793dbc40c3ac62fae1ad2dceae",
+        "tenant_msp": "Org2MSP",
+        "llm_requests": 0,
+        "controller_id": "controller-0794f30b2b654f15aebaf52384694e46",
+        "process_id": 86763,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s10-tenant-b-deterministic-r3-a1",
+        "tool_calls": 26,
+        "contexts": 8,
+        "preparation_origin": "tool_findings_with_operator_case_catalog",
+        "original_observed_facts_preserved": true,
+        "same_profiles_catalog_graphs_and_outcomes": true,
+        "comparisons": [
+          {
+            "cve_id": "CVE-2025-40923",
+            "selected_strategy_id": "S_PLACK_SECURE_SID",
+            "validation": [
+              {
+                "strategy_id": "S_PLACK_UPGRADE",
+                "semantic": "rejected",
+                "operational": "rejected",
+                "effective": "rejected"
+              },
+              {
+                "strategy_id": "S_PLACK_SECURE_SID",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              }
+            ]
+          }
+        ],
+        "commit": {
+          "transaction_id": "1394ffc2c3bd1ddd3c76c9e7be894a04451543910ba47bbc40444e580183d1ac",
+          "block_number": "85",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_1a38bedb3ee9d69abf855f18a88227c132b5e7606942b08da935c419d81eedb6",
+        "camel_reference_run_id": "run-a99f367a57f944f180491601758e0316",
+        "action_execution": "not_performed",
+        "camel_reference_same_repetition": true
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s11-tenant-a-deterministic-r3": {
+      "attempt": "s11-tenant-a-deterministic-r3-a1",
+      "slot": 11,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 3,
+      "slot_id": "s11-tenant-a-deterministic-r3",
+      "proof": {
+        "run_id": "run-26690bcec0d84e6aa5501b621b216d10",
+        "tenant_msp": "Org1MSP",
+        "llm_requests": 0,
+        "controller_id": "controller-f05ce284bb8446adb141ed10a5bcab89",
+        "process_id": 92518,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s11-tenant-a-deterministic-r3-a1",
+        "tool_calls": 26,
+        "contexts": 8,
+        "preparation_origin": "tool_findings_with_operator_case_catalog",
+        "original_observed_facts_preserved": true,
+        "same_profiles_catalog_graphs_and_outcomes": true,
+        "comparisons": [
+          {
+            "cve_id": "CVE-2025-40923",
+            "selected_strategy_id": "S_PLACK_UPGRADE",
+            "validation": [
+              {
+                "strategy_id": "S_PLACK_UPGRADE",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              },
+              {
+                "strategy_id": "S_PLACK_SECURE_SID",
+                "semantic": "accepted",
+                "operational": "accepted",
+                "effective": "accepted"
+              }
+            ]
+          }
+        ],
+        "commit": {
+          "transaction_id": "01ec54935c635e530de1036d72ad498bf0d9e1817f922ca4433382037b4d6a9d",
+          "block_number": "88",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_a9b75ee4ee67e035c9c71d6478d6d4418e65cff0cba5b2285ee0b79fa7253343",
+        "camel_reference_run_id": "run-f994be2b06bb465c8d54f7fba2f5b2da",
+        "action_execution": "not_performed",
+        "camel_reference_same_repetition": true
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 0,
+      "observed_recoveries": 0,
+      "collection_errors": {},
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 0
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    },
+    "s12-tenant-b-camel-r3": {
+      "attempt": "s12-tenant-b-camel-r3-a1",
+      "slot": 12,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 3,
+      "slot_id": "s12-tenant-b-camel-r3",
+      "proof": {
+        "run_id": "run-a99f367a57f944f180491601758e0316",
+        "community_id": "community-0d120611eb2f4969be66cc9cfaa3e046",
+        "process_id": 98140,
+        "artifact_root": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s12-tenant-b-camel-r3-a1",
+        "tenant_msp": "Org2MSP",
+        "agent_ids": [
+          "046464a6-607b-489c-ab6b-6186abd5be9e",
+          "2b507e26-04e1-4411-967f-c9d34943499d",
+          "35841169-9d31-4b76-8708-f73f492aa05d",
+          "39f913fb-239a-4342-99b4-eaca33c6033b",
+          "4738ce77-65ea-404a-914e-7472c33c9960",
+          "4f6ac37c-4c21-4d61-babb-cf5dafbfb5fa",
+          "6d6030d7-ee01-4ead-92a0-1949ed0bdf9c",
+          "aeab4f72-3dda-45f4-8e54-ff77d4c62957",
+          "b0d2700a-0309-414c-8892-e225a4734003",
+          "b2ef0b9b-a091-4f1d-98e3-5ccb10fc9565",
+          "ce79cb7b-555c-4078-857c-18f099fedff4",
+          "dac4fbd1-ad4e-4c56-b66d-7590d4604fc1",
+          "f42ea694-8d55-4ae0-94e6-1cfcf9556fd4",
+          "f81d1158-c0e2-4768-bdc9-cccc979c1b24",
+          "f996cf51-6c93-4291-bf5e-ff7ea649497b",
+          "fbc6ef8d-c6e8-408c-a15d-bff685277197"
+        ],
+        "audited_agent_count": 14,
+        "sdk_management_agents": {
+          "b0d2700a-0309-414c-8892-e225a4734003": "SDKTaskPlanner",
+          "dac4fbd1-ad4e-4c56-b66d-7590d4604fc1": "SDKCoordinator"
+        },
+        "memory_ids": [
+          "memory-03209d592e4d4a14a32a885d2ba5cbe7",
+          "memory-0362cd5a56a645ca8b5a83cbf3beedfe",
+          "memory-40f66d1efb5b4107a7388bdd2971c8a0",
+          "memory-6485db7ba9b94679bf6373c7e4783f0a",
+          "memory-73f86431766d4feba64146bd5e1b9b79",
+          "memory-9b4284f5e11844c68e8b4661532dfa7a",
+          "memory-aa5b471997cd4c22ad4d2b35eba7ead2",
+          "memory-bc9c40dc6eb44163a899271483cc9fc8",
+          "memory-ca37442fa8b1499f896854d9123aba02",
+          "memory-e97d54c621f34f33bce5c1b78e5f9f37",
+          "memory-eebd99dc54c046378473a2fd0450fdd6",
+          "memory-f4873cc63ae8494a9174fafcc41b915e",
+          "memory-f65d5db2595c45d6b0fcd43294042eee",
+          "memory-fa3d84c008a34fceba814f718e808203"
+        ],
+        "llm_requests": 41,
+        "token_usage": {
+          "prompt_tokens": 457970,
+          "completion_tokens": 2880,
+          "total_tokens": 460850
+        },
+        "tool_calls": 27,
+        "contexts": 9,
+        "model_result_deliveries": 27,
+        "selected_strategy_id": "S_PLACK_SECURE_SID",
+        "commit": {
+          "transaction_id": "af59d521ebe2d76763198922a47ca258ea5941ef45ceb55e16e4fffd23f40cef",
+          "block_number": "91",
+          "validation_code": 0,
+          "successful": true
+        },
+        "finalization_id": "FIN_20a248c070b05c420e3395decc59e6421883ebb43fd02aab8956d65aea65edf7",
+        "snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+        "catalog_sha256": "5468deb5ebd348bd9135a0c2b9c07a8266c37d368c2c3f1af0015b16728f10f4",
+        "acquired_snapshot_changed": true,
+        "original_observed_facts_preserved": true,
+        "action_execution": "not_performed"
+      },
+      "expected_choice_conforms": true,
+      "observed_retries": 1,
+      "observed_recoveries": 1,
+      "collection_errors": {
+        "fabric_sample_error": 1
+      },
+      "fabric_boundaries": {
+        "all_peers_before_and_after": true,
+        "peers_before": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "peers_after": [
+          "peer0.org1.costa.test",
+          "peer0.org2.costa.test",
+          "peer1.org1.costa.test",
+          "peer1.org2.costa.test"
+        ],
+        "intermediate_sampling_errors": 1
+      },
+      "independent_native_readback": true,
+      "idempotent_original_commit": true
+    }
+  },
+  "failed_attempt_proofs": {
+    "s06-tenant-a-camel-r2-a1": {
+      "run_id": "run-c0041efb1d6047969abf4105674c137f",
+      "status": "failed",
+      "tool_calls": 26,
+      "llm_calls": 41,
+      "token_usage": {
+        "prompt_tokens": 446235,
+        "completion_tokens": 2669,
+        "total_tokens": 448904
+      },
+      "token_counts_complete": true,
+      "llm_usage_unknown_calls": 0,
+      "phase_errors": 2,
+      "phase_retries": 1,
+      "actual_source_snapshot_verified": true,
+      "isolated_identity_verified": true,
+      "action_execution": "not_performed"
+    },
+    "s06-tenant-a-camel-r2-a2": {
+      "run_id": "run-26cfafe7399c4b54912a8b3575ddf0bc",
+      "status": "failed",
+      "tool_calls": 7,
+      "llm_calls": 12,
+      "token_usage": {
+        "prompt_tokens": 74461,
+        "completion_tokens": 2325,
+        "total_tokens": 76786
+      },
+      "token_counts_complete": true,
+      "llm_usage_unknown_calls": 0,
+      "phase_errors": 2,
+      "phase_retries": 1,
+      "actual_source_snapshot_verified": true,
+      "isolated_identity_verified": true,
+      "action_execution": "not_performed"
+    },
+    "s06-tenant-a-camel-r2-a3": {
+      "run_id": "run-6e42d3a6de6742429ca18416a114fcaa",
+      "status": "failed",
+      "tool_calls": 7,
+      "llm_calls": 12,
+      "token_usage": {
+        "prompt_tokens": 74440,
+        "completion_tokens": 3569,
+        "total_tokens": 78009
+      },
+      "token_counts_complete": true,
+      "llm_usage_unknown_calls": 0,
+      "phase_errors": 2,
+      "phase_retries": 1,
+      "actual_source_snapshot_verified": true,
+      "isolated_identity_verified": true,
+      "action_execution": "not_performed"
+    },
+    "s07-tenant-b-camel-r2-a1": {
+      "run_id": "run-b24367101cdd4ee7ad547b363c42a8da",
+      "status": "failed",
+      "tool_calls": 14,
+      "llm_calls": 25,
+      "token_usage": {
+        "prompt_tokens": 148947,
+        "completion_tokens": 1884,
+        "total_tokens": 150831
+      },
+      "token_counts_complete": true,
+      "llm_usage_unknown_calls": 0,
+      "phase_errors": 2,
+      "phase_retries": 1,
+      "actual_source_snapshot_verified": true,
+      "isolated_identity_verified": true,
+      "action_execution": "not_performed"
+    },
+    "s07-tenant-b-camel-r2-a2": {
+      "run_id": "run-a0e7671392a14e34a05ec2503ffc9ec2",
+      "status": "failed",
+      "tool_calls": 7,
+      "llm_calls": 13,
+      "token_usage": {
+        "prompt_tokens": 68265,
+        "completion_tokens": 1240,
+        "total_tokens": 69505
+      },
+      "token_counts_complete": false,
+      "llm_usage_unknown_calls": 1,
+      "phase_errors": 0,
+      "phase_retries": 0,
+      "actual_source_snapshot_verified": true,
+      "isolated_identity_verified": true,
+      "action_execution": "not_performed"
+    }
+  },
+  "failed_attempts_verified": 5,
+  "conforming_completed_choices": 11,
+  "isolated_process_identities": 16,
+  "camel_communities": 10,
+  "source_snapshots_identical": true,
+  "same_execution_sources_across_runs": true,
+  "isolation_verified": true,
+  "same_profiles_catalog_graphs_scores_and_outcomes": true,
+  "independent_native_readbacks": 11,
+  "interrupted_attempt_native_readbacks": {
+    "s06-tenant-a-camel-r2-a1": {
+      "commit": {
+        "transaction_id": "2e0f21632d68896495f06f2ccdcdd1630b794d7a4a243cd505c97ba11e25a037",
+        "block_number": "73",
+        "validation_code": 0,
+        "successful": true
+      },
+      "exact_native_receipt_readback": true,
+      "workflow_status": "failed_preserved_without_reclassification"
+    }
+  },
+  "independent_readbacks": 11,
+  "cross_tenant_refusals": {
+    "tenant-a": "ACCESS_DENIED",
+    "tenant-b": "ACCESS_DENIED"
+  },
+  "unique_identities": {
+    "run": 16,
+    "decision": 11,
+    "graph": 11,
+    "finalization": 11,
+    "transaction": 11
+  },
+  "action_execution": "not_performed",
+  "privacy_scope": "application_not_peer_administrator"
+}

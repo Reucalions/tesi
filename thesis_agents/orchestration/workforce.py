@@ -17,6 +17,8 @@ from thesis_agents.agents.contracts import (
     ROLE_OUTPUTS,
     TASK_DEPENDENCIES,
 )
+from thesis_agents.observability.metrics import current_observer
+from thesis_agents.observability.workforce import MetricsWorkforceCallback
 from thesis_agents.orchestration.artifacts import ArtifactSession
 from thesis_agents.orchestration.chat_agent import ArtifactChatAgent
 from thesis_agents.orchestration.countermeasure_policy import CountermeasureToolPolicy
@@ -172,6 +174,8 @@ def build_workforce(
         # recupero. L'handler indica gli output mancanti senza riscrivere lo stato.
         failure_handling_config={"max_retries": 2, "enabled_strategies": ["retry"]},
     )
+    if current_observer() is not None:
+        workforce._callbacks.append(MetricsWorkforceCallback(current_observer()))
     publications = PublicationTools(session)
     # I tool di acquisizione sono disponibili solo quando il relativo ingresso
     # è configurato. Un input statico viene normalizzato dall'agente, senza
@@ -187,7 +191,9 @@ def build_workforce(
     for role, module in roles:
         # Ogni ruolo riceve solo i metodi elencati nel proprio TOOLS: per esempio
         # CountermeasureAgent non ha un tool per imporre direttamente una decisione.
-        prompt = module.PROMPT
+        prompt = (
+            getattr(session, "catalog_prompt", None) if role == "CountermeasureAgent" else None
+        ) or module.PROMPT
         if role == "TelemetryAgent":
             prompt = (
                 telemetry.OTEL_PROMPT

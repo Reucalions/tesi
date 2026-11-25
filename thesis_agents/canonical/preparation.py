@@ -9,12 +9,23 @@ from typing import Literal
 
 from pydantic import Field, field_validator
 
+from thesis_agents.canonical.camel_catalog import CamelCaseCandidates
+from thesis_agents.canonical.case_candidates import CaseCandidates
 from thesis_agents.canonical.contracts import (
     SHA256,
     CanonicalEdge,
     CanonicalGraph,
     PreparationArtifact,
     PreparationRequest,
+    preparation_origin,
+)
+from thesis_agents.canonical.feedback_candidates import (
+    CamelFeedbackRegistryCandidates,
+    FeedbackRegistryCandidates,
+)
+from thesis_agents.canonical.registry_candidates import (
+    CamelRegistryCaseCandidates,
+    RegistryCaseCandidates,
 )
 from thesis_agents.mcp.client import digest
 from thesis_agents.mcp.shared_contracts import RankRemediationsRequest, WireModel
@@ -60,8 +71,30 @@ def validated_inputs(request: PreparationRequest, source_dir: Path) -> dict:
         raw = (source_dir / f"{name}.json").read_bytes()
         if bytes_digest(raw) != request.input_digests[name]:
             raise ValueError(f"Source artifact digest differs: {name}")
+        if name == "candidate_strategies":
+            schema = {
+                "operator-case-candidates-v1": CaseCandidates,
+                "camel-case-candidates-v1": CamelCaseCandidates,
+                "feedback-registry-case-candidates-v1": FeedbackRegistryCandidates,
+                "camel-feedback-registry-case-candidates-v1": CamelFeedbackRegistryCandidates,
+                "registry-case-candidates-v1": RegistryCaseCandidates,
+                "camel-registry-case-candidates-v1": CamelRegistryCaseCandidates,
+            }.get(json.loads(raw).get("contract"), schema)
         inputs[name] = schema.model_validate_json(raw)
     evidence, report, candidates = (inputs[name] for name in schemas)
+    origin = (
+        "shared-strategy-feedback"
+        if isinstance(candidates, (FeedbackRegistryCandidates, CamelFeedbackRegistryCandidates))
+        else "shared-strategy-registry"
+        if isinstance(candidates, (RegistryCaseCandidates, CamelRegistryCaseCandidates))
+        else "camel-case-catalog"
+        if isinstance(candidates, CamelCaseCandidates)
+        else "operator-case-catalog"
+        if isinstance(candidates, CaseCandidates)
+        else None
+    )
+    if origin != request.candidate_origin:
+        raise ValueError("Preparation candidate origin differs from the published source contract")
     if evidence.service_name != request.asset_id or report.asset_id != request.asset_id:
         raise ValueError("Preparation asset differs from published evidence/report")
     findings = {f.cve_id: f for f in report.vulnerabilities}
@@ -88,6 +121,15 @@ def validated_inputs(request: PreparationRequest, source_dir: Path) -> dict:
     }
     if expected != {(b.cve_id, b.strategy_id) for b in request.bindings}:
         raise ValueError("Bindings must cover exactly all MAS candidate/CVE pairs")
+    if isinstance(candidates, (RegistryCaseCandidates, CamelRegistryCaseCandidates)):
+        for version in candidates.registry_versions:
+            binding = next(b for b in request.bindings if b.strategy_id == version.strategy_id)
+            template = version.template
+            if (
+                binding.ontology_individual != template.ontology_individual
+                or binding.taxonomy_annotations != template.taxonomy_annotations
+            ):
+                raise ValueError("Registry semantic binding differs from consumer configuration")
     # A completed source run also supplies a durable correlation ID.
     provenance = source_dir / "provenance.json"
     if provenance.exists() and json.loads(provenance.read_text())["run_id"] != request.run_id:
@@ -115,10 +157,24 @@ def canonical_artifact(request, settings, raw):
         raise ValueError("Generator graph coverage differs from request")
     graphs = []
     for cve, raw_graph in sorted(response.graphs.items()):
-        names = sorted(b.ontology_individual for b in request.bindings if b.cve_id == cve)
+        bindings = sorted(
+            (b for b in request.bindings if b.cve_id == cve),
+            key=lambda b: b.ontology_individual,
+        )
         native = RankRemediationsRequest(
             cve_id=cve,
-            candidates=[{"id": name, "name": name} for name in names],
+            candidates=[
+                {
+                    "id": binding.ontology_individual,
+                    "name": binding.ontology_individual,
+                    "description": binding.description,
+                    "d3fend_technique": binding.taxonomy_annotations.d3fend.technique_uri
+                    if binding.taxonomy_annotations is not None
+                    else None,
+                    "taxonomy_annotations": binding.taxonomy_annotations,
+                }
+                for binding in bindings
+            ],
             graph=raw_graph,
             knowledge_snapshot_id=settings.knowledge_snapshot_id,
             ontology_version=settings.ranking_ontology_version,
@@ -152,6 +208,7 @@ def canonical_artifact(request, settings, raw):
         aln_ontology_sha256=bytes_digest(response.aln_ontology.encode()),
         bindings=sorted(request.bindings, key=lambda b: (b.cve_id, b.strategy_id)),
         graphs=graphs,
+        assessment_origin=preparation_origin(request),
     )
     return artifact, response
 
@@ -186,7 +243,9 @@ class ExternalPreparationTool:
             try:
                 result = subprocess.run(
                     command,
-                    input=request.model_dump_json(exclude_none=True),
+                    # The frozen upstream generator receives only its topology contract.
+                    # Reviewed metadata remains bound to the full preparation request.
+                    input=json.dumps(generator_request(request)),
                     stdout=subprocess.PIPE,
                     stderr=error_log,
                     text=True,
@@ -217,3 +276,17 @@ class ExternalPreparationTool:
         ):
             raise ValueError("Invalid generator envelope")
         return canonical_artifact(request, settings, envelope["payload"])
+
+
+def generator_request(request: PreparationRequest) -> dict:
+    payload = request.model_dump(mode="json", exclude_none=True)
+    payload.pop("candidate_origin", None)
+    payload["bindings"] = [
+        {
+            key: value
+            for key, value in binding.items()
+            if key in ("cve_id", "strategy_id", "ontology_individual")
+        }
+        for binding in payload["bindings"]
+    ]
+    return payload

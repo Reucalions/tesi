@@ -53,6 +53,21 @@ implicita di namespace. Sono ammessi IRI assoluti HTTP(S)/URN senza credenziali 
 spazi; nomi locali come `S_UPGRADE` o `:Asset` sono rifiutati dal nuovo profilo.
 Gli IRI di due candidate della stessa CVE devono essere distinti.
 
+Dal 20 novembre il binding ammette `expected_action`, opzionale e omesso dalla
+serializzazione quando assente. Se presente, il costruttore delle richieste
+rifiuta una candidata con azione differente prima della chiamata MCP. Il campo
+non viene inoltrato al backend e non modifica gli schemi dei tool. Il
+[caso Plack](profili-plack-tenant.md) lo usa per collegare i rimedi KG originali
+ai nuovi IRI dei profili di applicabilità, mantenendo distinti i due significati.
+
+Dal 20 novembre il binding può includere `expected_action`: se presente, il
+framework controlla che l'azione della candidata coincida prima di costruire
+la richiesta MCP. Il campo resta nella configurazione locale e non viene
+aggiunto al protocollo del tool. I binding precedenti senza campo conservano
+la serializzazione originale. Nel [caso Plack](profili-plack-tenant.md) collega
+ogni rimedio KG al suo profilo di prerequisiti, mantenendo distinti l'individuo
+usato nel ranking e l'IRI di validazione.
+
 Le capacità e i divieti provengono dalla configurazione dell'operatore, dichiarata
 con `policy_source`. RuntimeEvidence non contiene quei campi; il nuovo percorso
 non li attribuisce alla telemetria. L'assenza di una capacità dall'elenco significa
@@ -73,6 +88,10 @@ conserva i requisiti operativi espliciti del caso di tesi:
 | isolate | network_isolation |
 | block_deployment | deployment_control |
 | monitor | monitoring |
+
+La [policy v2 del workaround Plack](workaround-plack-contratto-operativo.md)
+aggiunge `configure_sid_generator`, con cinque requisiti obbligatori e attivazione
+esplicita della discovery MCP v2. La policy v1 e il suo digest restano invariati.
 
 Sono scelte della policy di fattibilità del progetto, non regole universali del
 dominio o inferenze Tiny-ME. Il SaaS unisce questi requisiti ai prerequisiti della

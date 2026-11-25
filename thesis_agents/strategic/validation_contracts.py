@@ -6,9 +6,14 @@ from pydantic import Field, model_validator
 
 from thesis_agents.canonical.contracts import SHA256, Individual
 from thesis_agents.mcp.operational_contracts import (
+    POLICY_DIGEST,
+    POLICY_ID,
     AbsoluteIRI,
     ConstraintMapping,
+    Digest,
     OperationalContext,
+    PolicyID,
+    validate_policy,
     verify_operational_assessment,
 )
 from thesis_agents.mcp.shared_contracts import (
@@ -26,6 +31,7 @@ class ValidationBinding(WireModel):
     strategy_id: Identifier
     ontology_individual: Individual
     countermeasure_iri: AbsoluteIRI
+    expected_action: Action | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class CandidateConstraintMapping(ConstraintMapping):
@@ -41,9 +47,13 @@ class ValidationProfile(WireModel):
     asset_iri: AbsoluteIRI
     bindings: list[ValidationBinding] = Field(min_length=1)
     available_capabilities: list[Text] = Field(max_length=64)
-    prohibited_actions: list[Action] = Field(max_length=4)
+    prohibited_actions: list[Action] = Field(max_length=5)
     constraint_mappings: list[CandidateConstraintMapping] = Field(max_length=64)
     policy_source: Text
+    policy_id: PolicyID = Field(default=POLICY_ID, exclude_if=lambda value: value == POLICY_ID)
+    policy_digest: Digest = Field(
+        default=POLICY_DIGEST, exclude_if=lambda value: value == POLICY_DIGEST
+    )
     iri_binding_origin: Literal["operator_configuration"] = "operator_configuration"
 
     @model_validator(mode="after")
@@ -58,6 +68,9 @@ class ValidationProfile(WireModel):
         )
         require_unique(self.available_capabilities, "available capabilities")
         require_unique(self.prohibited_actions, "prohibited actions")
+        validate_policy(
+            self.policy_id, self.policy_digest, prohibited_actions=self.prohibited_actions
+        )
         return self
 
 

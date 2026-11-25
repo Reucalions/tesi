@@ -5,7 +5,11 @@ import json
 import time
 from pathlib import Path
 
-from thesis_agents.canonical.contracts import PreparationArtifact, PreparationRequest
+from thesis_agents.canonical.contracts import (
+    PreparationArtifact,
+    PreparationRequest,
+    preparation_origin,
+)
 from thesis_agents.canonical.preparation import (
     ExternalPreparationTool,
     PreparationSettings,
@@ -141,6 +145,7 @@ def load_prepared_checkpoint(directory):
         or artifact.source_ontology_sha256 != settings.source_ontology_sha256
         or artifact.generator_manifest_sha256 != settings.generator_manifest_sha256
         or artifact.knowledge_snapshot_id != settings.knowledge_snapshot_id
+        or artifact.assessment_origin != preparation_origin(request)
     ):
         raise ValueError("Preparation differs from its request/profile")
     inputs = validated_inputs(request, directory / "inputs")

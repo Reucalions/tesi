@@ -12,6 +12,7 @@ from thesis_agents.mcp.shared_contracts import (
     SharedDecision,
     SharedProvenance,
     WireModel,
+    verify_taxonomy_provenance,
 )
 from thesis_agents.schemas.base import Identifier, Text, require_unique
 
@@ -63,6 +64,11 @@ class NativeCVERanking(WireModel):
                 or readback.slsa_assurance != rank.slsa_assurance
             ):
                 raise ValueError("Native readback differs from original ranking")
+        for row in rank.ranked_strategies:
+            binding = next(b for b in self.bindings if b.ontology_individual == row.id)
+            if binding.taxonomy_annotations != row.taxonomy_annotations:
+                raise ValueError("Ranked taxonomy differs from its canonical binding")
+        verify_taxonomy_provenance(rank.ranked_strategies, provenance)
         return self
 
 

@@ -1,0 +1,269 @@
+{
+  "rank_remediations": [
+    {
+      "type": "object",
+      "properties": {
+        "cve_id": {
+          "type": "string",
+          "pattern": "^CVE-\\d{4}-\\d{4,}$"
+        },
+        "asset_context": {
+          "type": "object",
+          "additionalProperties": {}
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              },
+              "d3fend_technique": {
+                "type": "string"
+              },
+              "taxonomy_annotations": {
+                "type": "object",
+                "properties": {
+                  "contract": {
+                    "type": "string",
+                    "const": "taxonomy-annotations-v1"
+                  },
+                  "cve_id": {
+                    "type": "string",
+                    "const": "CVE-2025-40923"
+                  },
+                  "effect": {
+                    "type": "string",
+                    "const": "annotation-only"
+                  },
+                  "case_source": {
+                    "type": "object",
+                    "properties": {
+                      "source_url": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "source_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "source_url",
+                      "source_sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "d3fend": {
+                    "type": "object",
+                    "properties": {
+                      "source_url": {
+                        "$ref": "#/properties/candidates/items/properties/taxonomy_annotations/properties/case_source/properties/source_url"
+                      },
+                      "source_sha256": {
+                        "$ref": "#/properties/candidates/items/properties/taxonomy_annotations/properties/case_source/properties/source_sha256"
+                      },
+                      "technique_uri": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "technique_id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "release": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "mapping_method": {
+                        "type": "string",
+                        "const": "operator-reviewed"
+                      },
+                      "rationale": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "required": [
+                      "source_url",
+                      "source_sha256",
+                      "technique_uri",
+                      "technique_id",
+                      "name",
+                      "release",
+                      "mapping_method",
+                      "rationale"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "attack_hypotheses": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "source_url": {
+                          "$ref": "#/properties/candidates/items/properties/taxonomy_annotations/properties/case_source/properties/source_url"
+                        },
+                        "source_sha256": {
+                          "$ref": "#/properties/candidates/items/properties/taxonomy_annotations/properties/case_source/properties/source_sha256"
+                        },
+                        "technique_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "catalog_release": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "relation": {
+                          "type": "string",
+                          "const": "contextual-hypothesis"
+                        },
+                        "observed": {
+                          "type": "boolean",
+                          "const": false
+                        },
+                        "rationale": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        }
+                      },
+                      "required": [
+                        "source_url",
+                        "source_sha256",
+                        "technique_id",
+                        "name",
+                        "catalog_release",
+                        "version",
+                        "relation",
+                        "observed",
+                        "rationale"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 1
+                  }
+                },
+                "required": [
+                  "contract",
+                  "cve_id",
+                  "effect",
+                  "case_source",
+                  "d3fend",
+                  "attack_hypotheses"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "graph": {
+          "type": "object",
+          "properties": {
+            "nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "type": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "to": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "from",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "nodes",
+            "edges"
+          ],
+          "additionalProperties": false
+        },
+        "knowledge_snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ontology_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "cve_id",
+        "candidates"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    null
+  ]
+}

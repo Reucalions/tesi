@@ -72,6 +72,20 @@ class DecisionContext(Message):
     prohibited_actions: list[Text]
 
 
+class CountermeasureCandidate(Message):
+    """The legacy semantic-validation-v1 wire retains its four action categories."""
+
+    id: Identifier
+    action: Literal["upgrade", "isolate", "block_deployment", "monitor"]
+    description: Text
+    addressed_vulnerabilities: list[Text] = Field(min_length=1)
+    security_benefit: UnitScore
+    operational_impact: UnitScore
+    prerequisites: list[Text]
+    constraints: list[Text]
+    rationale: Text
+
+
 def legacy_payload(value):
     """Rimuove solo estensioni assenti; rifiuta nuove evidenze nel wire v1."""
     data = value.model_dump(mode="json") if hasattr(value, "model_dump") else dict(value)

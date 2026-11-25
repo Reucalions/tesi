@@ -1,0 +1,139 @@
+{
+  "record_strategy_feedback": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finalization_id": {
+          "type": "string",
+          "pattern": "^FIN_[0-9a-f]{64}$"
+        },
+        "owner_msp": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "cve_id": {
+          "type": "string",
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+        },
+        "strategy_id": {
+          "$ref": "#/properties/owner_msp"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}$"
+        }
+      },
+      "required": [
+        "decision_id",
+        "finalization_id",
+        "owner_msp",
+        "cve_id",
+        "strategy_id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  },
+  "get_strategy_feedback": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "feedback_id": {
+          "type": "string",
+          "pattern": "^FB_[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "feedback_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  },
+  "search_strategy_feedback": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "owner_msp": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "cve_id": {
+          "type": "string",
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+        },
+        "strategy_id": {
+          "$ref": "#/properties/owner_msp"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}$"
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "bookmark": {
+          "type": "string",
+          "maxLength": 600
+        }
+      },
+      "required": [
+        "owner_msp",
+        "cve_id",
+        "strategy_id",
+        "version",
+        "page_size",
+        "bookmark"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  },
+  "publish_derived_strategy_version": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finalization_id": {
+          "type": "string",
+          "pattern": "^FIN_[0-9a-f]{64}$"
+        },
+        "strategy_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}$"
+        },
+        "feedback_id": {
+          "type": "string",
+          "pattern": "^FB_[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "decision_id",
+        "finalization_id",
+        "strategy_id",
+        "version",
+        "feedback_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  }
+}

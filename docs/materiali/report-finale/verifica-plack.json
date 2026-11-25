@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "comparative_slots": 12,
+  "completed_workflows": 11,
+  "exhausted_slots": 1,
+  "all_attempts": 16,
+  "failed_attempts_retained": 5,
+  "primary_completions": 10,
+  "numeric_comparison_rows_verified": 16,
+  "figures_verified_against_individual_runs": true,
+  "phases_verified": 9,
+  "comparative_charts_verified": 3,
+  "prof_requirements_mapped": 3,
+  "registry_feedback_and_composition_verified": true,
+  "sources_sha256": {
+    "evaluation/plack-comparison/results-20261124/manifest.json": "811e21e4f9d3823c412d6b63c2e54c235a8e14d55ee9fdb4db766921bd056f8d",
+    "evaluation/plack-comparison/results-20261124/summary.json": "ae21d990daa160ed823780ea63774c3cf3d670b6437627b2a90e4537010a0ce6",
+    "evaluation/plack-comparison/results-20261124/records.json": "22d1eb8c85656507e886608fc3ac9dffdf820462aea228a5fb1016a4a45f7519",
+    "output/plack-replications-20261124/run-verification/verification.json": "1d193077177c84bd7a03ab6f35dedc16c866392027ae353c33081ddd9c1ca65e",
+    "output/plack-replications-20261124/feedback-readback/verification.json": "b7ca4e2aa35bc037f712b784401542ec56c6e2207b7b819da1936b17ae819f0e",
+    "output/plack-registry-20261122/reuse-verification.json": "784fdd466d842d11341b81577a20c0d994822088b8714e89034b8d0c96b38aa1",
+    "output/plack-composition-20261123/assessment-r1/verification.json": "94d78a3b4db56cfe73bd856c1cdd85030c6f2bea3077bb91a39a65affc39f9ff",
+    "output/plack-otel-sbom-20261120/verification.json": "c6465d1139ec5e7dfb6e814008d24960bb2b8cecd8224f3db11f16cd9442987a",
+    "thesis_agents/data/mitre-taxonomy-plack-v1.json": "045ea1446f6aa19693f3cebbf343ca8974e4b983d7ba7716f119c7c62b7fca5d"
+  },
+  "measurements_performed": false,
+  "services_contacted": false,
+  "actions_executed": false
+}

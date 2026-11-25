@@ -1,0 +1,247 @@
+{
+  "contract": "canonical-preparation-v1",
+  "run_id": "run-8a258e88bab747749933ce9611d534a8",
+  "asset_id": "observed-plack-session",
+  "request_sha256": "b822bd9a75337af77972b65b26bd0b03bb0f574eda3d8f761b5ffe52d0a1de1e",
+  "input_digests": {
+    "runtime_evidence": "3befd2212b7b448ad2eaa50a3eb247589bf2084dbe112e535767cb6e041c860d",
+    "vulnerability_report": "a27d53361dc46c6e2b2b7ab4bae9158f47fde15608182e1909e103c2841f3afa",
+    "candidate_strategies": "29323cdfee3d8253ed7a03bd7c4f3418c14b0c45ccf3edbcbc6ad15774fb6879"
+  },
+  "knowledge_snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+  "source_ontology_sha256": "0ffa87d0ff610cd7860dc3cae4bd84e65ab223569ba19ef2f4240fba6da59350",
+  "generator_manifest_sha256": "84d03335cb79787c114429b291a67957d22e896e9355d3c3abbb18fc43eb376e",
+  "observed_assets_sha256": "82a856fe87f46739d5f8fd900b362acf2d3be55e7a073bc2f5b9f03886fdf86d",
+  "aln_ontology_sha256": "1fa6d8d62c376b1cff51200b7576e8272856e2368ed558b39be4ddbc061d5874",
+  "bindings": [
+    {
+      "cve_id": "CVE-2025-40923",
+      "strategy_id": "S_PLACK_SECURE_SID",
+      "ontology_individual": "CVE-2025-40923_Containers_Cna_Workarounds",
+      "description": "Override sid_generator with system entropy; activate through a controlled fresh process",
+      "taxonomy_annotations": {
+        "contract": "taxonomy-annotations-v1",
+        "cve_id": "CVE-2025-40923",
+        "effect": "annotation-only",
+        "case_source": {
+          "source_url": "https://lists.security.metacpan.org/cve-announce/msg/31223483/",
+          "source_sha256": "6d8c0a19748c3508c33ba79f816a89ae5758e0ee9ae90e219829b1cb3e6be5b7"
+        },
+        "d3fend": {
+          "source_url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl",
+          "source_sha256": "4909a5bb66b75d2c359624398848936fb56a6b246bcd5cfcd277977a1277753a",
+          "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#ApplicationConfigurationHardening",
+          "technique_id": "D3-ACH",
+          "name": "Application Configuration Hardening",
+          "release": "1.6.0",
+          "mapping_method": "operator-reviewed",
+          "rationale": "The advisory permits overriding sid_generator with a system-entropy function; this changes application configuration to address predictable identifiers. The mapping is an analyst classification, not a MITRE endorsement of this implementation."
+        },
+        "attack_hypotheses": [
+          {
+            "source_url": "https://attack.mitre.org/versions/v20/techniques/T1606/001/",
+            "source_sha256": "e4eaecddecd522f5697b0405777925b6d18874cae4b0e3f25b201dabdf81d11c",
+            "technique_id": "T1606.001",
+            "name": "Web Cookies",
+            "catalog_release": "20",
+            "version": "1.1",
+            "relation": "contextual-hypothesis",
+            "observed": false,
+            "rationale": "The advisory describes predictable session IDs that could permit unauthorized access. An adversary constructing a cookie containing a guessed ID is a contextual hypothesis related to forged web cookies. No cookie forgery, guessing, account takeover or attack was exercised or observed in the recorded workload; no official CVE-to-ATT&CK link is asserted."
+          }
+        ]
+      }
+    },
+    {
+      "cve_id": "CVE-2025-40923",
+      "strategy_id": "S_PLACK_UPGRADE",
+      "ontology_individual": "CVE-2025-40923_Containers_Cna_Solutions",
+      "description": "Upgrade Plack::Middleware::Session to 0.36; verified local preflight",
+      "taxonomy_annotations": {
+        "contract": "taxonomy-annotations-v1",
+        "cve_id": "CVE-2025-40923",
+        "effect": "annotation-only",
+        "case_source": {
+          "source_url": "https://lists.security.metacpan.org/cve-announce/msg/31223483/",
+          "source_sha256": "6d8c0a19748c3508c33ba79f816a89ae5758e0ee9ae90e219829b1cb3e6be5b7"
+        },
+        "d3fend": {
+          "source_url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl",
+          "source_sha256": "4909a5bb66b75d2c359624398848936fb56a6b246bcd5cfcd277977a1277753a",
+          "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#SoftwareUpdate",
+          "technique_id": "D3-SU",
+          "name": "Software Update",
+          "release": "1.6.0",
+          "mapping_method": "operator-reviewed",
+          "rationale": "The advisory recommends replacing the vulnerable Session distribution with a fixed release."
+        },
+        "attack_hypotheses": [
+          {
+            "source_url": "https://attack.mitre.org/versions/v20/techniques/T1606/001/",
+            "source_sha256": "e4eaecddecd522f5697b0405777925b6d18874cae4b0e3f25b201dabdf81d11c",
+            "technique_id": "T1606.001",
+            "name": "Web Cookies",
+            "catalog_release": "20",
+            "version": "1.1",
+            "relation": "contextual-hypothesis",
+            "observed": false,
+            "rationale": "The advisory describes predictable session IDs that could permit unauthorized access. An adversary constructing a cookie containing a guessed ID is a contextual hypothesis related to forged web cookies. No cookie forgery, guessing, account takeover or attack was exercised or observed in the recorded workload; no official CVE-to-ATT&CK link is asserted."
+          }
+        ]
+      }
+    }
+  ],
+  "graphs": [
+    {
+      "cve_id": "CVE-2025-40923",
+      "topology": "bottalico-directed-ring-v1",
+      "ranking_request": {
+        "cve_id": "CVE-2025-40923",
+        "candidates": [
+          {
+            "id": "CVE-2025-40923_Containers_Cna_Solutions",
+            "name": "CVE-2025-40923_Containers_Cna_Solutions",
+            "description": "Upgrade Plack::Middleware::Session to 0.36; verified local preflight",
+            "d3fend_technique": "http://d3fend.mitre.org/ontologies/d3fend.owl#SoftwareUpdate",
+            "taxonomy_annotations": {
+              "contract": "taxonomy-annotations-v1",
+              "cve_id": "CVE-2025-40923",
+              "effect": "annotation-only",
+              "case_source": {
+                "source_url": "https://lists.security.metacpan.org/cve-announce/msg/31223483/",
+                "source_sha256": "6d8c0a19748c3508c33ba79f816a89ae5758e0ee9ae90e219829b1cb3e6be5b7"
+              },
+              "d3fend": {
+                "source_url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl",
+                "source_sha256": "4909a5bb66b75d2c359624398848936fb56a6b246bcd5cfcd277977a1277753a",
+                "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#SoftwareUpdate",
+                "technique_id": "D3-SU",
+                "name": "Software Update",
+                "release": "1.6.0",
+                "mapping_method": "operator-reviewed",
+                "rationale": "The advisory recommends replacing the vulnerable Session distribution with a fixed release."
+              },
+              "attack_hypotheses": [
+                {
+                  "source_url": "https://attack.mitre.org/versions/v20/techniques/T1606/001/",
+                  "source_sha256": "e4eaecddecd522f5697b0405777925b6d18874cae4b0e3f25b201dabdf81d11c",
+                  "technique_id": "T1606.001",
+                  "name": "Web Cookies",
+                  "catalog_release": "20",
+                  "version": "1.1",
+                  "relation": "contextual-hypothesis",
+                  "observed": false,
+                  "rationale": "The advisory describes predictable session IDs that could permit unauthorized access. An adversary constructing a cookie containing a guessed ID is a contextual hypothesis related to forged web cookies. No cookie forgery, guessing, account takeover or attack was exercised or observed in the recorded workload; no official CVE-to-ATT&CK link is asserted."
+                }
+              ]
+            }
+          },
+          {
+            "id": "CVE-2025-40923_Containers_Cna_Workarounds",
+            "name": "CVE-2025-40923_Containers_Cna_Workarounds",
+            "description": "Override sid_generator with system entropy; activate through a controlled fresh process",
+            "d3fend_technique": "http://d3fend.mitre.org/ontologies/d3fend.owl#ApplicationConfigurationHardening",
+            "taxonomy_annotations": {
+              "contract": "taxonomy-annotations-v1",
+              "cve_id": "CVE-2025-40923",
+              "effect": "annotation-only",
+              "case_source": {
+                "source_url": "https://lists.security.metacpan.org/cve-announce/msg/31223483/",
+                "source_sha256": "6d8c0a19748c3508c33ba79f816a89ae5758e0ee9ae90e219829b1cb3e6be5b7"
+              },
+              "d3fend": {
+                "source_url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl",
+                "source_sha256": "4909a5bb66b75d2c359624398848936fb56a6b246bcd5cfcd277977a1277753a",
+                "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#ApplicationConfigurationHardening",
+                "technique_id": "D3-ACH",
+                "name": "Application Configuration Hardening",
+                "release": "1.6.0",
+                "mapping_method": "operator-reviewed",
+                "rationale": "The advisory permits overriding sid_generator with a system-entropy function; this changes application configuration to address predictable identifiers. The mapping is an analyst classification, not a MITRE endorsement of this implementation."
+              },
+              "attack_hypotheses": [
+                {
+                  "source_url": "https://attack.mitre.org/versions/v20/techniques/T1606/001/",
+                  "source_sha256": "e4eaecddecd522f5697b0405777925b6d18874cae4b0e3f25b201dabdf81d11c",
+                  "technique_id": "T1606.001",
+                  "name": "Web Cookies",
+                  "catalog_release": "20",
+                  "version": "1.1",
+                  "relation": "contextual-hypothesis",
+                  "observed": false,
+                  "rationale": "The advisory describes predictable session IDs that could permit unauthorized access. An adversary constructing a cookie containing a guessed ID is a contextual hypothesis related to forged web cookies. No cookie forgery, guessing, account takeover or attack was exercised or observed in the recorded workload; no official CVE-to-ATT&CK link is asserted."
+                }
+              ]
+            }
+          }
+        ],
+        "asset_context": null,
+        "graph": {
+          "nodes": [
+            {
+              "id": "CVE-2025-40923_Containers_Cna_Solutions",
+              "type": "strategy"
+            },
+            {
+              "id": "CVE-2025-40923_Containers_Cna_Workarounds",
+              "type": "strategy"
+            },
+            {
+              "id": "CVE-2025-40923",
+              "type": "vulnerability"
+            }
+          ],
+          "edges": [
+            {
+              "from": "CVE-2025-40923",
+              "to": "CVE-2025-40923_Containers_Cna_Solutions"
+            },
+            {
+              "from": "CVE-2025-40923",
+              "to": "CVE-2025-40923_Containers_Cna_Workarounds"
+            },
+            {
+              "from": "CVE-2025-40923_Containers_Cna_Solutions",
+              "to": "CVE-2025-40923_Containers_Cna_Workarounds"
+            },
+            {
+              "from": "CVE-2025-40923_Containers_Cna_Workarounds",
+              "to": "CVE-2025-40923_Containers_Cna_Solutions"
+            }
+          ]
+        },
+        "knowledge_snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+        "ontology_version": "/usr/src/app/plack-bundle/ranking-ontology.owl"
+      },
+      "edge_sources": [
+        {
+          "from": "CVE-2025-40923",
+          "to": "CVE-2025-40923_Containers_Cna_Solutions",
+          "origin": "kg_remediation",
+          "polarity": "deferred_to_shared_reasoner"
+        },
+        {
+          "from": "CVE-2025-40923",
+          "to": "CVE-2025-40923_Containers_Cna_Workarounds",
+          "origin": "kg_remediation",
+          "polarity": "deferred_to_shared_reasoner"
+        },
+        {
+          "from": "CVE-2025-40923_Containers_Cna_Solutions",
+          "to": "CVE-2025-40923_Containers_Cna_Workarounds",
+          "origin": "generator_comparison_ring",
+          "polarity": "deferred_to_shared_reasoner"
+        },
+        {
+          "from": "CVE-2025-40923_Containers_Cna_Workarounds",
+          "to": "CVE-2025-40923_Containers_Cna_Solutions",
+          "origin": "generator_comparison_ring",
+          "polarity": "deferred_to_shared_reasoner"
+        }
+      ]
+    }
+  ],
+  "backend_weights": "not_computed",
+  "assessment_origin": "tool_findings_with_operator_case_catalog",
+  "deployment_verified": false
+}

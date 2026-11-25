@@ -1,0 +1,93 @@
+{
+  "publish_strategy_version": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "decision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "finalization_id": {
+          "type": "string",
+          "pattern": "^FIN_[0-9a-f]{64}$"
+        },
+        "strategy_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}$"
+        }
+      },
+      "required": [
+        "decision_id",
+        "finalization_id",
+        "strategy_id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  },
+  "get_strategy_version": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "owner_msp": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,100}$"
+        },
+        "cve_id": {
+          "type": "string",
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+        },
+        "strategy_id": {
+          "$ref": "#/properties/owner_msp"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{1,5}\\.[0-9]{1,5}\\.[0-9]{1,5}$"
+        }
+      },
+      "required": [
+        "owner_msp",
+        "cve_id",
+        "strategy_id",
+        "version"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  },
+  "search_strategy_versions": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "cve_id": {
+          "type": "string",
+          "pattern": "^CVE-[0-9]{4}-[0-9]{4,}$"
+        },
+        "page_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "bookmark": {
+          "type": "string",
+          "maxLength": 400
+        }
+      },
+      "required": [
+        "cve_id",
+        "page_size",
+        "bookmark"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "output": null
+  }
+}

@@ -5,9 +5,17 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from thesis_agents.backends import BackendSettings, LocalBackend
+from thesis_agents.canonical.camel_catalog import CaseCatalogSettings
 from thesis_agents.canonical.contracts import Assessments, CandidateBinding, PreparationRequest
 from thesis_agents.canonical.preparation import PreparationSettings
-from thesis_agents.mcp.operational_contracts import AbsoluteIRI
+from thesis_agents.mcp.operational_contracts import (
+    POLICY_DIGEST,
+    POLICY_ID,
+    POLICY_V2_ID,
+    AbsoluteIRI,
+    Digest,
+    PolicyID,
+)
 from thesis_agents.mcp.settings import MCPConnectionSettings
 from thesis_agents.mcp.shared_client import SharedMCPProfile
 from thesis_agents.schemas.base import Text
@@ -51,10 +59,12 @@ class RealSources(ProfileModel):
         if self.vulnerability.expected_kind != "real":
             raise ValueError("Real mode requires a real CTI backend")
         if (
-            self.countermeasure_input.expected_kind != "live"
+            self.countermeasure_input.expected_kind not in ("live", "unsupported")
             or self.countermeasure_input.sbom_kind != "provided"
         ):
-            raise ValueError("Real mode requires a provided SBOM and live OSV service")
+            raise ValueError(
+                "Real mode requires a provided SBOM and live or unsupported OSV coverage"
+            )
         # Reuse existing CTI compatibility checks; no runtime tools are instantiated here.
         BackendSettings.model_validate(self.model_dump())
         return self
@@ -73,11 +83,18 @@ class ValidationScope(ProfileModel):
     prohibited_actions: list[Action]
     constraint_mappings: list[CandidateConstraintMapping]
     policy_source: Text
+    policy_id: PolicyID = Field(default=POLICY_ID, exclude_if=lambda value: value == POLICY_ID)
+    policy_digest: Digest = Field(
+        default=POLICY_DIGEST, exclude_if=lambda value: value == POLICY_DIGEST
+    )
 
 
 class RealExecutionProfile(ProfileModel):
     contract: Literal["real-execution-v1"] = "real-execution-v1"
     sources: RealSources
+    candidate_catalog: CaseCatalogSettings | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     preparation: PreparationSettings
     preparation_scope: PreparationScope
     shared: SharedMCPProfile
@@ -86,6 +103,11 @@ class RealExecutionProfile(ProfileModel):
 
     @model_validator(mode="after")
     def coherent_scope(self):
+        if (
+            self.validation.policy_id == POLICY_V2_ID
+            and self.shared.operational_schema_version != 2
+        ):
+            raise ValueError("Operational policy v2 requires MCP schema version 2")
         if self.shared.connection.expected_kind != "real":
             raise ValueError("Real mode requires the shared SaaS bridge configured as real")
         if self.preparation.knowledge_snapshot_id != self.ranking.knowledge_snapshot_id:

@@ -1,0 +1,22 @@
+{
+  "contract": "plack-collection-continuation-v1",
+  "created_at": "2026-11-24T15:38:02.031736+00:00",
+  "user_instruction": "menteniamo il codice fissato",
+  "user_selected_option": "complete_all_12_scheduled_slots_including_failed_outcomes",
+  "original_protocol_sha256": "8086c821709214c80c799beed3331c275b861af35cbf1a552d4fd8240234be5d",
+  "controller": "evaluation/plack-comparison/continue_collection.py",
+  "controller_sha256": "302035794ba13a30044813396ff42b1ece90cf30c25f2e33b2a8f3fc172ab23e",
+  "amendment": "after_three_failed_attempts_record_budget_exhausted_and_continue_next_original_slot",
+  "maximum_attempts_per_slot": 3,
+  "measurement_code": "original_frozen_launchers_and_frozen_run_replications_launch",
+  "same_source_hashes_profiles_model_catalog_snapshot": true,
+  "unexpected_completed_choices": "retained_never_retried",
+  "schedule": "original_12_slots_unchanged",
+  "primary_denominator": "all_12_scheduled_first_attempts",
+  "completed_latency": "conditional_with_actual_n_not_assumed_three",
+  "failed_costs": "all_attempts_retained",
+  "completed_collection": "12_terminal_slots_not_12_successful_workflows",
+  "known_exhausted_slot": "s06-tenant-a-camel-r2",
+  "known_attempts_finished": 8,
+  "known_completed_slots": 5
+}

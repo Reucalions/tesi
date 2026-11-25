@@ -1,0 +1,26 @@
+{
+  "pdf_pages": 2,
+  "maximum_pages": 3,
+  "body_words": 818,
+  "font": "PT Sans",
+  "pdf_fonts_embedded": [
+    "AAAAAA+PTSans-Bold",
+    "AAAAAA+PTSans-Regular"
+  ],
+  "docx_embedded_font_files": 4,
+  "pdf_and_docx_body_match_source": true,
+  "pdf_text_within_page": true,
+  "protected_existing_files_unchanged": 38,
+  "native_word_pagination_verified": false,
+  "sources": [
+    "docs/archivio/relazione-mockup.md",
+    "docs/fonti-e-scelte.md",
+    "docs/tecnica/demo-scenarios.md"
+  ],
+  "files_sha256": {
+    "RelazioneFineTirocinio_AlessandroCosta.pdf": "b3fb75017c74426770a8f7fb618171c58e90ae9db1e00cac2fd83104dff012e3",
+    "RelazioneFineTirocinio_AlessandroCosta.docx": "6de58a18782c60921648ab49ab37623488239d44830f5879b531c316776d0783",
+    "contenuto.json": "0787a73ea0858e3639ee6fa2fcc34d9cadc9ac35d87965347ae7fd4af48dc36a",
+    "relazione.md": "545a8eb14cd7d1cf299aeb2bd46f12fde4bd2fe960b400bc1398f1fc569d558b"
+  }
+}

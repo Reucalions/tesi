@@ -1,0 +1,296 @@
+{
+  "contract": "plack-run-metrics-v1",
+  "measurement_kind": "live_observation",
+  "run_id": "run-b24367101cdd4ee7ad547b363c42a8da",
+  "tenant": "Org2MSP",
+  "mode": "camel",
+  "scope": "comparative_replication",
+  "status": "failed",
+  "workflow_seconds": 591.8875609999523,
+  "phases": [
+    {
+      "phase": "countermeasure",
+      "origin": "camel_task_post_to_result",
+      "attempts": 2,
+      "retries": 1,
+      "errors": 1,
+      "recovered": true,
+      "status": "completed",
+      "duration_seconds": 168.26642537489533,
+      "sampled_peak_tree_rss_bytes": 138543104
+    },
+    {
+      "phase": "preflight",
+      "origin": "configuration_and_input_integrity",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 3.26426245784387,
+      "sampled_peak_tree_rss_bytes": 114098176
+    },
+    {
+      "phase": "semantic_preparation",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 234.87831016699784,
+      "sampled_peak_tree_rss_bytes": 77119488
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 1,
+      "recovered": false,
+      "status": "failed",
+      "duration_seconds": 43.91734199994244,
+      "sampled_peak_tree_rss_bytes": 142966784
+    },
+    {
+      "phase": "telemetry",
+      "origin": "camel_task_post_to_result",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 63.25231829099357,
+      "sampled_peak_tree_rss_bytes": 68288512
+    },
+    {
+      "phase": "vulnerability",
+      "origin": "camel_task_post_to_result",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 42.66334104212001,
+      "sampled_peak_tree_rss_bytes": 68370432
+    }
+  ],
+  "tools": [
+    {
+      "phase": "countermeasure",
+      "name": "collect_countermeasure_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.33400079188868403
+    },
+    {
+      "phase": "countermeasure",
+      "name": "get_context",
+      "calls": 2,
+      "errors": 0,
+      "duration_seconds": 0.2103601668495685
+    },
+    {
+      "phase": "countermeasure",
+      "name": "publish_candidate_strategies",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.023724082857370377
+    },
+    {
+      "phase": "semantic_preparation",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.012378750136122108
+    },
+    {
+      "phase": "semantic_preparation",
+      "name": "prepare_argumentation",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 200.6128739998676
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.018262416822835803
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "rank_remediations",
+      "calls": 1,
+      "errors": 1,
+      "duration_seconds": 0.6593819998670369
+    },
+    {
+      "phase": "telemetry",
+      "name": "collect_runtime_evidence",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.18548941682092845
+    },
+    {
+      "phase": "telemetry",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.17354379198513925
+    },
+    {
+      "phase": "telemetry",
+      "name": "publish_runtime_evidence",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.012224500067532063
+    },
+    {
+      "phase": "vulnerability",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.031837208895012736
+    },
+    {
+      "phase": "vulnerability",
+      "name": "lookup_vulnerabilities",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.24770100018940866
+    },
+    {
+      "phase": "vulnerability",
+      "name": "publish_vulnerability_report",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.006971291033551097
+    }
+  ],
+  "tool_calls": 14,
+  "tool_errors": 1,
+  "phase_errors": 2,
+  "phase_retries": 1,
+  "phase_recoveries": 1,
+  "llm_calls": 25,
+  "llm_errors": 0,
+  "llm_seconds": 383.96607004408725,
+  "llm_tokens": {
+    "prompt_tokens": 148947,
+    "completion_tokens": 1884,
+    "total_tokens": 150831
+  },
+  "transport_retries": null,
+  "transport_retry_scope": "SDK_internal_HTTP_retries_not_instrumented",
+  "memory": {
+    "samples": 581,
+    "interval_seconds": 1.0,
+    "sampled_peak_root_rss_bytes": 215367680,
+    "sampled_peak_tree_rss_bytes": 215367680,
+    "scope": "launcher_and_descendant_processes_excludes_external_services_and_Ollama",
+    "incomplete_samples": 0
+  },
+  "fabric": [
+    {
+      "peer": "peer0.org1.costa.test",
+      "samples": 117,
+      "first_at": "2026-11-24T15:38:41.451822+00:00",
+      "last_at": "2026-11-24T15:48:33.550795+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer0.org2.costa.test",
+      "samples": 117,
+      "first_at": "2026-11-24T15:38:41.473976+00:00",
+      "last_at": "2026-11-24T15:48:33.578183+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer1.org1.costa.test",
+      "samples": 117,
+      "first_at": "2026-11-24T15:38:41.457550+00:00",
+      "last_at": "2026-11-24T15:48:33.562957+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer1.org2.costa.test",
+      "samples": 117,
+      "first_at": "2026-11-24T15:38:41.476877+00:00",
+      "last_at": "2026-11-24T15:48:33.600081+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    }
+  ],
+  "mcp": [
+    {
+      "client": "cti",
+      "name": "assess_software",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.229554
+    },
+    {
+      "client": "shared",
+      "name": "rank_remediations",
+      "calls": 1,
+      "errors": 1,
+      "duration_seconds": 0.638461
+    }
+  ],
+  "collection_errors": {},
+  "coverage": {
+    "phase_timers": true,
+    "resources": true,
+    "fabric": true,
+    "tool_timers": true,
+    "coordinator_retries": true,
+    "sdk_transport_retries": false
+  },
+  "source_digests": {
+    "metrics/events.jsonl": "9b441a9e62434d6ee6406682ea37e7d7bf5c55b9f9be61155cb30cdd449c5d76",
+    "artifacts/shared_mcp_events.jsonl": "53ac06980a90386fb44d27d5ce12e48e6ee14968f88204e6c859f987874c609e",
+    "artifacts/sources/mcp_events.jsonl": "db3d3a3057dfddabd559fdad3f4953076c89a082809f795a6ccb62d12f41578d"
+  },
+  "commits": [],
+  "selected_strategies": []
+}

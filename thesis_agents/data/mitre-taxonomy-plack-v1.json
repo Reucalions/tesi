@@ -1,0 +1,66 @@
+{
+  "contract": "reviewed-mitre-taxonomy-v1",
+  "d3fend": {
+    "release": "1.6.0",
+    "source_url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl",
+    "source_sha256": "4909a5bb66b75d2c359624398848936fb56a6b246bcd5cfcd277977a1277753a",
+    "techniques": {
+      "SoftwareUpdate": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#SoftwareUpdate",
+        "technique_id": "D3-SU",
+        "name": "Software Update"
+      },
+      "ApplicationConfigurationHardening": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#ApplicationConfigurationHardening",
+        "technique_id": "D3-ACH",
+        "name": "Application Configuration Hardening"
+      },
+      "NetworkTrafficFiltering": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#NetworkTrafficFiltering",
+        "technique_id": "D3-NTF",
+        "name": "Network Traffic Filtering"
+      },
+      "InboundTrafficFiltering": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#InboundTrafficFiltering",
+        "technique_id": "D3-ITF",
+        "name": "Inbound Traffic Filtering"
+      },
+      "ExecutionIsolation": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#ExecutionIsolation",
+        "technique_id": "D3-EI",
+        "name": "Execution Isolation"
+      },
+      "CredentialHardening": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#CredentialHardening",
+        "technique_id": "D3-CH",
+        "name": "Credential Hardening"
+      },
+      "AccountLocking": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#AccountLocking",
+        "technique_id": "D3-AL",
+        "name": "Account Locking"
+      },
+      "LocalFilePermissions": {
+        "technique_uri": "http://d3fend.mitre.org/ontologies/d3fend.owl#LocalFilePermissions",
+        "technique_id": "D3-LFP",
+        "name": "Local File Permissions"
+      }
+    }
+  },
+  "attack": {
+    "catalog_release": "20",
+    "techniques": {
+      "T1606.001": {
+        "name": "Web Cookies",
+        "version": "1.1",
+        "source_url": "https://attack.mitre.org/versions/v20/techniques/T1606/001/",
+        "source_sha256": "e4eaecddecd522f5697b0405777925b6d18874cae4b0e3f25b201dabdf81d11c"
+      }
+    }
+  },
+  "case": {
+    "cve_id": "CVE-2025-40923",
+    "source_url": "https://lists.security.metacpan.org/cve-announce/msg/31223483/",
+    "source_sha256": "6d8c0a19748c3508c33ba79f816a89ae5758e0ee9ae90e219829b1cb3e6be5b7"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "contract": "predefined-plack-composition-v1",
+  "plan_id": "PLACK_SECURE_SID_THEN_UPGRADE",
+  "version": "1.0.0",
+  "cve_id": "CVE-2025-40923",
+  "purpose": "Activate the temporary secure SID override on 0.34, then upgrade to 0.36 while retaining that application configuration.",
+  "initial_state": {"session_version": "0.34", "sid_generator": "library_default"},
+  "steps": [
+    {
+      "position": 1,
+      "strategy_id": "S_PLACK_SECURE_SID",
+      "action": "configure_sid_generator",
+      "depends_on": [],
+      "requires_state": {"session_version": "0.34", "sid_generator": "library_default"},
+      "expected_state": {"session_version": "0.34", "sid_generator": "secure_override"},
+      "compatibility_requirement": "none"
+    },
+    {
+      "position": 2,
+      "strategy_id": "S_PLACK_UPGRADE",
+      "action": "upgrade",
+      "depends_on": [1],
+      "requires_state": {"session_version": "0.34", "sid_generator": "secure_override"},
+      "expected_state": {"session_version": "0.36", "sid_generator": "secure_override"},
+      "compatibility_requirement": "same_application_override_across_upgrade"
+    }
+  ],
+  "effects_scope": "hypothetical_after_successful_authorized_activation",
+  "session_continuity_across_restart": "not_verified",
+  "action_execution": "not_performed"
+}

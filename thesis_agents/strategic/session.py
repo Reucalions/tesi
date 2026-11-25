@@ -99,6 +99,11 @@ class NativeStrategicSession:
             },
             "artifact_producers": {
                 **{name: ARTIFACT_OWNERS[name] for name in self.inputs},
+                **(
+                    {"candidate_strategies": "OperatorCaseCatalog"}
+                    if self.inputs["candidate_strategies"].get("producer") == "OperatorCaseCatalog"
+                    else {}
+                ),
                 "canonical_preparation": "SemanticPreparationAgent",
             },
             "next_operation": self.next_operation(),

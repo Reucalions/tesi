@@ -1,5 +1,13 @@
 # Porting dei servizi condivisi su costa-thesis
 
+## Aggiornamento del 17 novembre 2026
+
+Completato il porting preparatorio di testbed, file Docker e strumenti di
+osservabilità dalle teste Principe verificate. Copiati 25 file nei due working
+tree `costa-thesis`, preservando i sorgenti Costa precedenti; nessun deployment
+o commit. [Dettaglio, limiti e verifiche](integrazioni/porting-testbed-principe.md).
+Le sezioni successive conservano la cronologia dei porting precedenti.
+
 Il 30 ottobre 2026 sono stati trasferiti selettivamente i componenti condivisi
 da `principe-thesis` alle copie locali di `costa-thesis` nei due repository esterni.
 Le modifiche sono nel working tree: nessun commit, push o cambio di branch.

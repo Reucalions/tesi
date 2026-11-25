@@ -1,0 +1,1 @@
+Fixture registrate del caso Plack per test offline della composizione. Le ricevute non attestano una nuova esecuzione di test sul ledger. I record A/B e le evidenze sono copie dei collaudi della baseline deterministica.

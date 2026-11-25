@@ -1,0 +1,254 @@
+{
+  "status": "collection_completed_with_failures",
+  "slots": 12,
+  "completed_slots": 11,
+  "accepted": [
+    {
+      "slot": 1,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 1,
+      "slot_id": "s01-tenant-a-deterministic-r1",
+      "attempt": "s01-tenant-a-deterministic-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 2,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 1,
+      "slot_id": "s02-tenant-b-camel-r1",
+      "attempt": "s02-tenant-b-camel-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 3,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 1,
+      "slot_id": "s03-tenant-a-camel-r1",
+      "attempt": "s03-tenant-a-camel-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 4,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 1,
+      "slot_id": "s04-tenant-b-deterministic-r1",
+      "attempt": "s04-tenant-b-deterministic-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 5,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 2,
+      "slot_id": "s05-tenant-b-deterministic-r2",
+      "attempt": "s05-tenant-b-deterministic-r2-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 7,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 2,
+      "slot_id": "s07-tenant-b-camel-r2",
+      "attempt": "s07-tenant-b-camel-r2-a3",
+      "status": "completed",
+      "attempts": 3
+    },
+    {
+      "slot": 8,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 2,
+      "slot_id": "s08-tenant-a-deterministic-r2",
+      "attempt": "s08-tenant-a-deterministic-r2-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 9,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 3,
+      "slot_id": "s09-tenant-a-camel-r3",
+      "attempt": "s09-tenant-a-camel-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 10,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 3,
+      "slot_id": "s10-tenant-b-deterministic-r3",
+      "attempt": "s10-tenant-b-deterministic-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 11,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 3,
+      "slot_id": "s11-tenant-a-deterministic-r3",
+      "attempt": "s11-tenant-a-deterministic-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 12,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 3,
+      "slot_id": "s12-tenant-b-camel-r3",
+      "attempt": "s12-tenant-b-camel-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    }
+  ],
+  "failed_slots": [
+    {
+      "slot": 6,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 2,
+      "slot_id": "s06-tenant-a-camel-r2",
+      "attempt": "s06-tenant-a-camel-r2-a3",
+      "status": "budget_exhausted",
+      "attempts": 3
+    }
+  ],
+  "results": [
+    {
+      "slot": 1,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 1,
+      "slot_id": "s01-tenant-a-deterministic-r1",
+      "attempt": "s01-tenant-a-deterministic-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 2,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 1,
+      "slot_id": "s02-tenant-b-camel-r1",
+      "attempt": "s02-tenant-b-camel-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 3,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 1,
+      "slot_id": "s03-tenant-a-camel-r1",
+      "attempt": "s03-tenant-a-camel-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 4,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 1,
+      "slot_id": "s04-tenant-b-deterministic-r1",
+      "attempt": "s04-tenant-b-deterministic-r1-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 5,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 2,
+      "slot_id": "s05-tenant-b-deterministic-r2",
+      "attempt": "s05-tenant-b-deterministic-r2-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 6,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 2,
+      "slot_id": "s06-tenant-a-camel-r2",
+      "attempt": "s06-tenant-a-camel-r2-a3",
+      "status": "budget_exhausted",
+      "attempts": 3
+    },
+    {
+      "slot": 7,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 2,
+      "slot_id": "s07-tenant-b-camel-r2",
+      "attempt": "s07-tenant-b-camel-r2-a3",
+      "status": "completed",
+      "attempts": 3
+    },
+    {
+      "slot": 8,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 2,
+      "slot_id": "s08-tenant-a-deterministic-r2",
+      "attempt": "s08-tenant-a-deterministic-r2-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 9,
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "repetition": 3,
+      "slot_id": "s09-tenant-a-camel-r3",
+      "attempt": "s09-tenant-a-camel-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 10,
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "repetition": 3,
+      "slot_id": "s10-tenant-b-deterministic-r3",
+      "attempt": "s10-tenant-b-deterministic-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 11,
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "repetition": 3,
+      "slot_id": "s11-tenant-a-deterministic-r3",
+      "attempt": "s11-tenant-a-deterministic-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "slot": 12,
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "repetition": 3,
+      "slot_id": "s12-tenant-b-camel-r3",
+      "attempt": "s12-tenant-b-camel-r3-a1",
+      "status": "completed",
+      "attempts": 1
+    }
+  ],
+  "protocol_sha256": "8086c821709214c80c799beed3331c275b861af35cbf1a552d4fd8240234be5d",
+  "continuation_policy_sha256": "759c19aadda0ca50101a6312f3603b1e037f54c4de28c90a7fcf3a3fa0e17579",
+  "attempt_count": 16
+}

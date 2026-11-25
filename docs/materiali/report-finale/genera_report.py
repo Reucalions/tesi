@@ -11,6 +11,8 @@ import html
 import json
 import math
 import re
+import shutil
+import unicodedata
 from pathlib import Path
 from uuid import uuid4
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -23,6 +25,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 from lxml import etree
+from PIL import Image as PILImage
+from PIL import ImageDraw, ImageFont
 from reportlab.graphics import renderPDF
 from reportlab.graphics.shapes import Drawing, Polygon, PolyLine, Rect, String
 from reportlab.lib import colors
@@ -369,6 +373,14 @@ def styles():
             backColor=colors.HexColor(LIGHT),
             borderPadding=9,
         ),
+        "reference": ParagraphStyle(
+            "Reference",
+            fontName="Report",
+            fontSize=10.2,
+            leading=13,
+            textColor=colors.HexColor(INK),
+            spaceAfter=6,
+        ),
     }
 
 
@@ -478,29 +490,25 @@ def make_pdf():
             continue
         story.append(Paragraph(pdf_markup(page["title"]), st["title"]))
         for b in page["blocks"]:
-            if b["type"] in ["paragraph", "heading", "note"]:
+            if b["type"] in ["paragraph", "heading", "note", "reference"]:
                 story.append(
                     Paragraph(
                         pdf_markup(b["text"]),
-                        st[{"paragraph": "body", "heading": "heading", "note": "note"}[b["type"]]],
+                        st[
+                            {
+                                "paragraph": "body",
+                                "heading": "heading",
+                                "note": "note",
+                                "reference": "reference",
+                            }[b["type"]]
+                        ],
                     )
                 )
             elif b["type"] == "table":
                 story.extend(table_pdf(b, st))
             elif b["type"] == "figure":
                 # Vector PDF is inserted after layout, preserving text and embedded fonts.
-                w, h = (
-                    960,
-                    {
-                        "architettura-mockup": 430,
-                        "architettura-completa": 560,
-                        "grafo-canonico": 350,
-                        "provenienza": 320,
-                        "flusso-semantico-c1": 330,
-                        "grafo-c1": 180,
-                    }[b["name"]],
-                )
-                use_h = min(b["height"], TEXT_WIDTH * h / w)
+                _, use_h = figure_size(b)
                 story.append(Spacer(TEXT_WIDTH, use_h))
                 story[-1]._report_figure = b["name"]
                 story.append(Paragraph(pdf_markup(b["caption"], italic=True), st["caption"]))
@@ -550,12 +558,19 @@ def make_pdf():
     outline = []
     for index, page in enumerate(DATA["pages"][1:], 2):
         title = page["title"]
-        level = 2 if re.match(r"^[3-6]\.\d", title) else 1
+        level = 2 if re.match(r"^[3-7]\.\d", title) else 1
         outline.append([level, title, index])
     pdf.set_toc(outline)
     final = pdf.tobytes(garbage=4, deflate=True)
     pdf.close()
     path.write_bytes(final)
+
+
+def figure_size(block):
+    with pymupdf.open(HERE / (block["name"] + ".pdf")) as source:
+        bounds = source[0].rect
+        height = min(block["height"], TEXT_WIDTH * bounds.height / bounds.width)
+        return height * bounds.width / bounds.height, height
 
 
 def set_font(run, size=None, bold=False, italic=False, color=None):
@@ -615,10 +630,19 @@ def paragraph(doc, text, kind="body"):
         item.alignment = WD_ALIGN_PARAGRAPH.CENTER
         fmt.space_before = Pt(8)
         fmt.space_after = Pt(12)
+    elif kind == "reference":
+        fmt.line_spacing = Pt(13)
+        fmt.space_after = Pt(6)
     inline_docx(
         item,
         text,
-        9.1 if kind == "caption" else 12 if kind == "heading" else BODY_SIZE,
+        9.1
+        if kind == "caption"
+        else 10.2
+        if kind == "reference"
+        else 12
+        if kind == "heading"
+        else BODY_SIZE,
         bold=kind == "heading",
         italic=kind == "caption",
         color=MUTED if kind == "caption" else INK,
@@ -805,11 +829,16 @@ def make_docx():
         title.paragraph_format.keep_with_next = True
         inline_docx(title, page["title"], 19, bold=True, color=TEAL)
         for b in page["blocks"]:
-            if b["type"] in ["paragraph", "heading", "note"]:
+            if b["type"] in ["paragraph", "heading", "note", "reference"]:
                 paragraph(
                     doc,
                     b["text"],
-                    {"paragraph": "body", "heading": "heading", "note": "note"}[b["type"]],
+                    {
+                        "paragraph": "body",
+                        "heading": "heading",
+                        "note": "note",
+                        "reference": "reference",
+                    }[b["type"]],
                 )
             elif b["type"] == "table":
                 table_docx(doc, b)
@@ -818,8 +847,11 @@ def make_docx():
                 para.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 para.paragraph_format.space_after = Pt(0)
                 para.paragraph_format.line_spacing = 1
+                width, height = figure_size(b)
                 para.add_run().add_picture(
-                    str(HERE / (b["name"] + ".png")), width=Inches(TEXT_WIDTH / 72)
+                    str(HERE / (b["name"] + ".png")),
+                    width=Inches(width / 72),
+                    height=Inches(height / 72),
                 )
                 paragraph(doc, b["caption"], "caption")
     settings = doc.settings.element
@@ -869,7 +901,7 @@ def make_markdown():
     for page in DATA["pages"][1:]:
         out.extend(["## " + markdown(page["title"]), ""])
         for b in page["blocks"]:
-            if b["type"] in ["paragraph", "note"]:
+            if b["type"] in ["paragraph", "note", "reference"]:
                 out.extend([markdown(b["text"]), ""])
             elif b["type"] == "heading":
                 out.extend(["### " + markdown(b["text"]), ""])
@@ -893,6 +925,34 @@ def make_markdown():
     (HERE / "report.md").write_text("\n".join(out))
 
 
+def make_previews():
+    with pymupdf.open(HERE / "report.pdf") as pdf:
+        thumbnails = []
+        label_font = ImageFont.truetype(str(MATERIALS / "fonts/PT_Sans-Web-Bold.ttf"), 14)
+        for index, page in enumerate(pdf, 1):
+            page.get_pixmap(matrix=pymupdf.Matrix(1.4, 1.4), alpha=False).save(
+                HERE / f"pagina-{index}.png"
+            )
+            image = PILImage.open(HERE / f"pagina-{index}.png").convert("RGB")
+            image.thumbnail((210, 298), PILImage.Resampling.LANCZOS)
+            thumb = PILImage.new("RGB", (226, 330), "#EAF0F3")
+            thumb.paste(image, ((226 - image.width) // 2, 25))
+            ImageDraw.Draw(thumb).text((10, 4), str(index), font=label_font, fill=INK)
+            thumbnails.append(thumb)
+
+        def sheet(name, indices, columns):
+            rows = math.ceil(len(indices) / columns)
+            canvas = PILImage.new("RGB", (columns * 226, rows * 330), "#EAF0F3")
+            for offset, index in enumerate(indices):
+                canvas.paste(
+                    thumbnails[index - 1], ((offset % columns) * 226, (offset // columns) * 330)
+                )
+            canvas.save(HERE / name)
+
+        sheet("anteprima.png", list(range(1, len(pdf) + 1)), 5)
+        sheet("anteprima-plack.png", [*range(21, 28), *range(35, 39)], 4)
+
+
 def verify():
     pdf = pymupdf.open(HERE / "report.pdf")
     texts = [page.get_text() for page in pdf]
@@ -914,10 +974,48 @@ def verify():
         "novembre",
         "ottobre",
         "settembre",
+        "gennaio",
+        "febbraio",
+        "marzo",
+        "aprile",
+        "maggio",
+        "giugno",
+        "luglio",
+        "agosto",
+        "dicembre",
+        "--backend-mode",
+        "--mode",
+        "rank_remediations",
+        "validate_countermeasure",
+        "get_decision",
+        "get_provenance",
+        "finalize_recommendation",
+        "get_finalization",
     ]
+    months = {
+        "gennaio",
+        "febbraio",
+        "marzo",
+        "aprile",
+        "maggio",
+        "giugno",
+        "luglio",
+        "agosto",
+        "settembre",
+        "ottobre",
+        "novembre",
+        "dicembre",
+    }
     for word in forbidden:
-        if word in full:
+        found = (
+            re.search(r"\b" + re.escape(word) + r"\b", full, re.IGNORECASE)
+            if word in months
+            else word in full
+        )
+        if found:
             raise ValueError("Prohibited operational reference: " + word)
+    if re.search(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{1,2}/\d{4}\b", full):
+        raise ValueError("Calendar date in report narrative")
     if "Saverio Ieva" not in full or "Information Systems Design and Big Data" not in full:
         raise ValueError("Cover metadata missing")
     bounds = []
@@ -958,13 +1056,44 @@ def verify():
         font_parts = [x for x in z.namelist() if x.endswith(".odttf")]
         if len(font_parts) != 4:
             raise ValueError("Missing embedded Word fonts")
+        word_text = "".join(tree.xpath("//w:t/text()", namespaces=ns))
+        image_parts = [name for name in z.namelist() if name.startswith("word/media/")]
+        expected_figures = sum(b["type"] == "figure" for p in DATA["pages"] for b in p["blocks"])
+        if len(image_parts) != expected_figures + 1:
+            raise ValueError("Word figure count differs from the report")
+
+    def normalized(text):
+        return re.sub(r"\s+", "", unicodedata.normalize("NFKC", str(text)))
+
+    verified_blocks = 0
+    for index, page in enumerate(DATA["pages"][1:], 1):
+        printed, word = normalized(texts[index]), normalized(word_text)
+        for block in page["blocks"]:
+            required = [block["text"]] if "text" in block else []
+            if block.get("caption"):
+                required.append(block["caption"])
+            if block["type"] == "table":
+                required.extend(block["headers"])
+                required.extend(cell for row in block["rows"] for cell in row)
+            for text in required:
+                if normalized(text) not in printed or normalized(text) not in word:
+                    raise ValueError(f"Content missing in PDF/Word on page {index + 1}: {text}")
+                verified_blocks += 1
+    table_captions = [
+        b["caption"]
+        for p in DATA["pages"]
+        for b in p["blocks"]
+        if b["type"] == "table" and b.get("caption")
+    ]
+    assert [int(re.match(r"Tabella (\d+)\.", text)[1]) for text in table_captions] == list(
+        range(1, len(table_captions) + 1)
+    )
     notation_probes = {
         "TelemetryAgent": "term",
         "hasAffectedPackage": "term",
         "S_UPGRADE": "identifier",
         "requires_prerequisites": "identifier",
         "maintenance_window": "identifier",
-        "--backend-mode mockup": "identifier",
         "a": "alias",
         "c": "alias",
         "r": "alias",
@@ -994,6 +1123,7 @@ def verify():
     original = json.loads((HERE / "originali-protetti.json").read_text())
     if any(sha(ROOT / p) != v for p, v in original.items()):
         raise ValueError("Manual document altered")
+    shutil.copy2(HERE / "report.pdf", HERE / "ReportFinale_AlessandroCosta.pdf")
     report = {
         "pdf_pages": len(pdf),
         "page_limit": DATA["metadata"]["max_pages"],
@@ -1004,6 +1134,9 @@ def verify():
             "An earlier Microsoft Word check timed out."
         ),
         "word_tables": tables,
+        "numbered_tables": len(table_captions),
+        "figures": expected_figures,
+        "narrative_and_table_items_verified_in_pdf_and_word": verified_blocks,
         "pdf_font_faces": sorted(font_names),
         "embedded_pdf_fonts": embedded,
         "embedded_word_font_files": 4,
@@ -1032,9 +1165,19 @@ def verify():
 
 
 if __name__ == "__main__":
+    from figure_plack import create as create_plack_figures
+    from verifica_caso import verify as verify_semantic_case
+    from verifica_dati import verify as verify_historical_data
+    from verifica_plack import verify as verify_plack_data
+
     register_fonts()
     diagrams()
+    create_plack_figures(Diagram)
     make_pdf()
     make_docx()
     make_markdown()
+    verify_historical_data()
+    verify_semantic_case()
+    verify_plack_data()
+    make_previews()
     verify()

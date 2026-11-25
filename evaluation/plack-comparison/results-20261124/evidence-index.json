@@ -1,0 +1,382 @@
+[
+  {
+    "attempt": "s01-tenant-a-deterministic-r1-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s01-tenant-a-deterministic-r1-a1/manifest.json",
+        "sha256": "7840cbb66bb4a62136d39a11b2552e48938dd79ad7633e67a459026f61849911"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s01-tenant-a-deterministic-r1-a1/metrics/summary.json",
+        "sha256": "7f9cdba9c1045f292ff727597cfa1796278a1386f37454ab5696ce94c0587ed3"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s01-tenant-a-deterministic-r1-a1/metrics/events.jsonl",
+        "sha256": "ed558d6b6a7cf5751628c0b63c767c908bf2634a40cab56c403f107594e1fd6a"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s01-tenant-a-deterministic-r1-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "44536e068e3c8e6aa35de9537bf35e824235f8b20164a8991f5d36fb1777de8d"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s01-tenant-a-deterministic-r1-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "7cbb04b3c8ffac29ed66da99cd6aed487df4051963b5787e134612f027281cf7"
+      }
+    }
+  },
+  {
+    "attempt": "s02-tenant-b-camel-r1-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s02-tenant-b-camel-r1-a1/manifest.json",
+        "sha256": "5638fa26d3b44f9ef791f755f4af499a8a2d8a8d85364165e85e25dfa805c711"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s02-tenant-b-camel-r1-a1/metrics/summary.json",
+        "sha256": "73ac8646e06ae9cf7c6f5db6f7e1810fe34e348c0c3d9883bd293f8b921dcb28"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s02-tenant-b-camel-r1-a1/metrics/events.jsonl",
+        "sha256": "39e8ed6710646ad6230ec544b0f832b9b4fbbdc9dc3eaa3292d0f90075f61776"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s02-tenant-b-camel-r1-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "6d0c98096e9fd40ce3a63f26361357784b86195f2add06a9584ae02f1eafcf6a"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s02-tenant-b-camel-r1-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "9885cd8a6f2cb2e22df091a2ecaad4df4d97f5dd6efed042d64a0893fee51a9c"
+      }
+    }
+  },
+  {
+    "attempt": "s03-tenant-a-camel-r1-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s03-tenant-a-camel-r1-a1/manifest.json",
+        "sha256": "c236bb820d95a8e2ef00c0f54b0760bb72084c5c8ead0dbf20ad4d214dc23a5b"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s03-tenant-a-camel-r1-a1/metrics/summary.json",
+        "sha256": "137b1934d567450c91c9b7f643ea8b58211f0765c404c3c4496768e0a8fe450e"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s03-tenant-a-camel-r1-a1/metrics/events.jsonl",
+        "sha256": "65834ba424aabd1ab16c8a0cd73adcdaa55e90c049c7052afa0708755cae9f7f"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s03-tenant-a-camel-r1-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "df553ee45513afeb67285055c1254669ffd134823bfa499bb7dc264d604fb512"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s03-tenant-a-camel-r1-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "9c627e5fba3abc73ca201d8757948c75b6e3624e1c4fd3c4cd9f04e99f89e524"
+      }
+    }
+  },
+  {
+    "attempt": "s04-tenant-b-deterministic-r1-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s04-tenant-b-deterministic-r1-a1/manifest.json",
+        "sha256": "b5322e7caa354fda2a93942f4bfec16bde7496e9a612cd440698ee31f649569f"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s04-tenant-b-deterministic-r1-a1/metrics/summary.json",
+        "sha256": "39de88a651f53a53ece41c072ab21970e6045bf930e53a943ed4a7710ac932c0"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s04-tenant-b-deterministic-r1-a1/metrics/events.jsonl",
+        "sha256": "5a159bb69573f077bb497034ac89628e57e69653b8dacece85efb6c448a12ffe"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s04-tenant-b-deterministic-r1-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "80ca6c9aa80205860647045835a8502f71f908e8158468ef34c669e990e2f6c4"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s04-tenant-b-deterministic-r1-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "4304ae5aaaa2be08c415aaffca2cd8fb8e6b7927113db87916e10522646714d0"
+      }
+    }
+  },
+  {
+    "attempt": "s05-tenant-b-deterministic-r2-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s05-tenant-b-deterministic-r2-a1/manifest.json",
+        "sha256": "b8ad201239cccef74f35f14540ba084149c66a81a8723011871fd2bf4c9f0953"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s05-tenant-b-deterministic-r2-a1/metrics/summary.json",
+        "sha256": "4d3a213b0d247ae729f9825443f3f0898f0c722323e2178d82b4949686c2acc1"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s05-tenant-b-deterministic-r2-a1/metrics/events.jsonl",
+        "sha256": "acd22a31ada5dcf7941de38c06450ca451f9adad42b5b5d903a9e13f4483833c"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s05-tenant-b-deterministic-r2-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "c803b176010256613aaf0c6978c68259dfd75756b30dce6a6c6a3545a0465307"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s05-tenant-b-deterministic-r2-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "2bae213801eab16803de2dfd5384556e625dce2f2d00bc850c4e5cbb4ffb4310"
+      }
+    }
+  },
+  {
+    "attempt": "s06-tenant-a-camel-r2-a1",
+    "status": "failed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a1/manifest.json",
+        "sha256": "a710158b577f0ff0aa5ba77fc36eb72bed6aba68c754274814b5db1f3f4fd0c5"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a1/metrics/summary.json",
+        "sha256": "912d063a127e024a8e352130b9a1f8254a5953fcae7c5a0b1660ef166396601f"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a1/metrics/events.jsonl",
+        "sha256": "9bb081ce301724d8d915c4faf941320d8f68b7b7d77c409badde250fbb7ef313"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "a8c006e94bd79c1c635bcef86bc4826ed4513fd0bb2721e1694cd1b365422f9e"
+      }
+    }
+  },
+  {
+    "attempt": "s06-tenant-a-camel-r2-a2",
+    "status": "failed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a2/manifest.json",
+        "sha256": "818323d2139d9f45c1a9611cc85280ca888592fbb2057ac987cdf67a18db247e"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a2/metrics/summary.json",
+        "sha256": "cb2f890d950fba756329a63de929764c45f4d710d1ef85d84f2743b7ed9b3a0b"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a2/metrics/events.jsonl",
+        "sha256": "f0fdce3e3d4bceb9b77caafe173b49f7e4239d60ee1b212eb0a7e26f8922bec1"
+      }
+    }
+  },
+  {
+    "attempt": "s06-tenant-a-camel-r2-a3",
+    "status": "failed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a3/manifest.json",
+        "sha256": "29534669034274f6b626f87ed5c4d57470a1c86caed452412f76df9c031482b4"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a3/metrics/summary.json",
+        "sha256": "a5c3c732fb1ab2c38e6396fdd0a951d0bb9a794511b58ecdcd6e594dbab51e6b"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s06-tenant-a-camel-r2-a3/metrics/events.jsonl",
+        "sha256": "9639cfdd72d6d70107efcda59f8942562a0defaff9c31bb967cae05c5c3eb882"
+      }
+    }
+  },
+  {
+    "attempt": "s07-tenant-b-camel-r2-a1",
+    "status": "failed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a1/manifest.json",
+        "sha256": "bde7596ba4ad1ebd3abde71230f57cf3e45ec6433f28d324be386f7cddab34c5"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a1/metrics/summary.json",
+        "sha256": "0f56d72d34ce1714aae472d2fc5636e404397f73f123d64f024844c4b638edd2"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a1/metrics/events.jsonl",
+        "sha256": "9b441a9e62434d6ee6406682ea37e7d7bf5c55b9f9be61155cb30cdd449c5d76"
+      }
+    }
+  },
+  {
+    "attempt": "s07-tenant-b-camel-r2-a2",
+    "status": "failed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a2/manifest.json",
+        "sha256": "5e9601527078a5f965326bbea89f6342a85b2424070a8fcc95e4aa51e4cb7169"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a2/metrics/summary.json",
+        "sha256": "afaf645c59eaa35dc318c849697a39665329fe9389e855a6da7a7e484be0f505"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a2/metrics/events.jsonl",
+        "sha256": "41cbc623c7bf1523b45662d5c08b90905666dadc81e7fdbb980052ec2443ada2"
+      }
+    }
+  },
+  {
+    "attempt": "s07-tenant-b-camel-r2-a3",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a3/manifest.json",
+        "sha256": "4b4a2410e1022cb897bbd266ac395bcb75df053e731bb8ca6283b34112ce3b33"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a3/metrics/summary.json",
+        "sha256": "25be6969a9d919992fa78ea8c2966bb821751140330965ed4e43fd4a891eab26"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a3/metrics/events.jsonl",
+        "sha256": "c22cf4c3bd2f8e989f689282017dae34ec461236f1118833b0985d25732cd601"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a3/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "88af183555018d9a0a2a54b9177a1e247cff876bd3886d739ac1f37f91275d88"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s07-tenant-b-camel-r2-a3/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "d9504e632d512238f85a778a2d24eaf41dc8eb91cf4962db37c9148d3b0ee244"
+      }
+    }
+  },
+  {
+    "attempt": "s08-tenant-a-deterministic-r2-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s08-tenant-a-deterministic-r2-a1/manifest.json",
+        "sha256": "f7b6d6a73fafcf0c051531288868aac423ccc660c0a9fd76ec3e398d4a0d8894"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s08-tenant-a-deterministic-r2-a1/metrics/summary.json",
+        "sha256": "d3a40a88c133ebc958ab0f7d6052877d542b120ac67112d444fadf64ebf55435"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s08-tenant-a-deterministic-r2-a1/metrics/events.jsonl",
+        "sha256": "17a6f38e8040a2352d1f4651aa956bf089ad4ac44588290023ea6a3582a25e37"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s08-tenant-a-deterministic-r2-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "3b311d1cfc34e85ba40cee1f1498eee1234a3ed7eb6b568ec54dbd70b63f1a39"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s08-tenant-a-deterministic-r2-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "5b82b7e035a38a122064062b296cbaee562d797b96e83796585cc25d5df3584c"
+      }
+    }
+  },
+  {
+    "attempt": "s09-tenant-a-camel-r3-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s09-tenant-a-camel-r3-a1/manifest.json",
+        "sha256": "94eb7c319de7a14f20db9d1e035fe365c7ab778c3de36597a5d599e79a9af99f"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s09-tenant-a-camel-r3-a1/metrics/summary.json",
+        "sha256": "c4eca0b3d4a8175a18d5fb537bcf1b14a025252aba815418c2a70ffbe4bb6916"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s09-tenant-a-camel-r3-a1/metrics/events.jsonl",
+        "sha256": "41886f237bcc6641cfe34ebd3d8f6722b63d6593b1d412a7f1c87595ed236e5d"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s09-tenant-a-camel-r3-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "dceae30846c911efc1a79490741392e6d355dbf052af162194969d8f1d983993"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s09-tenant-a-camel-r3-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "e44180e7b15ee6dba4fdaf6c1a110cf040042fbf923af5e845483a357d18be0a"
+      }
+    }
+  },
+  {
+    "attempt": "s10-tenant-b-deterministic-r3-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s10-tenant-b-deterministic-r3-a1/manifest.json",
+        "sha256": "60cf6231cf468272d7099c16f88ca65cecf8020b58cf59935a460e9705717739"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s10-tenant-b-deterministic-r3-a1/metrics/summary.json",
+        "sha256": "916042dd3e5f807e5cf817bdbda4bd47c7d874007cb70078f01cb5c4d26d80fc"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s10-tenant-b-deterministic-r3-a1/metrics/events.jsonl",
+        "sha256": "63ab09b00c6fa1fbb035467a277be001fcb28a3a1a29de74e6ae1121bdaee1bf"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s10-tenant-b-deterministic-r3-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "1139f60abbcc1b2435ad2a7158bbf258c715dd897c65ce884043a094c79a4c26"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s10-tenant-b-deterministic-r3-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "aaa19c285f61150a831362f306cad307ea90b1a8cd59113463f7970f8da384f6"
+      }
+    }
+  },
+  {
+    "attempt": "s11-tenant-a-deterministic-r3-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s11-tenant-a-deterministic-r3-a1/manifest.json",
+        "sha256": "4f42d6a06a6288c5dcf7f051436898a51a78a6c55145dc3fbceaeed368f002ca"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s11-tenant-a-deterministic-r3-a1/metrics/summary.json",
+        "sha256": "4239d9ab5cf742aa611ab37062ff2765638b76f77b750939ed11758bf19c25cb"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s11-tenant-a-deterministic-r3-a1/metrics/events.jsonl",
+        "sha256": "f0a19e68a9a8fba83c6a34caf26a4e3232bd3ac97ed0a1ce0562797849b27e46"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s11-tenant-a-deterministic-r3-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "308dc72eab443ee1b4874607a796ec537b75cbc4fec771a30fa1a0a8d33f140f"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s11-tenant-a-deterministic-r3-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "20a0a0e5df528aa9ec7d8368ad9dcd50fa95c53c83f6e05e50ecde4828f1649a"
+      }
+    }
+  },
+  {
+    "attempt": "s12-tenant-b-camel-r3-a1",
+    "status": "completed",
+    "files": {
+      "manifest.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s12-tenant-b-camel-r3-a1/manifest.json",
+        "sha256": "fa5e75c758ff25e33d6ef281c4945bc42712ecb3423def0f81fb7c193111900c"
+      },
+      "metrics/summary.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s12-tenant-b-camel-r3-a1/metrics/summary.json",
+        "sha256": "5b3d997c8568b67b22e6f2bef3aca3ff3a6cac0f894af7a2e31269eac60269f5"
+      },
+      "metrics/events.jsonl": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s12-tenant-b-camel-r3-a1/metrics/events.jsonl",
+        "sha256": "029d3694afadb941302e18d8d24c46e83143ff50367089c71829735100118b67"
+      },
+      "artifacts/finalization/native_strategic_finalization.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s12-tenant-b-camel-r3-a1/artifacts/finalization/native_strategic_finalization.json",
+        "sha256": "8a77aa5ae678249d98ed8d664104735800a8c9e02eb879b54c25c56107b8feae"
+      },
+      "artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json": {
+        "source": "/Users/reucalion/tesi/output/plack-replications-20261124/runs/s12-tenant-b-camel-r3-a1/artifacts/finalization/native/CVE-2025-40923/finalize_recommendation.json",
+        "sha256": "27e9839aafc6bc30b8bc4bb97041b029bc741c967d86793e121182b4bef4e20d"
+      }
+    }
+  }
+]

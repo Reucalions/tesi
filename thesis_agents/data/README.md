@@ -6,6 +6,19 @@ senza titoli/descrizioni e outputSchema esplicitamente assente; gli output sono
 validati in `mcp/shared_contracts.py`. Provenienza e collaudo:
 `output/mcp-stdio-20261031/discovery.json` e `framework-smoke-r1/`.
 
+`shared-mcp-schemas-v2.json` aggiunge la discovery operativa per
+`configure_sid_generator` e la policy v2. Il client la seleziona soltanto con
+`operational_schema_version: 2`; il bridge richiede
+`FABLO_OPERATIONAL_SCHEMA_VERSION=2`. Il file v1 è conservato invariato.
+Vedere il [contratto del workaround Plack](../../docs/integrazioni/workaround-plack-contratto-operativo.md).
+
+`shared-mcp-taxonomy-v1.json` estende soltanto il ranking con annotazioni
+versionate, selezionate tramite `taxonomy_schema_version: 1` e
+`FABLO_TAXONOMY_SCHEMA_VERSION=1`. `mitre-taxonomy-plack-v1.json` fissa le
+identità e le fonti ufficiali del caso: D3FEND 1.6.0 e un'ipotesi ATT&CK
+contestuale con `observed=false`. I metadati non sono pesi del ranking.
+Vedere il [raccordo Plack](../../docs/integrazioni/plack-tassonomie.md).
+
 Questa directory contiene l'ingresso dimostrativo del prototipo. Il JSON resta privo di commenti perché il formato non li ammette: questa guida ne spiega i campi senza aggiungere chiavi estranee al contratto Pydantic.
 
 I quattro input `demo_*.json` preparano il caso nominale, l'assenza di una finestra
@@ -35,6 +48,7 @@ I campi booleani usano `true` e `false` JSON, senza virgolette. Campi sconosciut
 | `isolate` | `network_isolation` |
 | `block_deployment` | `deployment_control` |
 | `monitor` | `monitoring` |
+| `configure_sid_generator` | `configuration_change_permitted`, `sid_generator_override_supported`, `system_entropy_available`, `secure_generator_implementation_verified`, `configuration_activation_verified` |
 
 La candidata può aggiungere nomi in `prerequisites`; il tool li somma a quelli obbligatori. Omettere un prerequisito nella proposta non elimina il requisito imposto dal backend. `constraints`, invece, appartiene alle candidate e contiene note testuali che il mock non interpreta.
 
@@ -63,3 +77,9 @@ Per provare variazioni, crea un altro JSON e passalo con `--input`, mantenendo i
 - Usando una coppia pacchetto/versione diversa, il lookup restituisce `unsupported` e la decisione `insufficient_evidence`. Non si sta dichiarando sicuro quel software.
 
 Questi risultati descrivono la modalità `fixtures`, che usa proposte prefissate. Con CAMEL e un LLM le candidate e le loro stime possono cambiare. In nessuna modalità questi tool applicano modifiche al servizio.
+
+`shared-knowledge-schemas-v1.json` fissa la discovery dei tre tool di
+pubblicazione/rilettura/verifica delle ontologie e di quattro tool snapshot.
+È usato solo da `KnowledgeDeploymentClient`, separato dai normali poteri
+decisionali degli agenti. Il [primo collaudo Plack](../../docs/integrazioni/plack-primo-percorso-nativo.md)
+documenta verifica dei byte, commit e ripristino dello snapshot sui servizi reali.

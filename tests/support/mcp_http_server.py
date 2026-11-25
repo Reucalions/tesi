@@ -31,10 +31,9 @@ from thesis_agents.mcp.contracts import (
 from thesis_agents.mcp.mock_server import create_server
 from thesis_agents.mcp.strategic_mock_server import MockProvenanceStore
 from thesis_agents.mcp.strategic_mock_server import create_server as create_strategic_server
-from thesis_agents.mcp.v1_domain import DecisionContext
+from thesis_agents.mcp.v1_domain import CountermeasureCandidate, DecisionContext
 from thesis_agents.schemas import (
     ArgumentationGraph,
-    CountermeasureCandidate,
     ProvenanceRecord,
     SoftwareObservation,
 )

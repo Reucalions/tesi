@@ -69,9 +69,7 @@ ARTIFACT_SCHEMAS = {
 
 # Produttori dei tre input strategici: metadati del contesto, non nuovi artefatti.
 # La provenienza completa viene registrata separatamente dopo la decisione.
-ARTIFACT_PRODUCERS = {
-    name: ARTIFACT_OWNERS[name] for name in ROLE_INPUTS["StrategicAgent"]
-}
+ARTIFACT_PRODUCERS = {name: ARTIFACT_OWNERS[name] for name in ROLE_INPUTS["StrategicAgent"]}
 
 
 class ArtifactSession:
@@ -97,8 +95,16 @@ class ArtifactSession:
     ):
         # Una directory non vuota potrebbe contenere risultati di un altro run:
         # si rifiuta il riuso, così non si mescolano evidenze e decisioni precedenti.
-        if mode not in ("camel", "fixtures"):
+        if mode not in ("camel", "fixtures", "deterministic"):
             raise ValueError("Unknown execution mode")
+        if mode == "deterministic" and (
+            model is not None
+            or any(
+                tool is None
+                for tool in (vulnerability_tool, ranking_tool, semantic_tool, provenance_tool)
+            )
+        ):
+            raise ValueError("Deterministic execution requires explicit backends and no model")
         if mode == "fixtures" and isinstance(case, TelemetryInput):
             raise ValueError("Fixtures require StaticTelemetry and no remote acquisition")
         if mode == "fixtures" and supply_chain_tool is not None:
@@ -150,6 +156,10 @@ class ArtifactSession:
         self._artifacts[name] = value.model_copy(deep=True)
         return value
 
+    def artifact_schema(self, name):
+        """Resolve a per-session publication contract, retaining legacy defaults."""
+        return ARTIFACT_SCHEMAS[name]
+
     def require(self, name: str, schema: type[T]) -> T:
         # Un prerequisito mancante è un errore, non un valore predefinito inventato.
         # La ricostruzione tramite model_validate restituisce una copia tipizzata
@@ -173,7 +183,13 @@ class ArtifactSession:
             "mode": self.mode,
             "artifacts": {k: v.model_dump(mode="json") for k, v in self._artifacts.items()},
             "artifact_producers": {
-                name: producer if self.mode == "camel" else f"fixture:{producer}"
+                name: (
+                    producer
+                    if self.mode == "camel"
+                    else f"fixture:{producer}"
+                    if self.mode == "fixtures"
+                    else f"deterministic:{producer}"
+                )
                 for name, producer in ARTIFACT_PRODUCERS.items()
                 if name in self._artifacts
             },
@@ -250,7 +266,7 @@ class ArtifactSession:
         return (
             self.require("runtime_evidence", RuntimeEvidence),
             self.require("vulnerability_report", VulnerabilityReport),
-            self.require("candidate_strategies", CandidateStrategies),
+            self.require("candidate_strategies", self.artifact_schema("candidate_strategies")),
         )
 
     def publish_runtime_evidence(self, payload: str) -> dict:

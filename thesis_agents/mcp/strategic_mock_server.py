@@ -26,10 +26,9 @@ from thesis_agents.mcp.contracts import (
     SemanticRequest,
     SemanticResponse,
 )
-from thesis_agents.mcp.v1_domain import DecisionContext
+from thesis_agents.mcp.v1_domain import CountermeasureCandidate, DecisionContext
 from thesis_agents.schemas import (
     ArgumentationGraph,
-    CountermeasureCandidate,
     ProvenanceRecord,
 )
 from thesis_agents.tools.ranking_mock import MockRankingTool

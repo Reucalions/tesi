@@ -3,10 +3,10 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from thesis_agents.mcp.client import MCPClient, MCPError, digest
-from thesis_agents.mcp.operational_contracts import verify_operational_assessment
+from thesis_agents.mcp.operational_contracts import POLICY_V2_ID, verify_operational_assessment
 from thesis_agents.mcp.settings import MCPStdioSettings
 from thesis_agents.mcp.shared_contracts import (
     RESPONSES,
@@ -17,6 +17,7 @@ from thesis_agents.mcp.shared_contracts import (
     SharedValidation,
     ValidateCountermeasureRequest,
     shared_contracts,
+    verify_taxonomy_provenance,
 )
 
 
@@ -26,6 +27,10 @@ class SharedMCPProfile(BaseModel):
     contract: Literal["shared-saas-v1"] = "shared-saas-v1"
     server_name: Literal["mcp-semantic-cti-saas"] = "mcp-semantic-cti-saas"
     connection: MCPStdioSettings
+    operational_schema_version: Literal[1, 2] = Field(
+        default=1, exclude_if=lambda value: value == 1
+    )
+    taxonomy_schema_version: Literal[0, 1] = Field(default=0, exclude_if=lambda value: value == 0)
 
     @classmethod
     def load(cls, path: Path):
@@ -43,7 +48,9 @@ class SharedServicesClient:
     ):
         self.profile = SharedMCPProfile.model_validate(profile.model_dump())
         self.finalization_enabled = finalization
-        contracts = shared_contracts()
+        contracts = shared_contracts(
+            self.profile.operational_schema_version, self.profile.taxonomy_schema_version
+        )
         if finalization:
             from thesis_agents.mcp.finalization_contracts import finalization_contracts
 
@@ -83,6 +90,9 @@ class SharedServicesClient:
 
     def rank_remediations(self, request: RankRemediationsRequest) -> RankRemediationsResponse:
         request = RankRemediationsRequest.model_validate(request.model_dump())
+        annotated = any(c.taxonomy_annotations is not None for c in request.candidates)
+        if annotated and self.profile.taxonomy_schema_version != 1:
+            raise ValueError("Reviewed annotations require taxonomy MCP schema version 1")
 
         def verify(response):
             expected = {c.id: c.name for c in request.candidates}
@@ -94,6 +104,10 @@ class SharedServicesClient:
                 raise ValueError("Ranking estraneo alla CVE o alle candidate richieste")
             if response.slsa_assurance.input_digest != f"sha256:{digest(request.rest_payload())}":
                 raise ValueError("Digest del ranking estraneo alla richiesta REST equivalente")
+            for row in response.ranked_strategies:
+                candidate = next(c for c in request.candidates if c.id == row.id)
+                if row.taxonomy_annotations != candidate.taxonomy_annotations:
+                    raise ValueError("Ranking changed or omitted candidate taxonomy annotations")
             if (
                 request.knowledge_snapshot_id is not None
                 and response.knowledge_snapshot_id != request.knowledge_snapshot_id
@@ -109,6 +123,12 @@ class SharedServicesClient:
 
     def validate_countermeasure(self, request: ValidateCountermeasureRequest) -> SharedValidation:
         request = ValidateCountermeasureRequest.model_validate(request.model_dump())
+        if (
+            request.operational_context is not None
+            and request.operational_context.policy_id == POLICY_V2_ID
+            and self.profile.operational_schema_version != 2
+        ):
+            raise ValueError("Operational policy v2 requires MCP schema version 2")
 
         def verify(response):
             if (
@@ -159,6 +179,8 @@ class SharedServicesClient:
                     raise ValueError("Decisione riletta diversa da quella ricevuta")
                 if assurance != expected.slsa_assurance:
                     raise ValueError("Assurance della provenance diversa da quella originale")
+                if action == "get_provenance":
+                    verify_taxonomy_provenance(expected.ranked_strategies, response)
 
         return self._call(action, request.model_dump(), verify)
 

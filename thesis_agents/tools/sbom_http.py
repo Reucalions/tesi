@@ -24,7 +24,7 @@ class NoSupplyChainSource(BaseModel):
 class SupplyChainHTTPSettings(MCPSettings):
     # Riusa URL/timeout/header. Questo trasporto è HTTP applicativo, non MCP.
     transport: Literal["http"] = "http"
-    expected_kind: Literal["live", "mock"]
+    expected_kind: Literal["live", "mock", "unsupported"]
     source_id: Identifier
     sbom_kind: Literal["demo", "provided"]
     sbom_sha256: SHA256 | None = None

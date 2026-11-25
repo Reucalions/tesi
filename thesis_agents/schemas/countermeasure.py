@@ -10,9 +10,17 @@ from .telemetry import RuntimeEvidence
 from .verification import VerificationRequest
 from .vulnerability import VulnerabilityReport
 
-# Vocabolario chiuso del primo MVP: il mock associa requisiti a queste categorie.
+# Vocabolario chiuso: il mock associa requisiti a queste categorie.
 # È distinto dalla descrizione libera, che specifica l'azione proposta nel caso.
-Action = Literal["upgrade", "isolate", "block_deployment", "monitor"]
+Action = Literal["upgrade", "isolate", "block_deployment", "monitor", "configure_sid_generator"]
+
+SID_GENERATOR_REQUIREMENTS = (
+    "configuration_change_permitted",
+    "sid_generator_override_supported",
+    "system_entropy_available",
+    "secure_generator_implementation_verified",
+    "configuration_activation_verified",
+)
 
 
 class CountermeasureCandidate(Message):

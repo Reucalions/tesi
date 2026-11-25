@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from pydantic import Field, StrictBool, model_validator
 
 from thesis_agents.mcp.shared_contracts import CVE, RankRemediationsRequest, WireModel
+from thesis_agents.mcp.taxonomy_contracts import TaxonomyAnnotations
 from thesis_agents.schemas.base import Identifier, Text, require_unique
 
 SHA256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
@@ -57,6 +58,19 @@ class CandidateBinding(WireModel):
     cve_id: CVE
     strategy_id: Identifier
     ontology_individual: Individual
+    description: Text | None = Field(default=None, exclude_if=lambda value: value is None)
+    taxonomy_annotations: TaxonomyAnnotations | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+
+    @model_validator(mode="after")
+    def annotation_scope(self):
+        if (
+            self.taxonomy_annotations is not None
+            and self.taxonomy_annotations.cve_id != self.cve_id
+        ):
+            raise ValueError("Binding annotation belongs to a different CVE")
+        return self
 
 
 class PreparationRequest(WireModel):
@@ -66,6 +80,15 @@ class PreparationRequest(WireModel):
     input_digests: dict[InputName, SHA256]
     assessments: Assessments
     bindings: list[CandidateBinding] = Field(min_length=1)
+    candidate_origin: (
+        Literal[
+            "operator-case-catalog",
+            "camel-case-catalog",
+            "shared-strategy-registry",
+            "shared-strategy-feedback",
+        ]
+        | None
+    ) = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def scope(self):
@@ -148,9 +171,13 @@ class PreparationArtifact(WireModel):
     bindings: list[CandidateBinding]
     graphs: list[CanonicalGraph] = Field(min_length=1)
     backend_weights: Literal["not_computed"] = "not_computed"
-    assessment_origin: Literal["mas_findings_with_explicit_operator_kg_bindings"] = (
-        "mas_findings_with_explicit_operator_kg_bindings"
-    )
+    assessment_origin: Literal[
+        "mas_findings_with_explicit_operator_kg_bindings",
+        "tool_findings_with_operator_case_catalog",
+        "camel_tool_findings_with_case_catalog",
+        "tool_findings_with_shared_strategy_registry",
+        "tool_findings_with_shared_strategy_feedback",
+    ] = "mas_findings_with_explicit_operator_kg_bindings"
     deployment_verified: Literal[False] = False
 
     @model_validator(mode="after")
@@ -177,4 +204,24 @@ class PreparationArtifact(WireModel):
                 raise ValueError("Native candidate IDs differ from their explicit KG bindings")
             if request.knowledge_snapshot_id != self.knowledge_snapshot_id:
                 raise ValueError("Native request snapshot differs from preparation")
+            for candidate in request.candidates:
+                binding = next(
+                    b
+                    for b in self.bindings
+                    if (b.cve_id == graph.cve_id and b.ontology_individual == candidate.id)
+                )
+                if candidate.taxonomy_annotations != binding.taxonomy_annotations or (
+                    binding.description is not None and candidate.description != binding.description
+                ):
+                    raise ValueError("Canonical candidate differs from its reviewed binding")
         return self
+
+
+def preparation_origin(request):
+    return {
+        None: "mas_findings_with_explicit_operator_kg_bindings",
+        "operator-case-catalog": "tool_findings_with_operator_case_catalog",
+        "camel-case-catalog": "camel_tool_findings_with_case_catalog",
+        "shared-strategy-registry": "tool_findings_with_shared_strategy_registry",
+        "shared-strategy-feedback": "tool_findings_with_shared_strategy_feedback",
+    }[request.candidate_origin]

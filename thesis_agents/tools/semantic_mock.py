@@ -7,6 +7,7 @@ from thesis_agents.schemas import (
     DecisionContext,
     SemanticValidationResult,
 )
+from thesis_agents.schemas.countermeasure import SID_GENERATOR_REQUIREMENTS
 
 # Requisiti stabiliti dal tool: il modello non può aggirarli omettendo una capacità
 # nella propria proposta. L'upgrade richiede anche una finestra di manutenzione.
@@ -15,6 +16,7 @@ REQUIRED_CAPABILITIES = {
     "isolate": {"network_isolation"},
     "block_deployment": {"deployment_control"},
     "monitor": {"monitoring"},
+    "configure_sid_generator": set(SID_GENERATOR_REQUIREMENTS),
 }
 
 

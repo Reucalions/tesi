@@ -1,0 +1,8 @@
+# Optional external observer only; install into a separate environment or --target.
+opentelemetry-api==1.44.0
+opentelemetry-sdk==1.44.0
+opentelemetry-exporter-otlp-proto-common==1.44.0
+opentelemetry-proto==1.44.0
+opentelemetry-semantic-conventions==0.65b0
+protobuf==7.36.2
+typing-extensions==4.16.0

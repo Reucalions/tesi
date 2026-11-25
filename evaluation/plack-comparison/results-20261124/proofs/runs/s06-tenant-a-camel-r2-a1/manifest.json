@@ -1,0 +1,23 @@
+{
+  "contract": "plack-camel-community-v1",
+  "tenant": "tenant-a",
+  "tenant_msp": "Org1MSP",
+  "model": "tesi-apache-qwen3:4b-32k",
+  "model_digest": "470a5adcca784ebc7455f6f97af5ab1bab524d6493dd150e14b2ebfc87d14827",
+  "temperature": 0,
+  "context_tokens": 32768,
+  "max_tokens": 4096,
+  "tool_serialization": "force-single-authorized-tool-v1",
+  "source_acquisition": "recorded-sdk-observations-over-live-http-and-cti-mcp",
+  "catalog_sha256": "5468deb5ebd348bd9135a0c2b9c07a8266c37d368c2c3f1af0015b16728f10f4",
+  "knowledge_snapshot_id": "urn:costa:plack:snapshot:v2:0202bc974230e8a5",
+  "knowledge_snapshot_digest": "sha256:0202bc974230e8a5ea628ecca561e0e03c0d25f1e458f3f56e77c69322ccbcdf",
+  "action_execution": "not_performed",
+  "status": "failed",
+  "metrics_contract": "plack-run-metrics-v1",
+  "metrics_scope": "comparative_replication",
+  "metrics_config_sha256": "a511b769ea0da677a73d6eb43ee4723c44aa1f4925aa2d8fbfef7ee7ee0b25cf",
+  "community_id": "community-059acc172c9b4564989c1f631f565f98",
+  "error_type": "ValueError",
+  "elapsed_seconds": 1952.253274
+}

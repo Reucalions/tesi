@@ -11,9 +11,9 @@ Autore: Alessandro Costa
 
 Il lavoro presenta un prototipo di Cyber Threat Intelligence che integra osservabilità applicativa, collaborazione tra agenti, rappresentazione semantica delle vulnerabilità e registrazione verificabile delle decisioni. L’obiettivo è trasformare evidenze software eterogenee in raccomandazioni motivate, mantenendo distinta l’acquisizione dei dati dalla formulazione delle proposte e dalla loro validazione.
 
-La soluzione comprende una configurazione mockup, destinata alla verifica dei contratti e dei percorsi decisionali, e una configurazione completa collegata a servizi effettivi. Il framework CAMEL coordina gli agenti, mentre i backend eseguono ricerca CTI, generazione ontologica, ranking argomentativo, ragionamento **Tiny-ME** e persistenza su Hyperledger Fabric. Le due configurazioni sono selezionabili mediante un’opzione della stessa applicazione. Un caso completo collega esplicitamente dati osservati, asserzioni **OWL**, descrizioni **ALN**, grafo e ipotesi del reasoner fino alla finalizzazione.
+La soluzione affianca al mockup un'architettura completa con fonti effettive, ragionamento semantico e Hyperledger Fabric. Un caso completo esplicita il passaggio da evidenze e asserzioni **OWL** alla decisione. Il dimostratore Plack estende questa impostazione a due comunità di agenti con policy distinte, due rimedi alternativi, un percorso deterministico di confronto e un registro condiviso con feedback.
 
-La valutazione distingue prove controllate del mockup, misure dei componenti, casi applicativi completi e confronti del motore nativo. I risultati attestano la coerenza dei punteggi nei confronti di riordinamento e ripetizione, la persistenza delle evidenze e il completamento dei percorsi applicativi valutabili. Rimangono limiti nella copertura della conoscenza, nella caratterizzazione delle contromisure e nella rappresentazione del contesto runtime. Il sistema produce raccomandazioni in esecuzione simulata, senza applicare modifiche agli ambienti osservati.
+La valutazione separa metriche dei componenti, casi applicativi e confronto CAMEL/deterministico. Dodici slot comparativi producono undici workflow conclusi e uno slot esaurito, conservando tutti i sedici tentativi. Le decisioni concluse rispettano le policy dei tenant; interruzioni, costi del modello e limiti dei tempi rimangono espliciti. Registro, feedback e composizione sono collaudi distinti. Le raccomandazioni restano simulate: nessun rimedio viene applicato ai servizi.
 
 ### Articolazione del report
 
@@ -22,11 +22,12 @@ La valutazione distingue prove controllate del mockup, misure dei componenti, ca
 | 1 | Introduzione e obiettivi | 3 |
 | 2 | Problema e soluzione proposta | 4 |
 | 3 | Realizzazione e valutazione del mockup | 5 |
-| 4 | Realizzazione dell’architettura completa | 8 |
+| 4 | Architettura completa | 8 |
 | 5 | Caso di studio: una run completa | 16 |
-| 6 | Risultati, metriche e analisi critica | 21 |
-| 7 | Conclusioni, limiti e sviluppi futuri | 28 |
-|  | Riferimenti bibliografici | 29 |
+| 6 | Plack: comunità, riuso e composizione | 21 |
+| 7 | Valutazione e confronto sperimentale | 28 |
+| 8 | Conclusioni, limiti e sviluppi futuri | 39 |
+|  | Riferimenti bibliografici | 40 |
 
 ## 1. Introduzione
 
@@ -39,6 +40,8 @@ L’impiego di modelli linguistici introduce capacità di interpretazione e coor
 Il prototipo persegue tre obiettivi: preservare l’identità delle evidenze durante il passaggio tra agenti e servizi; delegare ranking e validazione a componenti specialistici riutilizzabili; conservare la decisione con la relativa provenienza e con riscontri di persistenza. Le domande sperimentali riguardano la correttezza dell’estrazione e del matching, la stabilità del ranking, il ruolo della validazione rispetto alla proposta iniziale e il costo delle operazioni distribuite.
 
 La collaborazione è implementata mediante agenti con ruoli e strumenti distinti, coordinati dal framework CAMEL [1]. I controlli deterministici verificano pubblicazioni, riferimenti e transizioni di stato. Questa separazione evita che un riepilogo testuale del modello sostituisca un risultato strutturato o che un guasto di servizio venga presentato come un giudizio di sicurezza.
+
+Il confronto multi-tenant traduce tre richieste sperimentali in verifiche concrete: eseguire lo stesso caso in comunità separate, confrontare CAMEL con un percorso prefissato e validare più contromisure prima della scelta. Il caso Plack rende osservabile il rifiuto della prima candidata e il passaggio alla successiva, mantenendo comune il patrimonio di conoscenza.
 
 ### 1.2 Perimetro scientifico
 
@@ -186,7 +189,7 @@ Tabella 7. Origine e funzione delle evidenze.
 | **KG** delle vulnerabilità | Relazioni, intervalli e rimedi presenti nella conoscenza | Completezza degli advisory o fattibilità operativa |
 | OSV | Advisory per il pacchetto e la versione interrogati | Applicabilità autonoma di una mitigazione |
 
-Il lettore supporta un sottoinsieme esplicito di **CycloneDX** per componenti Maven; non viene presentato come parser universale degli inventari software. L’interrogazione applicativa riguarda il componente associato all’asset, senza presumere una scansione di tutte le dipendenze. Le SBOM dimostrative e quelle associate a build effettive restano distinguibili per origine.
+Il lettore usa sottoinsiemi espliciti di **CycloneDX** per Maven e per il caso CPAN, senza presentarsi come parser universale. La copertura degli advisory è verificata separatamente: il caso CPAN dichiara OSV non supportato nella configurazione studiata. L'interrogazione riguarda il componente associato all'asset, non tutte le dipendenze. Inventari dimostrativi e derivati da installazioni reali restano distinguibili.
 
 **CountermeasureAgent** riceve il contesto verificato insieme al rapporto CTI e pubblica le proprie candidate. Il contesto di arricchimento non genera una strategia al posto dell’agente, non converte un advisory in finding confermato e non attribuisce alla telemetria dati provenienti dall’inventario. Questa separazione è essenziale per una spiegazione fedele delle fonti.
 
@@ -214,11 +217,11 @@ Tabella 8. Operazioni strategiche impiegate attraverso **MCP**.
 
 | Operazione | Responsabilità verificata |
 | --- | --- |
-| `rank_remediations` | Persistenza del grafo, ranking e conservazione della decisione |
-| `validate_countermeasure` | Valutazione **Tiny-ME** e controllo operativo separati |
-| `get_decision` / `get_provenance` | Rilettura del ranking e della relativa provenienza |
-| `finalize_recommendation` | Registrazione condivisa della raccomandazione |
-| `get_finalization` | Rilettura di documento, provenienza e ricevuta di commit |
+| Ordinamento dei rimedi | Persistenza del grafo, ranking e conservazione della decisione |
+| Validazione della candidata | Valutazione **Tiny-ME** e controllo operativo separati |
+| Lettura di ranking e provenienza | Rilettura del ranking e della relativa provenienza |
+| Finalizzazione della raccomandazione | Registrazione condivisa della raccomandazione |
+| Lettura della finalizzazione | Rilettura di documento, provenienza e ricevuta di commit |
 
 Il consolidamento elimina valori favorevoli di ripiego: un punteggio assente, non finito o associato a un nome estraneo non diventa zero; una risposta malformata non diventa ranking vuoto; una penalità semantica illeggibile non viene trasformata in rifiuto. Identificativi, CVE, digest e snapshot sono confrontati esattamente. Gli errori di input, protocollo e disponibilità restano distinti dagli esiti di dominio.
 
@@ -264,7 +267,7 @@ Ogni nodo conclude soltanto in presenza di un artefatto valido. La mancanza di u
 
 ### Selezione delle modalità
 
-Lo switch applicativo è espresso dall’opzione “`--backend-mode mockup`” oppure “`--backend-mode real`”. Un’opzione distinta, “`--mode`”, seleziona dati prefissati o inferenza CAMEL. La configurazione reale richiede fonti acquisite, servizi effettivi, binding coerenti e un profilo completo; non attiva servizi mock come ripiego. La verifica preliminare accerta la coerenza locale della configurazione, ma non certifica da sola la disponibilità dei servizi remoti.
+La scelta dei backend, mock oppure reali, è indipendente da quella tra dati prefissati e coordinamento CAMEL. La configurazione reale richiede fonti acquisite, servizi effettivi, binding e profili coerenti; non attiva mock come ripiego. La verifica preliminare accerta la coerenza locale, senza certificare da sola la disponibilità dei servizi remoti.
 
 Il controllo della sequenza limita gli strumenti ammessi a ciascuna fase. Il modello può richiedere operazioni consentite e commentarne i risultati, ma non scegliere nuovi destinatari di rete, riscrivere i digest o sostituire il contenuto dei checkpoint con un riepilogo conversazionale.
 
@@ -396,9 +399,163 @@ Il documento condiviso collega mediante otto digest evidenza, rapporto CTI, cand
 
 La catena rende verificabile quali informazioni hanno alimentato il risultato. Non certifica la veridicità originaria dei log, non completa il profilo semantico e non trasforma una decisione condizionata in una mitigazione applicata.
 
-## 6. Risultati e metriche: metodo e componenti
+## 6. Caso Plack: due tenant e due rimedi
 
-### 6.1 Protocollo di valutazione
+### 6.1 Dalle osservazioni ai profili applicabili
+
+Il middleware Plack::Middleware::Session 0.34 offre un caso concreto: `CVE-2025-40923` riguarda identificativi di sessione prevedibili. Le alternative sono aggiornare la dipendenza a 0.36 oppure configurare un generatore sicuro quando l'aggiornamento non è consentito. Il catalogo è fissato dall'operatore e collegato ai due rimedi canonici della conoscenza CTI; CAMEL ne rivede la motivazione, senza inventare strategie o individui ontologici.
+
+Tabella 17. Fonti e significato delle verifiche Plack.
+
+| Evidenza | Riscontro | Limite |
+| --- | --- | --- |
+| Applicazione di prova | Sei richieste e tre sessioni per configurazione | HTTP nello stesso processo, senza attacco |
+| **OpenTelemetry** e SBOM | Sei log SDK per configurazione; 39 distribuzioni CPAN | Osservatore esterno; inventario non equivalente a esecuzione |
+| Compatibilità | Override verificato su 0.34 e 0.36 | Attivazione in processi nuovi; continuità delle sessioni non provata |
+
+I profili distinguono fatti e autorizzazioni: supporto dell'override, entropia e attivazione sono verifiche preliminari locali; permessi di configurazione, riavvio e upgrade sono dichiarazioni del tenant. L'override mantiene la versione 0.34: un lookup basato sulle versioni continua a segnalare la CVE. La presenza del finding non misura l'efficacia della configurazione proposta.
+
+### Che cosa verifica l'applicazione di prova
+
+Due processi eseguono le stesse richieste con generatore originale oppure override. Ogni configurazione crea e riprende tre sessioni; nel workaround gli identificativi prodotti dal callback coincidono con quelli dei cookie. Il generatore usa venti byte di entropia di sistema, codificati in quaranta caratteri esadecimali accettati dal middleware. I guasti di entropia bloccano la sessione senza ripiegare sul generatore debole.
+
+Un osservatore esterno esporta gli eventi applicativi mediante SDK **OpenTelemetry**; la distinta **CycloneDX** deriva dall'installazione verificata. Nei run del confronto queste osservazioni registrate sono acquisite nuovamente tramite i servizi: non si eseguono nuovi attacchi. Il termine baseline del generatore originale è distinto dalla baseline deterministica del confronto tra orchestrazioni.
+
+## 6.2 Profili semantici e scelta della contromisura
+
+Il binding conserva l'identità dei due rimedi CTI e la collega a profili espliciti dei loro prerequisiti. L'upgrade richiede autorizzazione, capacità tecnica, compatibilità e manutenzione; il generatore richiede entropia, override verificato e permessi di configurazione e riavvio. Il modello linguistico non completa requisiti o associazioni semantiche mancanti.
+
+Tabella 18. Policy e classificazione delle due contromisure.
+
+| Rimedio | D3FEND | Tenant A | Tenant B |
+| --- | --- | --- | --- |
+| Upgrade a 0.36 | Software Update | Consentito | Proibito |
+| Generatore SID sicuro | Application Configuration Hardening | Consentito | Consentito |
+
+Il contesto di B rappresenta esplicitamente il divieto di upgrade; un fatto ignoto resta non asserito. Il controllo operativo conserva separatamente permessi, capacità e azioni proibite. **Tiny-ME** e policy operativa sono entrambi favorevoli per le due candidate di A; per B l'upgrade è rifiutato da entrambi i controlli, mentre il generatore è accettato.
+
+Tabella 19. Esempio della selezione dopo il ranking nativo.
+
+| Candidata | Rango | Score | Esito in A | Esito in B |
+| --- | --- | --- | --- | --- |
+| Upgrade | 1 | 0,98036 | Accettato e scelto | Rifiutato |
+| Generatore sicuro | 2 | 0,98036 | Alternativa accettata | Accettato e scelto |
+
+Gli score sono in pareggio e l'ordine stabile per identificativo presenta prima l'upgrade. **StrategicAgent** conserva le validazioni di entrambe le candidate e seleziona la prima effettivamente applicabile. B passa alla seconda senza cambiare ranking o autorizzazioni. Se nessuna fosse accettata, il medesimo criterio produrrebbe un'astensione motivata.
+
+D3FEND classifica le azioni e ne conserva la provenienza; il mapping è dell'operatore e non modifica assiomi **Tiny-ME** o ranking. ATT&CK Web Cookies è soltanto un'ipotesi contestuale: non sono osservati cookie falsificati o accessi ad account altrui. La tassonomia non concede permessi [13, 14].
+
+## 6.3 Comunità separate e percorso deterministico
+
+Ogni tenant dispone di una comunità CAMEL con processi, agenti, sessioni, memorie e artefatti propri. Evidenze e catalogo sono comuni; identità, contesto operativo e policy rimangono distinti. Le richieste sono vincolate al tenant autenticato e la provenienza identifica chi ha acquisito, valutato e finalizzato il risultato.
+
+![Figura 7. Comunità separate sullo stesso caso. La modalità di coordinamento cambia, mentre i servizi specialistici restano comuni e preservano il contesto del chiamante.](plack-comunita.png)
+
+Tabella 20. Traduzione delle richieste sperimentali in verifiche.
+
+| Richiesta | Realizzazione | Criterio osservabile |
+| --- | --- | --- |
+| Due comunità distinte | Stesso caso, policy A/B differenti | Scelte coerenti e nessuna commistione |
+| CAMEL e percorso prefissato | Stesse acquisizioni e fasi native; baseline senza LLM | Esiti, tool, retry, costi e tempi |
+| Più contromisure | Ranking di due candidate e validazione di entrambe | Rifiuto dell'upgrade per B e scelta della successiva |
+
+Il percorso deterministico riacquisisce le fonti e attraversa gli stessi otto nodi senza inferenza linguistica. Non riusa una decisione pronta. CAMEL aggiunge revisione motivata e coordinamento, con controlli sulle pubblicazioni e retry limitati. Ranking, reasoner e criterio della prima candidata accettata restano comuni. Le prove di isolamento applicativo non dimostrano riservatezza dagli amministratori dei peer, che possono ispezionare lo stato consortile.
+
+## 6.4 Registro condiviso e riuso delle strategie
+
+Il registro distingue il template di una strategia dalla decisione presa in un contesto. Il template descrive azione, prerequisiti, vincoli, individuo semantico e annotazioni. Il record aggiunge proprietario, versione, digest e finalizzazione di origine. Il tenant non trasferisce al consumatore i propri permessi, score o giudizi di accettazione.
+
+Tabella 21. Esempio di pubblicazione e riqualificazione.
+
+| Tenant | Versione | Qualificazione e significato |
+| --- | --- | --- |
+| A | Upgrade 1.0.0 | Accettato e selezionato nella decisione di A |
+| A | Generatore sicuro 1.0.0 | Alternativa accettata, benché non selezionata da A |
+
+L'identità autenticata determina il proprietario. Per pubblicare occorre una finalizzazione propria con candidata accettata semanticamente e operativamente. Sono pubblicabili sia la scelta sia un'alternativa validata: quest'ultima permette ad A di condividere il generatore sicuro anche se preferisce l'upgrade. Le due qualificazioni restano distinguibili.
+
+Tabella 22. Come B riutilizza una versione qualificata.
+
+| Passaggio | Controllo e utilità |
+| --- | --- |
+| Ricerca e recupero **MCP** | Versioni esatte, paginazione, digest e ricevute |
+| Nuova istanziazione | Requisiti del template nel contesto operativo di B |
+| Rivalutazione completa | Nuove fonti, preparazione, ranking e validazione |
+| Finalizzazione | Riferimenti alle versioni e derivazioni **PROV-O** |
+
+Nel collaudo B recupera due versioni di A, rifiuta l'upgrade e sceglie il generatore sicuro. Il riuso evita di perdere l'origine del rimedio e rende controllabile la sua nuova qualificazione; non elimina la rivalutazione locale. Le versioni sono immutabili: la ripetizione identica restituisce il record originale, un'origine diversa per la stessa versione è un conflitto.
+
+Nuove sessioni e riavvio dei servizi confermano persistenza e idempotenza. Pubblicazioni basate su decisioni estranee o candidate rifiutate sono respinte. Le versioni sono visibili al consorzio: il registro non introduce riservatezza verso gli amministratori degli altri peer.
+
+## 6.5 Feedback e nuova qualificazione
+
+Il feedback riferisce l'esito ottenuto da un consumatore di una precisa versione. Il backend lo deriva dalla sua finalizzazione verificata: il chiamante non invia punteggi o giudizi arbitrari. Identità del consumatore, versione, documento e transazione rendono controllabile la relazione tra conoscenza riusata e decisione prodotta.
+
+Tabella 23. Esempio di feedback nel contesto di B.
+
+| Versione di A | Riscontro di B | Significato |
+| --- | --- | --- |
+| Upgrade 1.0.0 | Rifiutato | Incompatibile con la policy di B |
+| Generatore sicuro 1.0.0 | Accettato e selezionato | Applicabile nel dry-run di B |
+
+![Figura 8. Dal riuso alla derivazione: B produce feedback sulla propria decisione e una nuova qualificazione; le versioni di A restano immutabili e rileggibili.](plack-riuso.png)
+
+Una nuova esecuzione ripete acquisizione, preparazione e tutte le fasi native mantenendo policy e algoritmo fissati. B può pubblicare il generatore sicuro 1.0.1, derivato dalla 1.0.0 di A e dai feedback. La provenienza conserva entrambi i legami. Il template rimane identico; cambia il record di qualificazione e l'organizzazione che lo sostiene.
+
+Si dimostra così un ciclo di riuso, riscontro e riqualificazione, senza apprendimento dei pesi o miglioramento del contenuto della contromisura. Il feedback è un esito di rivalutazione simulata, non una misura dell'efficacia dopo un intervento. Il ciclo è separato dalla coorte comparativa, evitando che nuove versioni ne cambino gli input.
+
+## 6.6 Composizione predefinita di due azioni
+
+Il piano valuta una mitigazione temporanea seguita dall'aggiornamento: configurare il generatore sicuro sulla 0.34, poi passare alla 0.36 conservando l'override. Ordine, dipendenze e stati previsti sono espliciti. La compatibilità è sostenuta dalle prove locali dell'applicazione, riusate come evidenze preliminari e non come una nuova distribuzione.
+
+Tabella 24. Piano di due passi e differenza tra i tenant.
+
+| Passo | Stato previsto se accettato | A | B |
+| --- | --- | --- | --- |
+| Generatore sicuro | 0.34 con override attivo | Accettato | Accettato |
+| Upgrade con override | 0.36 con configurazione conservata | Accettato | Rifiutato |
+
+Tabella 25. Un prefisso ammissibile non equivale all'intero piano.
+
+| Tenant | Passi ammissibili | Sequenza intera |
+| --- | --- | --- |
+| A | 2 su 2 | Accettata in dry-run |
+| B | 1 su 2 | Rifiutata per il divieto di upgrade |
+
+Le valutazioni native riguardano i singoli rimedi nel contesto originale. Un valutatore locale controlla le transizioni supportate: il primo passo accettato permette di considerare lo stato ipotetico successivo, mentre un rifiuto blocca i passi dipendenti. Gli effetti previsti non diventano fatti osservati né nuovi permessi. B non ottiene l'autorizzazione all'upgrade soltanto perché ha configurato il generatore.
+
+La valutazione composta è locale e collegata tramite provenienza alle finalizzazioni native dei componenti; non costituisce una nuova decisione composta sul ledger. La scelta individuale del ranking rimane distinta dall'ordine del piano: A seleziona l'upgrade, pur ammettendo la sequenza che inizia con il workaround.
+
+Non sono implementati pianificazione automatica o attuazione del piano. Non è misurato un beneficio rispetto al solo upgrade; continuità delle sessioni, migrazione dello store e hot reload restano non verificati. Le riletture indipendenti confermano l'identità dei risultati e delle evidenze usate, senza trasformare il dry-run in prova di efficacia.
+
+## 6.7 Strumentazione e uso della dashboard
+
+La strumentazione correla tenant, modalità e identità di ogni esecuzione. Il timer del workflow e quelli delle fasi usano un orologio monotono; eventi strutturati registrano strumenti, errori, tentativi e recuperi. Le richieste logiche al modello sono confrontate con le tracce SDK e con i token dichiarati dal provider.
+
+Tabella 26. Metriche e uso della dashboard.
+
+| Misura | Utilità | Confine |
+| --- | --- | --- |
+| Timer di run e fase | Individuare dove si concentra la durata | Timer monotono distinto dal tempo civile |
+| Tool, LLM e recuperi | Rendere osservabile il coordinamento | Retry di trasporto non misurati |
+| RSS campionata | Descrivere launcher e processi figli | Esclusi modello e servizi già avviati |
+| Finestre Fabric | Controllare avanzamento e disponibilità | Traffico dei peer condiviso |
+
+Exporter, Prometheus e Grafana mostrano diciotto pannelli con filtri per tenant, modalità, run e ambito della prova; sei target sorvegliano exporter, quattro peer e orderer. I dati di un run sono pubblicati alla sua conclusione. Import storici, collaudi e repliche comparative rimangono coorti distinte, senza ricostruire misure assenti.
+
+Tabella 27. Esempi di consultazione e interpretazione.
+
+| Esigenza | Lettura appropriata |
+| --- | --- |
+| Capire una fase lenta | Confrontare durata, tool e richieste LLM della stessa fase |
+| Valutare un recupero | Distinguere retry interno da nuovo tentativo completo |
+| Verificare l'esito | Correlare stato finale, strategia, ricevuta e rilettura |
+
+La RSS campionata esclude Ollama e servizi già avviati e può perdere picchi brevi. Le finestre Fabric comprendono traffico condiviso: sommare i quattro peer conterebbe più volte le stesse transazioni. I retry di trasporto non osservati e le richieste interrotte senza usage restano ignoti. Zero misurato e dato mancante hanno significati distinti.
+
+## 7. Risultati e metriche: metodo e componenti
+
+### 7.1 Protocollo di valutazione
 
 Le evidenze sono organizzate per livello: scenari simulati, componenti deterministici, launcher applicativi, ranking nativo e confronti controllati. Revisioni del motore, input, confini temporali e modalità di inferenza sono mantenuti distinti. Le copie degli artefatti non sono considerate nuove osservazioni e i tentativi tecnicamente falliti non vengono convertiti in successi di dominio.
 
@@ -406,7 +563,7 @@ Il campione di estrazione comprende 12 documenti: quattro esportazioni SDK e ott
 
 La precisione è **TP**/(**TP**+**FP**), il richiamo è **TP**/(**TP**+**FN**) e **F1** è 2TP/(2TP+**FP**+**FN**). I conteggi micro delle entità sono **TP**=7, **FP**=1 e **FN**=3. L’esattezza documentale richiede la corrispondenza dell’insieme estratto secondo le regole di annotazione. Le accuratezze CTI usano denominatori espliciti e distinti.
 
-Tabella 17. Metriche dei componenti su campione assistito.
+Tabella 28. Metriche dei componenti su campione assistito.
 
 | Misura | Conteggio / denominatore | Risultato |
 | --- | --- | --- |
@@ -420,11 +577,11 @@ Tabella 17. Metriche dei componenti su campione assistito.
 
 Nei quattro SDK originali precisione, richiamo e **F1** sono pari a uno; negli otto derivati valgono 0,75, 0,50 e 0,60. Gli errori riguardano informazioni parziali, vendor, certezza fuori intervallo e astensioni lessicali. L’assenza di errori tecnici non implica assenza di errori semantici. La classificazione binaria esclude casi non eleggibili e non sostituisce il risultato a tre classi.
 
-## 6.2 Quattro casi applicativi reali
+## 7.2 Quattro casi applicativi reali
 
 I quattro casi completi separano presenza di un finding, assenza di finding, identità insufficiente e vincoli operativi. Il componente positivo è Logback-core 1.5.24; il confronto negativo usa 1.5.25. Il caso ambiguo degrada soltanto il nome osservato in “logback”, mentre il caso operativo rimuove la disponibilità della finestra di manutenzione.
 
-Tabella 18. Esiti primari della pipeline con backend reali.
+Tabella 29. Esiti primari della pipeline con backend reali.
 
 | Caso | Stato tecnico | Esito applicativo | Durata [s] |
 | --- | --- | --- | --- |
@@ -439,11 +596,11 @@ Tabella 18. Esiti primari della pipeline con backend reali.
 
 Le durate includono il coordinamento e la chiusura dei gateway; non rappresentano il tempo trascorso dall’evento originale alla decisione. I tentativi interrotti per autenticazione, risorse o timeout rimangono separati dalle esecuzioni primarie. Cinque riletture indipendenti confermano l’identità di record, provenienza e ricevute dei casi finalizzati e dei replay controllati. Nessuna contromisura è applicata.
 
-## 6.3 Stabilità del ranking e qualità delle spiegazioni
+## 7.3 Stabilità del ranking e qualità delle spiegazioni
 
 Il benchmark nativo impiega cinque grafi multicandidata, ciascuno in forma originale e riordinata, con tre ripetizioni per input: 30 esecuzioni, 30 confronti tra repliche e 15 confronti di permutazione. Gli input delle coppie sono verificati come strutturalmente equivalenti prima dell’analisi numerica.
 
-Tabella 19. Dimensioni e mediane di storage e ranking nativi via **MCP**.
+Tabella 30. Dimensioni e mediane di storage e ranking nativi via **MCP**.
 
 | Grafo | Nodi | Archi | n | Storage [s] | Ranking [s] |
 | --- | --- | --- | --- | --- | --- |
@@ -461,11 +618,11 @@ L’analisi dei riordinamenti ha rilevato spiegazioni assegnate a una candidata 
 
 Rimangono 12 cammini classificati come opposizione con prodotto positivo e 156 occorrenze di candidate senza cammini su 186. Solo sei coppie su 15 conservano spiegazioni interamente identiche per etichette. La stabilità del ranking non dimostra quindi invarianza o completezza della spiegazione. Il sorgente integrale del core non è disponibile e l’equivalenza numerica alla semantica teorica non è certificata [9].
 
-## 6.4 Pesi degli archi e servizi semantici
+## 7.4 Pesi degli archi e servizi semantici
 
 La sensibilità è valutata su **G1** mediante le proprietà degli archi esposte dall’SDK nativo. Cinque varianti sono ripetute tre volte: riferimento invariato e quattro interventi. Topologia, nodi e pesi non interessati rimangono identici; il getter e il grafo restituito confermano i valori imposti. Non si tratta di una nuova interfaccia applicativa di regolazione.
 
-Tabella 20. Sensibilità al peso di un arco su **G1**.
+Tabella 31. Sensibilità al peso di un arco su **G1**.
 
 | Intervento | Fattore | Massima variazione score | Vincitore |
 | --- | --- | --- | --- |
@@ -477,7 +634,7 @@ Tabella 20. Sensibilità al peso di un arco su **G1**.
 
 Gli score variano in modo ripetibile e il massimo rimane associato alla stessa candidata. Il risultato riguarda il grafo e gli interventi valutati, senza dimostrare una proprietà generale di monotonia. I pesi iniziali dei nodi non sono parametri configurabili esposti e rimangono non valutati.
 
-Tabella 21. Diagnostiche native effettivamente invocate.
+Tabella 32. Diagnostiche native effettivamente invocate.
 
 | Operazione | Coppia valutata | Esito in tre ripetizioni |
 | --- | --- | --- |
@@ -487,13 +644,13 @@ Tabella 21. Diagnostiche native effettivamente invocate.
 
 Le sei query diagnostiche usano ontologie esistenti. **Bonus** è esercitato a livello nativo, ma non dal percorso applicativo di affinità; la contrazione del caso compatibile Logback non viene invocata. Un risultato vuoto di un ramo non eseguito non è una misura pari a zero.
 
-Controlli aggiuntivi sul ranking persistito mostrano accettazione immediata e una sequenza di rifiuto, due condizioni e accettazione. Il controllo positivo usa lo stesso individuo come risorsa e richiesta: verifica riflessività, non applicabilità di una mitigazione a un asset reale. Non costituisce una dimostrazione di fallback operativo del sistema completo.
+Controlli aggiuntivi sul ranking persistito mostrano accettazione immediata e una sequenza di rifiuto, due condizioni e accettazione. Il controllo positivo usa lo stesso individuo come risorsa e richiesta: verifica riflessività, non applicabilità di una mitigazione a un asset reale. Questo controllo isolato non dimostra il fallback operativo, valutato separatamente nel caso Plack.
 
-## 6.5 Prestazioni dei componenti e confini di misura
+## 7.5 Prestazioni dei componenti e confini di misura
 
 L’ambiente comprende un host ARM64 con 18 GiB di memoria, container Linux AMD64 emulati, modello locale e servizi CTI, **SaaS** e Fabric effettivi. I campioni sono piccoli e sequenziali. Le osservazioni iniziali sono incluse e non vengono eliminate come riscaldamento; le durate di fasi sovrapposte non sono sommate.
 
-Tabella 22. Tempi isolati o esplicitamente delimitati.
+Tabella 33. Tempi isolati o esplicitamente delimitati.
 
 | Operazione | n | Valori [s] | Confine |
 | --- | --- | --- | --- |
@@ -507,7 +664,7 @@ Le tre esecuzioni isolate del **TelemetryAgent** usano il worker di produzione c
 
 I timer del generatore sono applicati a funzioni esistenti mediante wrapper sottili, senza cambiamenti alla logica. I due valori si riferiscono ai bracci con e senza contesto runtime. Il costo della costruzione del grafo comprende il lookup: non può essere interpretato come costo puro della topologia. Una singola osservazione per braccio non sostiene conclusioni inferenziali.
 
-Tabella 23. Chiamate di dominio nei launcher reali; una osservazione per caso.
+Tabella 34. Chiamate di dominio nei launcher reali; una osservazione per caso.
 
 | Fase | C1 [s] | C4 [s] |
 | --- | --- | --- |
@@ -517,11 +674,11 @@ Tabella 23. Chiamate di dominio nei launcher reali; una osservazione per caso.
 
 Questi timer includono client e trasporto. La finalizzazione comprende decisione, **PROV-O**, commit e verifiche: non isola il costo della sola provenienza. Restano non misurati l’intervallo originale evento-decisione e la sola acquisizione SDK; il tempo del modello non è ricavato per differenza.
 
-## 6.6 Stima del costo del percorso blockchain
+## 7.6 Stima del costo del percorso blockchain
 
 Il confronto off-chain esegue lo stesso contratto Go e la stessa libreria nativa, con ontologia e immagine equivalenti, usando uno stato in memoria al posto di Fabric. Tutti i 30 output adattati e i byte nativi coincidono con quelli on-chain. Il calcolo off-chain è quindi distinto dall’euristica del mockup. Le due coorti non sono intervallate e la differenza comprende client, trasporto e gestione dello stato, oltre a Fabric.
 
-Tabella 24. Ranking nativo con stato distribuito e in memoria.
+Tabella 35. Ranking nativo con stato distribuito e in memoria.
 
 | Grafo | MCP [s] | In memoria [s] | Mediana differenze [s] |
 | --- | --- | --- | --- |
@@ -533,7 +690,7 @@ Tabella 24. Ranking nativo con stato distribuito e in memoria.
 
 Ogni riga riassume sei osservazioni. La mediana delle differenze appaiate è calcolata sulle coppie e può differire dalla sottrazione delle due mediane. L’equivalenza degli output rende il confronto utile come stima delimitata del percorso distribuito, senza isolarne il costo di consenso.
 
-Tabella 25. Differenza REST tra invocazione con commit e sola valutazione.
+Tabella 36. Differenza REST tra invocazione con commit e sola valutazione.
 
 | Grafo | Coppie | Minimo [s] | Mediana [s] | Massimo [s] |
 | --- | --- | --- | --- | --- |
@@ -545,7 +702,7 @@ Tabella 25. Differenza REST tra invocazione con commit e sola valutazione.
 
 Il secondo confronto usa lo stesso client REST e lo stesso metodo di ranking, alternando l’ordine evaluate/invoke. La prima operazione non conserva gli stati derivati; la seconda verifica output, audit e commit. Le 15 differenze sono firmate e nessun valore viene eliminato. La misura include endorsement, invio e conferma, senza rappresentare un costo puro di consenso, una misura di throughput o una prova di scalabilità generale.
 
-## 6.7 Confronti controllati e problematiche osservate
+## 7.7 Confronti controllati e problematiche osservate
 
 ### Con e senza contesto runtime
 
@@ -553,7 +710,7 @@ Un replay dal confine degli artefatti rimuove riferimento, contesto e osservazio
 
 Grafo, richieste, **OWL** osservato e **ALN** risultano identici. Rimangono invariati rango, abduzione e decisione condizionata. A identità e conoscenza fissate, il contesto runtime rimosso non cambia l’esito del generatore. La conclusione riguarda questo confine sperimentale: non dimostra che la telemetria sia inutile nell’identificazione degli asset o nell’intera pipeline.
 
-Tabella 26. Contenuto informativo runtime e inventario dichiarato.
+Tabella 37. Contenuto informativo runtime e inventario dichiarato.
 
 | Policy di confronto | Componenti interrogati | Esiti CTI |
 | --- | --- | --- |
@@ -568,21 +725,103 @@ Sullo stesso insieme di artefatti, la proposta di aggiornamento è al rango uno 
 
 Le principali criticità sono copertura insufficiente del **KG**, descrizioni delle azioni poco discriminanti, vincoli lessicali non riconciliati, spiegazioni native parziali, timeout generativi e scadenza delle credenziali. Un arresto nativo sul caso a candidata singola è gestito riusando una convenzione già disponibile: score uno dichiarato, senza pesi o cammini inventati. Tale caso non dimostra una competizione multicandidata.
 
-## 7. Conclusioni, limiti e sviluppi futuri
+## 7.8 Plack: protocollo ed esiti comparativi
 
-Il prototipo realizza un collegamento verificabile tra osservabilità, agenti collaborativi, conoscenza CTI, servizi semantici e ledger distribuito. Il mockup dimostra contratti, selezione e astensione in scenari controllati; la configurazione completa mantiene tali responsabilità e le collega a backend effettivi. La registrazione condivisa della decisione e della provenienza, seguita da rilettura, rende ispezionabile il percorso che conduce al risultato.
+Due tenant, due modalità e tre ripetizioni definiscono dodici slot. Codice sperimentale, snapshot, catalogo, profili e modello sono fissati prima dei run. L'ordine è seriale e parzialmente alternato, senza suite concorrenti. Ogni slot ammette al massimo tre tentativi; i fallimenti rimangono osservazioni e una scelta completata non viene scartata per ripetere la prova.
 
-La valutazione evidenzia un ranking numericamente stabile nel corpus di ripetizioni e riordinamenti, output persistiti coerenti e un miglioramento verificato dell’associazione tra cammini e candidate. Le metriche di estrazione e matching quantificano anche omissioni e ambiguità. I casi applicativi distinguono correttamente successo tecnico, assenza di finding, evidenza insufficiente e decisione condizionata: completare il flusso non equivale a dimostrare la fattibilità della mitigazione.
+Tabella 38. Completamento e conformità alle policy.
+
+| Tenant | Modalità | Successi iniziali | Conclusi / slot | Scelte coerenti |
+| --- | --- | --- | --- | --- |
+| A | Deterministica | 3/3 | 3/3 | 3/3 |
+| A | CAMEL | 2/3 | 2/3 | 2/2 |
+| B | Deterministica | 3/3 | 3/3 | 3/3 |
+| B | CAMEL | 2/3 | 3/3 | 3/3 |
+
+![Figura 9. Tutti gli slot restano nel confronto: il successo al primo tentativo è distinto dal completamento entro il budget. I tentativi successivi non sostituiscono selettivamente i fallimenti.](plack-esiti.png)
+
+Gli undici workflow conclusi scelgono il rimedio atteso. Il ranking presenta due score uguali, circa 0,98036, e pone prima l'upgrade per ordine stabile. A lo accetta; B lo rifiuta semanticamente e operativamente e sceglie il generatore sicuro. Il fallback è osservato senza modificare punteggi o topologia.
+
+Il completamento della raccolta richiede dodici slot terminali, non dodici successi. Dopo l'esaurimento di un budget si prosegue con lo slot successivo mantenendo gli stessi eseguibili e input. Le tre osservazioni primarie per cella restano nel denominatore; latenze dei successi e costi di tutti i tentativi sono rendicontati separatamente.
+
+## 7.9 Plack: durata e risorse dei completamenti
+
+Tabella 39. Mediane condizionate al completamento, con n effettivo.
+
+| Tenant | Modalità | n | Workflow [s] | LLM | Tool | RSS [MiB] |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | Deterministica | 3 | 198,07 | 0,0 | 26 | 119,17 |
+| A | CAMEL | 2 | 1.964,12 | 41,5 | 27 | 165,11 |
+| B | Deterministica | 3 | 202,82 | 0,0 | 26 | 118,25 |
+| B | CAMEL | 3 | 2.129,49 | 41,0 | 27 | 202,19 |
+
+![Figura 10. Run individuali conclusi e mediane. La durata usa il timer monotono; la RSS riguarda launcher e discendenti, senza Ollama o servizi esterni. Le numerosità dei successi sono diverse.](plack-risorse.png)
+
+Le durate dei soli successi usano n effettivo: tre osservazioni per ciascuna baseline, due per CAMEL A e tre per CAMEL B. I punti mostrano i run individuali e i tratti la mediana. Il modello locale è residente prima del timer, ma cache dei prefissi e del sistema operativo non sono svuotate. La preparazione dal **KG** è ripetuta in entrambe le modalità.
+
+CAMEL richiede 39–42 chiamate LLM e 27 tool per completamento; la baseline usa 26 tool e nessuna inferenza. Quattro dei cinque workflow CAMEL conclusi recuperano un errore del **CountermeasureAgent** con retry interno. Le RSS descrivono il processo di orchestrazione e i discendenti, escludendo il costo del server del modello e dei servizi già avviati.
+
+I tempi maggiori di CAMEL rendono osservabile il costo del coordinamento in questo campione, ma il confronto non isola causalmente il solo LLM. Tre condizioni dell'ambiente, interruzioni e cache non controllate impediscono di interpretarli come benchmark generale. Non sono misurati consumo energetico o costo totale di memoria dell'intero testbed.
+
+## 7.10 Plack: lettura delle fasi e recuperi
+
+La scomposizione per fase aiuta a interpretare la differenza tra le modalità. Le mediane seguenti aggregano i tenant soltanto a scopo descrittivo: sei completamenti deterministici e cinque CAMEL. I tempi comprendono i retry interni osservati. La somma delle mediane di fase non è la mediana della durata totale.
+
+![Figura 11. Durate individuali dei completamenti per fase, in scala logaritmica. Punti e mediane separano i due percorsi; ogni fase include attività dell'agente, strumenti e pubblicazione.](plack-fasi.png)
+
+Tabella 40. Mediane di alcune fasi, senza attribuzione al solo backend.
+
+| Fase | Deterministica [s], n=6 | CAMEL [s], n=5 |
+| --- | --- | --- |
+| Telemetria | 0,07 | 62,40 |
+| Preparazione **KG** | 194,12 | 232,73 |
+| Fase di ranking | 1,55 | 335,49 |
+| Finalizzazione | 0,34 | 592,55 |
+
+La fase di ranking CAMEL include la richiesta del modello, le operazioni ammesse e la pubblicazione dell'artefatto; non misura soltanto l'algoritmo argomentativo. Lo stesso vale per validazione e finalizzazione. Questi tempi non sostituiscono i timer di dominio o i benchmark isolati del motore nativo presentati nelle sezioni precedenti.
+
+Un esempio di recupero è una risposta del **CountermeasureAgent** priva della pubblicazione richiesta. Il coordinatore rileva l'artefatto mancante, ripete il task entro il budget e sblocca i discendenti solo dopo una pubblicazione valida. È un contributo verificabile dell'orchestrazione, distinto dai retry HTTP/SDK non osservati.
+
+## 7.11 Plack: fallimenti e limiti sperimentali
+
+Tabella 41. Costi osservati di tutti i tentativi, inclusi i fallimenti.
+
+| Tenant | Modalità | Tentativi | Somma workflow [s] | LLM | Tool |
+| --- | --- | --- | --- | --- | --- |
+| A | Deterministica | 3 | 596,60 | 0 | 78 |
+| A | CAMEL | 5 | 6.384,98 | 148 | 94 |
+| B | Deterministica | 3 | 609,20 | 0 | 78 |
+| B | CAMEL | 5 | 7.107,91 | 160 | 102 |
+
+Tabella 42. Cause dei cinque tentativi falliti.
+
+| Categoria | Tentativi | Riscontro |
+| --- | --- | --- |
+| Spegnimento esterno | 1 | Ricevuta presente, chiusura e rilettura del workflow incomplete |
+| Tool calling | 2 | **VulnerabilityAgent** descrive la pubblicazione nel testo senza invocarla |
+| Ripristino dell'ambiente | 2 | CA omesse e interruzione operativa per ripararle |
+
+CAMEL A esaurisce uno slot; B conclude il proprio al terzo tentativo dopo il ripristino. Le cause ambientali non sono attribuite al ranking o al modello. Tutti i sedici tentativi sommano 14.698,69 s monotoni, 308 richieste LLM e 352 tool. I token osservati sono almeno 3.142.809 prompt e 26.319 completion: una richiesta interrotta ha uso ignoto.
+
+Due run B mostrano scarti tra orologio civile e monotono compatibili con sospensione, senza causa verificata. Per B CAMEL le mediane sono 5.880,71 s civili del launcher e 2.129,49 s monotoni del workflow, con estremi diversi. I fallimenti e gli errori di campionamento sono conservati; nessuna interruzione viene cancellata per migliorare le statistiche.
+
+Undici riletture indipendenti, idempotenza e rifiuti cross-tenant confermano gli artefatti; sedici processi e dieci comunità CAMEL sono distinti. CAMEL aggiunge revisione e coordinamento osservabili senza un miglioramento decisionale dimostrato. Un caso e tre osservazioni primarie per cella consentono conclusioni descrittive, non generalizzazioni.
+
+## 8. Conclusioni, limiti e sviluppi futuri
+
+Il prototipo collega osservabilità, collaborazione tra agenti, conoscenza CTI, validazione semantica e ledger. Il mockup verifica contratti e scelte controllate; la configurazione completa usa servizi effettivi. Il caso semantico esplicita asserzioni e decisione condizionata; Plack dimostra due comunità con policy differenti e una scelta tra due rimedi realmente validati.
+
+Le richieste sperimentali sono implementate con comunità separate, percorso deterministico equivalente nei servizi e fallback alla seconda candidata per il tenant che vieta l'upgrade. Undici workflow conclusi su dodici slot rispettano le policy. Registro, feedback e nuova qualificazione rendono riusabile una strategia senza trasferire l'accettazione da un contesto all'altro. La composizione distingue ammissibilità dei passi e dell'intera sequenza.
 
 ### Limiti del lavoro
 
-La copertura della conoscenza e la rappresentazione dei rimedi limitano i casi reali a una candidata utile, senza accettazione applicativa o fallback operativo dimostrati. I nodi runtime espliciti previsti dal modello concettuale non sono presenti nei grafi applicativi; il confronto a inventario e CTI fissati non mostra un effetto del contesto rimosso. Non è implementato un **ThreatAgent** autonomo: alcune responsabilità informative sono assorbite dagli altri ruoli.
+Il catalogo Plack contiene due rimedi fissati dall'operatore e non dimostra generazione libera di strategie. CAMEL coordina e recupera alcuni errori, ma non migliora la qualità decisionale misurata e introduce costi e fallimenti osservabili. Le interruzioni ambientali, le cache e i timer non equivalenti limitano i confronti prestazionali. Il campione assistito e le poche repliche non sostengono generalizzazioni statistiche.
 
-Il campione annotato è assistito e privo di revisione umana indipendente; le numerosità non consentono generalizzazioni statistiche. Restano parziali copertura e interpretazione delle spiegazioni, non è disponibile un controllo sui pesi iniziali dei nodi e il core non è integralmente ispezionabile. I tempi non isolano consenso, sola provenienza o latenza originale degli eventi. L’esecuzione è batch e simulata nelle azioni, senza attuatori.
+Restano parziali la copertura CTI e le spiegazioni native. I nodi runtime non sono argomenti autonomi nei grafi applicativi; **ThreatAgent** non è un ruolo autonomo. D3FEND è annotazione e ATT&CK ipotesi, non rilevazione. Il feedback non aggiorna pesi; la composizione è locale e predefinita. Separazione dei tenant e integrità del ledger non attestano riservatezza amministrativa, veridicità delle fonti o efficacia dei rimedi. Le azioni restano in dry-run.
 
 ### Sviluppi futuri
 
-Le estensioni scientificamente più utili riguardano profili delle contromisure fondati su requisiti ed effetti documentati, formalizzazione dei vincoli operativi e rappresentazione di evidenze runtime come argomenti indipendenti. Un campione revisionato da annotatori umani, casi reali multicandidata e confronti dell’intera pipeline consentirebbero di valutarne il contributo. Sul piano infrastrutturale, ripristino dei metadati, gestione delle identità e test su ambienti distribuiti amplierebbero l’affidabilità dimostrata. Questi sviluppi sono separati dai risultati ottenuti e non vengono presentati come funzionalità già realizzate.
+Profili con requisiti ed effetti più discriminanti, cataloghi più ampi, vincoli formalizzati e campioni revisionati da annotatori umani potranno rafforzare la valutazione. Un ambiente continuo e più repliche consentiranno di isolare meglio i costi; una composizione automatica e l'attuazione dei rimedi richiederanno prove ulteriori, separate dalla raccomandazione simulata.
 
 ## Riferimenti bibliografici
 
@@ -609,6 +848,10 @@ Le estensioni scientificamente più utili riguardano profili delle contromisure 
 [11] Pydantic. Models. Documentazione tecnica dei contratti di validazione e serializzazione.
 
 [12] Ollama. **OpenAI** compatibility; Qwen model library. Documentazione tecnica dell’inferenza locale.
+
+[13] MITRE. D3FEND, ontologia 1.6.0: Software Update e Application Configuration Hardening. ATT&CK Enterprise, Web Cookies: classificazione difensiva e ipotesi contestuali distinte dalle osservazioni.
+
+[14] CPAN Security Group. Advisory `CVE-2025-40923` su Plack::Middleware::Session; documentazione upstream del generatore di sessione e della configurazione alternativa.
 
 ### Materiali di progetto e attribuzioni
 

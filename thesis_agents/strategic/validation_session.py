@@ -85,6 +85,11 @@ def validation_requests(ranking, preparation, inputs, profile):
                 if b.cve_id == result.cve_id and b.ontology_individual == row.id
             )
             candidate = candidates[binding.strategy_id]
+            if (
+                binding.expected_action is not None
+                and candidate["action"] != binding.expected_action
+            ):
+                raise ValueError("Candidate action differs from the configured semantic binding")
             context = OperationalContext(
                 run_id=profile.run_id,
                 asset_id=profile.asset_id,
@@ -107,6 +112,8 @@ def validation_requests(ranking, preparation, inputs, profile):
                 evidence_digest="sha256:" + preparation.input_digests["runtime_evidence"],
                 candidates_digest="sha256:" + preparation.input_digests["candidate_strategies"],
                 policy_source=profile.policy_source,
+                policy_id=profile.policy_id,
+                policy_digest=profile.policy_digest,
             )
             requests[(result.cve_id, binding.strategy_id)] = ValidateCountermeasureRequest(
                 asset_iri=profile.asset_iri,

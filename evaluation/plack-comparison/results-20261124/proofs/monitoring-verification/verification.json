@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "observed_slots": 12,
+  "completed_runs": 11,
+  "exhausted_slots": 1,
+  "attempts": 16,
+  "failed_attempts_retained": 5,
+  "up_scrape_targets": 6,
+  "peer_height": 92.0,
+  "cells_verified": 4,
+  "scheduled_repetitions_per_cell": 3,
+  "grafana_version": "13.3.1",
+  "prometheus_version": "3.16.0",
+  "dashboard_panels": 18,
+  "grafana_datasource_query_verified": true,
+  "historical_runs_preserved": 4,
+  "scope": "comparative_replication",
+  "deployment_changes": 0
+}

@@ -1,0 +1,199 @@
+{
+  "contract": "plack-run-metrics-v1",
+  "measurement_kind": "live_observation",
+  "run_id": "run-6e42d3a6de6742429ca18416a114fcaa",
+  "tenant": "Org1MSP",
+  "mode": "camel",
+  "scope": "comparative_replication",
+  "status": "failed",
+  "workflow_seconds": 230.27382591599599,
+  "phases": [
+    {
+      "phase": "preflight",
+      "origin": "configuration_and_input_integrity",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 3.310676333028823,
+      "sampled_peak_tree_rss_bytes": 118718464
+    },
+    {
+      "phase": "telemetry",
+      "origin": "camel_task_post_to_result",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 61.84186729090288,
+      "sampled_peak_tree_rss_bytes": 71909376
+    },
+    {
+      "phase": "vulnerability",
+      "origin": "camel_task_post_to_result",
+      "attempts": 2,
+      "retries": 1,
+      "errors": 2,
+      "recovered": false,
+      "status": "failed",
+      "duration_seconds": 144.4912080001086,
+      "sampled_peak_tree_rss_bytes": 144343040
+    }
+  ],
+  "tools": [
+    {
+      "phase": "telemetry",
+      "name": "collect_runtime_evidence",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.08522374997846782
+    },
+    {
+      "phase": "telemetry",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0515089170075953
+    },
+    {
+      "phase": "telemetry",
+      "name": "publish_runtime_evidence",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.011041916906833649
+    },
+    {
+      "phase": "vulnerability",
+      "name": "get_context",
+      "calls": 2,
+      "errors": 0,
+      "duration_seconds": 0.8576576672494411
+    },
+    {
+      "phase": "vulnerability",
+      "name": "lookup_vulnerabilities",
+      "calls": 2,
+      "errors": 0,
+      "duration_seconds": 0.2711944170296192
+    }
+  ],
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "phase_errors": 2,
+  "phase_retries": 1,
+  "phase_recoveries": 0,
+  "llm_calls": 12,
+  "llm_errors": 0,
+  "llm_seconds": 224.4498751659412,
+  "llm_tokens": {
+    "prompt_tokens": 74440,
+    "completion_tokens": 3569,
+    "total_tokens": 78009
+  },
+  "transport_retries": null,
+  "transport_retry_scope": "SDK_internal_HTTP_retries_not_instrumented",
+  "memory": {
+    "samples": 226,
+    "interval_seconds": 1.0,
+    "sampled_peak_root_rss_bytes": 173572096,
+    "sampled_peak_tree_rss_bytes": 173572096,
+    "scope": "launcher_and_descendant_processes_excludes_external_services_and_Ollama",
+    "incomplete_samples": 0
+  },
+  "fabric": [
+    {
+      "peer": "peer0.org1.costa.test",
+      "samples": 46,
+      "first_at": "2026-11-24T15:27:20.338626+00:00",
+      "last_at": "2026-11-24T15:31:10.682128+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer0.org2.costa.test",
+      "samples": 46,
+      "first_at": "2026-11-24T15:27:20.350455+00:00",
+      "last_at": "2026-11-24T15:31:10.696062+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer1.org1.costa.test",
+      "samples": 46,
+      "first_at": "2026-11-24T15:27:20.344908+00:00",
+      "last_at": "2026-11-24T15:31:10.689568+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer1.org2.costa.test",
+      "samples": 46,
+      "first_at": "2026-11-24T15:27:20.355582+00:00",
+      "last_at": "2026-11-24T15:31:10.704830+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    }
+  ],
+  "mcp": [
+    {
+      "client": "cti",
+      "name": "assess_software",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.21517
+    }
+  ],
+  "collection_errors": {},
+  "coverage": {
+    "phase_timers": true,
+    "resources": true,
+    "fabric": true,
+    "tool_timers": true,
+    "coordinator_retries": true,
+    "sdk_transport_retries": false
+  },
+  "source_digests": {
+    "metrics/events.jsonl": "9639cfdd72d6d70107efcda59f8942562a0defaff9c31bb967cae05c5c3eb882",
+    "artifacts/sources/mcp_events.jsonl": "70f5adc1241aa92df7d9a10bd5174214bd23fe4b10271ec747f4725ea6b6927c"
+  },
+  "commits": [],
+  "selected_strategies": []
+}

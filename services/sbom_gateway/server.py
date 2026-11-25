@@ -1,4 +1,4 @@
-"""Gateway separato: SBOM CycloneDX + query OSV per il componente Maven associato.
+"""Gateway separato: SBOM CycloneDX Maven/CPAN, OSV solo per Maven.
 
 La SBOM e l'associazione all'asset sono configurate dall'operatore, mai dall'LLM.
 Il server non genera strategie e non modifica il report CTI o i repository esterni.
@@ -19,6 +19,7 @@ from thesis_agents.mcp.client import digest
 from thesis_agents.schemas.supply_chain import (
     OSV_URL,
     AssetBinding,
+    CpanComponent,
     OSVExchange,
     OSVResponse,
     SupplyChainQuery,
@@ -66,7 +67,9 @@ class Gateway:
         self.source_sha256 = hashlib.sha256(raw).hexdigest()
         self.binding, self.source_id, self.sbom_kind = binding, source_id, sbom_kind
         self.osv_kind, self.osv_url = osv_kind, osv_url
-        parsed = urlsplit(osv_url)
+        if osv_kind == "unsupported" and osv_url is not None:
+            raise ValueError("Unsupported OSV coverage must not configure an endpoint")
+        parsed = urlsplit(osv_url or "")
         if osv_kind == "live" and osv_url != OSV_URL:
             raise ValueError("Live OSV requires the official endpoint")
         if osv_kind == "mock" and not (
@@ -81,8 +84,13 @@ class Gateway:
 
     def assess(self, query: SupplyChainQuery, http):
         component = select_component(self.document, self.binding, query)
-        pages = query_osv(component.osv_query(), self.osv_url, http)
+        cpan = isinstance(component, CpanComponent)
+        if cpan != (self.osv_kind == "unsupported"):
+            raise ValueError("CPAN requires unsupported OSV; Maven requires live/mock OSV")
+        pages = [] if cpan else query_osv(component.osv_query(), self.osv_url, http)
         return SupplyChainSnapshot(
+            contract="sbom-cpan-v1" if cpan else "sbom-osv-v1",
+            backend="sbom-cpan-http-v1" if cpan else "sbom-osv-http-v1",
             source_id=self.source_id,
             sbom_kind=self.sbom_kind,
             osv_kind=self.osv_kind,
@@ -110,7 +118,15 @@ def handler_for(gateway):
 
         def do_GET(self):
             if self.path == "/health":
-                self.send_json(200, {"backend": "sbom-osv-http-v1", "osv_kind": gateway.osv_kind})
+                self.send_json(
+                    200,
+                    {
+                        "backend": "sbom-cpan-http-v1"
+                        if gateway.osv_kind == "unsupported"
+                        else "sbom-osv-http-v1",
+                        "osv_kind": gateway.osv_kind,
+                    },
+                )
             else:
                 self.send_json(404, {"error": "not_found"})
 
@@ -146,11 +162,12 @@ def main():
     parser.add_argument("--service-name", required=True)
     parser.add_argument("--runtime-package", required=True)
     parser.add_argument("--component-ref", required=True)
-    parser.add_argument("--osv-kind", choices=("live", "mock"), default="live")
-    parser.add_argument("--osv-url", default=OSV_URL)
+    parser.add_argument("--osv-kind", choices=("live", "mock", "unsupported"), default="live")
+    parser.add_argument("--osv-url")
     parser.add_argument("--port", type=int, default=8005)
     parser.add_argument("--fd", type=int, help="Socket riservato dai test")
     args = parser.parse_args()
+    osv_url = args.osv_url or (None if args.osv_kind == "unsupported" else OSV_URL)
     gateway = Gateway(
         args.sbom,
         AssetBinding(
@@ -161,7 +178,7 @@ def main():
         args.source_id,
         args.sbom_kind,
         args.osv_kind,
-        args.osv_url,
+        osv_url,
     )
     server = ThreadingHTTPServer(
         ("127.0.0.1", args.port), handler_for(gateway), bind_and_activate=args.fd is None

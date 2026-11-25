@@ -24,6 +24,8 @@ dependencies = [
   # Le versioni dell'ambiente restano quelle già presenti in requirements.lock.
   "anyio>=4.5,<5",
   "httpx>=0.28,<1",
+  # Campionamento RSS dei launcher e dei discendenti; stessa versione del lock.
+  "psutil==5.9.8",
   "uvicorn>=0.31,<1",
   "openai>=1.86,<3",
   # Caricamento opzionale della configurazione da .env nella CLI.

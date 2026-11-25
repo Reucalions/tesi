@@ -1,0 +1,27 @@
+{
+  "contract": "plack-feedback-publication-verification-v1",
+  "status": "passed",
+  "source_feedback_records": 2,
+  "new_finalization_id": "FIN_2b7456dc780d6a7ad1ea6ed2792c156f1c164ec98a101d8425c3efd04f099092",
+  "requalified_owner": "Org2MSP",
+  "requalified_strategy": "S_PLACK_SECURE_SID",
+  "version": "1.0.1",
+  "parent_owner": "Org1MSP",
+  "parent_version": "1.0.0",
+  "content_change": "none",
+  "derived_commit": {
+    "transaction_id": "c118dfe583043887572de47d6cab70d97a969d36f9197df5db858079004672f8",
+    "block_number": "42",
+    "validation_code": 0,
+    "successful": true
+  },
+  "publication_idempotent": true,
+  "finalization_idempotent": true,
+  "original_versions_unchanged": true,
+  "exact_readbacks_both_tenants": true,
+  "expected_refusals": {
+    "foreign_requalification": "ACCESS_DENIED",
+    "rejected_candidate_requalification": "INVALID_REQUEST"
+  },
+  "action_execution": "not_performed"
+}

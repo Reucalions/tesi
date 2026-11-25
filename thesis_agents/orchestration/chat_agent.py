@@ -7,6 +7,9 @@ Si preservano qui le opzioni costruttive dei nostri agenti anche nei cloni.
 
 from camel.agents import ChatAgent
 
+from thesis_agents.observability.metrics import observed_call
+from thesis_agents.orchestration.community_audit import observe_agent, observe_tool
+
 
 class ArtifactChatAgent(ChatAgent):
     def __init__(self, system_message=None, model=None, *, tool_policy=None, **kwargs):
@@ -16,6 +19,12 @@ class ArtifactChatAgent(ChatAgent):
         if tool_policy is not None:
             kwargs["response_terminators"] = [tool_policy]
         super().__init__(system_message=system_message, model=model, **kwargs)
+        observe_agent(self)
+
+    def _record_tool_calling(self, func_name, args, result, tool_call_id, **kwargs):
+        record = super()._record_tool_calling(func_name, args, result, tool_call_id, **kwargs)
+        observe_tool(self, func_name, args, result, tool_call_id)
+        return record
 
     def clone(self, with_memory=False):
         tools, toolkits = self._clone_tools()
@@ -74,19 +83,35 @@ class ArtifactChatAgent(ChatAgent):
         return None
 
     def _execute_tool(self, request):
-        rejected = self._reject_out_of_phase(request)
-        if rejected is not None:
-            return rejected
-        result = super()._execute_tool(request)
-        if self.tool_policy:
-            self.tool_policy.observe(request.tool_name, result.result)
-        return result
+        with observed_call(
+            "tool_call", name=request.tool_name, role=self.role_name, call_id=request.tool_call_id
+        ) as measurement:
+            rejected = self._reject_out_of_phase(request)
+            if rejected is not None:
+                measurement["status"] = "failed"
+                return rejected
+            result = super()._execute_tool(request)
+            if isinstance(result.result, str) and result.result.startswith(
+                "Tool execution failed:"
+            ):
+                measurement["status"] = "failed"
+            if self.tool_policy:
+                self.tool_policy.observe(request.tool_name, result.result)
+            return result
 
     async def _aexecute_tool(self, request):
-        rejected = self._reject_out_of_phase(request)
-        if rejected is not None:
-            return rejected
-        result = await super()._aexecute_tool(request)
-        if self.tool_policy:
-            self.tool_policy.observe(request.tool_name, result.result)
-        return result
+        with observed_call(
+            "tool_call", name=request.tool_name, role=self.role_name, call_id=request.tool_call_id
+        ) as measurement:
+            rejected = self._reject_out_of_phase(request)
+            if rejected is not None:
+                measurement["status"] = "failed"
+                return rejected
+            result = await super()._aexecute_tool(request)
+            if isinstance(result.result, str) and result.result.startswith(
+                "Tool execution failed:"
+            ):
+                measurement["status"] = "failed"
+            if self.tool_policy:
+                self.tool_policy.observe(request.tool_name, result.result)
+            return result

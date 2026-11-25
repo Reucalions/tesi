@@ -1,0 +1,2253 @@
+{
+  "contract": "plack-comparative-synthesis-v1",
+  "protocol_sha256": "8086c821709214c80c799beed3331c275b861af35cbf1a552d4fd8240234be5d",
+  "scheduled_slots": 12,
+  "completed_runs": 11,
+  "observed_slots": 12,
+  "exhausted_slots": 1,
+  "first_attempt_completions": 10,
+  "continuation_policy_sha256": "759c19aadda0ca50101a6312f3603b1e037f54c4de28c90a7fcf3a3fa0e17579",
+  "attempts": 16,
+  "cells": [
+    {
+      "tenant": "tenant-a",
+      "mode": "camel",
+      "scheduled": 3,
+      "completed": 2,
+      "exhausted_slots": 1,
+      "attempts": 5,
+      "first_attempts": 3,
+      "first_attempt_completions": 2,
+      "failed_attempts": 3,
+      "external_interruptions": 1,
+      "environment_failures": 1,
+      "execution_failures": 2,
+      "conforming_choices": 2,
+      "choices": {
+        "S_PLACK_UPGRADE": 2
+      },
+      "conditional_completed_metrics": {
+        "workflow_seconds": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1964.1238184585236,
+          "median": 1964.1238184585236,
+          "minimum": 1948.2534106250387,
+          "maximum": 1979.9942262920085,
+          "sample_stdev": 22.4441459985066,
+          "observed_sum": 3928.247636917047
+        },
+        "launcher_wall_seconds": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1966.5679945000002,
+          "median": 1966.5679945000002,
+          "minimum": 1950.847655,
+          "maximum": 1982.288334,
+          "sample_stdev": 22.231917326009512,
+          "observed_sum": 3933.1359890000003
+        },
+        "tool_calls": {
+          "n": 2,
+          "missing": 0,
+          "mean": 27,
+          "median": 27.0,
+          "minimum": 27,
+          "maximum": 27,
+          "sample_stdev": 0.0,
+          "observed_sum": 54
+        },
+        "tool_errors": {
+          "n": 2,
+          "missing": 0,
+          "mean": 0,
+          "median": 0.0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1,
+          "median": 1.0,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 2
+        },
+        "phase_retries": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1,
+          "median": 1.0,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 2
+        },
+        "phase_recoveries": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1,
+          "median": 1.0,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 2
+        },
+        "llm_calls": {
+          "n": 2,
+          "missing": 0,
+          "mean": 41.5,
+          "median": 41.5,
+          "minimum": 41,
+          "maximum": 42,
+          "sample_stdev": 0.7071067811865476,
+          "observed_sum": 83
+        },
+        "llm_errors": {
+          "n": 2,
+          "missing": 0,
+          "mean": 0,
+          "median": 0.0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 2,
+          "missing": 0,
+          "mean": 0,
+          "median": 0.0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1752.2436436885037,
+          "median": 1752.2436436885037,
+          "minimum": 1732.3505315829534,
+          "maximum": 1772.136755794054,
+          "sample_stdev": 28.13310893747755,
+          "observed_sum": 3504.4872873770073
+        },
+        "prompt_tokens": {
+          "n": 2,
+          "missing": 0,
+          "mean": 465831.5,
+          "median": 465831.5,
+          "minimum": 456829,
+          "maximum": 474834,
+          "sample_stdev": 12731.457595263788,
+          "observed_sum": 931663
+        },
+        "completion_tokens": {
+          "n": 2,
+          "missing": 0,
+          "mean": 2703,
+          "median": 2703.0,
+          "minimum": 2561,
+          "maximum": 2845,
+          "sample_stdev": 200.8183258569795,
+          "observed_sum": 5406
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 2,
+          "missing": 0,
+          "mean": 165.109375,
+          "median": 165.109375,
+          "minimum": 143.171875,
+          "maximum": 187.046875,
+          "sample_stdev": 31.02431002455977,
+          "observed_sum": 330.21875
+        },
+        "memory_samples": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1907,
+          "median": 1907.0,
+          "minimum": 1881,
+          "maximum": 1933,
+          "sample_stdev": 36.76955262170047,
+          "observed_sum": 3814
+        },
+        "memory_incomplete_samples": {
+          "n": 2,
+          "missing": 0,
+          "mean": 0,
+          "median": 0.0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 2,
+          "missing": 0,
+          "mean": 1.5,
+          "median": 1.5,
+          "minimum": 0,
+          "maximum": 3,
+          "sample_stdev": 2.1213203435596424,
+          "observed_sum": 3
+        }
+      },
+      "primary_attempt_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1960.1057095280073,
+          "median": 1952.0694916669745,
+          "minimum": 1948.2534106250387,
+          "maximum": 1979.9942262920085,
+          "sample_stdev": 17.32932321048996,
+          "observed_sum": 5880.317128584022
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1962.6063763333334,
+          "median": 1954.68314,
+          "minimum": 1950.847655,
+          "maximum": 1982.288334,
+          "sample_stdev": 17.15261873565231,
+          "observed_sum": 5887.819129
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26.666666666666668,
+          "median": 27,
+          "minimum": 26,
+          "maximum": 27,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 80
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3333333333333333,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 1
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.3333333333333333,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 2,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 4
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 3
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 3
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 41.333333333333336,
+          "median": 41,
+          "minimum": 41,
+          "maximum": 42,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 124
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1744.85257599984,
+          "median": 1732.3505315829534,
+          "minimum": 1730.0704406225123,
+          "maximum": 1772.136755794054,
+          "sample_stdev": 23.65627937734968,
+          "observed_sum": 5234.55772799952
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 459299.3333333333,
+          "median": 456829,
+          "minimum": 446235,
+          "maximum": 474834,
+          "sample_stdev": 14458.651746733973,
+          "observed_sum": 1377898
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2691.6666666666665,
+          "median": 2669,
+          "minimum": 2561,
+          "maximum": 2845,
+          "sample_stdev": 143.3503865824342,
+          "observed_sum": 8075
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 166.80208333333334,
+          "median": 170.1875,
+          "minimum": 143.171875,
+          "maximum": 187.046875,
+          "sample_stdev": 22.132548221007184,
+          "observed_sum": 500.40625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1894,
+          "median": 1881,
+          "minimum": 1868,
+          "maximum": 1933,
+          "sample_stdev": 34.39476704383968,
+          "observed_sum": 5682
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 58.333333333333336,
+          "median": 3,
+          "minimum": 0,
+          "maximum": 172,
+          "sample_stdev": 98.44964872122873,
+          "observed_sum": 175
+        }
+      },
+      "all_attempt_costs": {
+        "workflow_seconds": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1276.9964283999986,
+          "median": 1948.2534106250387,
+          "minimum": 230.27382591599599,
+          "maximum": 1979.9942262920085,
+          "sample_stdev": 935.5961944672789,
+          "observed_sum": 6384.9821419999935
+        },
+        "launcher_wall_seconds": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1279.3448922,
+          "median": 1950.847655,
+          "minimum": 232.122669,
+          "maximum": 1982.288334,
+          "sample_stdev": 935.8061497903374,
+          "observed_sum": 6396.724461
+        },
+        "tool_calls": {
+          "n": 5,
+          "missing": 0,
+          "mean": 18.8,
+          "median": 26,
+          "minimum": 7,
+          "maximum": 27,
+          "sample_stdev": 10.779610382569492,
+          "observed_sum": 94
+        },
+        "tool_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.2,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.4472135954999579,
+          "observed_sum": 1
+        },
+        "phase_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1.6,
+          "median": 2,
+          "minimum": 1,
+          "maximum": 2,
+          "sample_stdev": 0.5477225575051661,
+          "observed_sum": 8
+        },
+        "phase_retries": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 5
+        },
+        "phase_recoveries": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.6,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5477225575051661,
+          "observed_sum": 3
+        },
+        "llm_calls": {
+          "n": 5,
+          "missing": 0,
+          "mean": 29.6,
+          "median": 41,
+          "minimum": 12,
+          "maximum": 42,
+          "sample_stdev": 16.07171428317465,
+          "observed_sum": 148
+        },
+        "llm_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1145.5075416661334,
+          "median": 1730.0704406225123,
+          "minimum": 224.4498751659412,
+          "maximum": 1772.136755794054,
+          "sample_stdev": 821.0053743429289,
+          "observed_sum": 5727.537708330667
+        },
+        "prompt_tokens": {
+          "n": 5,
+          "missing": 0,
+          "mean": 305359.8,
+          "median": 446235,
+          "minimum": 74440,
+          "maximum": 474834,
+          "sample_stdev": 211038.180706004,
+          "observed_sum": 1526799
+        },
+        "completion_tokens": {
+          "n": 5,
+          "missing": 0,
+          "mean": 2793.8,
+          "median": 2669,
+          "minimum": 2325,
+          "maximum": 3569,
+          "sample_stdev": 472.520052484548,
+          "observed_sum": 13969
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 5,
+          "missing": 0,
+          "mean": 175.984375,
+          "median": 170.1875,
+          "minimum": 143.171875,
+          "maximum": 213.984375,
+          "sample_stdev": 26.390863213104883,
+          "observed_sum": 879.921875
+        },
+        "memory_samples": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1235.6,
+          "median": 1868,
+          "minimum": 226,
+          "maximum": 1933,
+          "sample_stdev": 902.0134699659424,
+          "observed_sum": 6178
+        },
+        "memory_incomplete_samples": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 35,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 172,
+          "sample_stdev": 76.5963445602987,
+          "observed_sum": 175
+        }
+      }
+    },
+    {
+      "tenant": "tenant-a",
+      "mode": "deterministic",
+      "scheduled": 3,
+      "completed": 3,
+      "exhausted_slots": 0,
+      "attempts": 3,
+      "first_attempts": 3,
+      "first_attempt_completions": 3,
+      "failed_attempts": 0,
+      "external_interruptions": 0,
+      "environment_failures": 0,
+      "execution_failures": 0,
+      "conforming_choices": 3,
+      "choices": {
+        "S_PLACK_UPGRADE": 3
+      },
+      "conditional_completed_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 198.8678444857554,
+          "median": 198.0692863331642,
+          "minimum": 197.395898666,
+          "maximum": 201.13834845810197,
+          "sample_stdev": 1.9949320674908773,
+          "observed_sum": 596.6035334572662
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 199.69889966666668,
+          "median": 198.969978,
+          "minimum": 198.108429,
+          "maximum": 202.018292,
+          "sample_stdev": 2.0543252582768727,
+          "observed_sum": 599.096699
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26,
+          "median": 26,
+          "minimum": 26,
+          "maximum": 26,
+          "sample_stdev": 0.0,
+          "observed_sum": 78
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 122.35416666666667,
+          "median": 119.171875,
+          "minimum": 114.03125,
+          "maximum": 133.859375,
+          "sample_stdev": 10.289988845606604,
+          "observed_sum": 367.0625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 197,
+          "median": 196,
+          "minimum": 196,
+          "maximum": 199,
+          "sample_stdev": 1.7320508075688772,
+          "observed_sum": 591
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        }
+      },
+      "primary_attempt_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 198.8678444857554,
+          "median": 198.0692863331642,
+          "minimum": 197.395898666,
+          "maximum": 201.13834845810197,
+          "sample_stdev": 1.9949320674908773,
+          "observed_sum": 596.6035334572662
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 199.69889966666668,
+          "median": 198.969978,
+          "minimum": 198.108429,
+          "maximum": 202.018292,
+          "sample_stdev": 2.0543252582768727,
+          "observed_sum": 599.096699
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26,
+          "median": 26,
+          "minimum": 26,
+          "maximum": 26,
+          "sample_stdev": 0.0,
+          "observed_sum": 78
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 122.35416666666667,
+          "median": 119.171875,
+          "minimum": 114.03125,
+          "maximum": 133.859375,
+          "sample_stdev": 10.289988845606604,
+          "observed_sum": 367.0625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 197,
+          "median": 196,
+          "minimum": 196,
+          "maximum": 199,
+          "sample_stdev": 1.7320508075688772,
+          "observed_sum": 591
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        }
+      },
+      "all_attempt_costs": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 198.8678444857554,
+          "median": 198.0692863331642,
+          "minimum": 197.395898666,
+          "maximum": 201.13834845810197,
+          "sample_stdev": 1.9949320674908773,
+          "observed_sum": 596.6035334572662
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 199.69889966666668,
+          "median": 198.969978,
+          "minimum": 198.108429,
+          "maximum": 202.018292,
+          "sample_stdev": 2.0543252582768727,
+          "observed_sum": 599.096699
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26,
+          "median": 26,
+          "minimum": 26,
+          "maximum": 26,
+          "sample_stdev": 0.0,
+          "observed_sum": 78
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 122.35416666666667,
+          "median": 119.171875,
+          "minimum": 114.03125,
+          "maximum": 133.859375,
+          "sample_stdev": 10.289988845606604,
+          "observed_sum": 367.0625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 197,
+          "median": 196,
+          "minimum": 196,
+          "maximum": 199,
+          "sample_stdev": 1.7320508075688772,
+          "observed_sum": 591
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        }
+      }
+    },
+    {
+      "tenant": "tenant-b",
+      "mode": "camel",
+      "scheduled": 3,
+      "completed": 3,
+      "exhausted_slots": 0,
+      "attempts": 5,
+      "first_attempts": 3,
+      "first_attempt_completions": 2,
+      "failed_attempts": 2,
+      "external_interruptions": 1,
+      "environment_failures": 2,
+      "execution_failures": 0,
+      "conforming_choices": 3,
+      "choices": {
+        "S_PLACK_SECURE_SID": 3
+      },
+      "conditional_completed_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2117.4900839307033,
+          "median": 2129.4912557920907,
+          "minimum": 2052.7215315829962,
+          "maximum": 2170.2574644170236,
+          "sample_stdev": 59.67993776241862,
+          "observed_sum": 6352.4702517921105
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 6035.7884343333335,
+          "median": 5880.706875,
+          "minimum": 2055.090053,
+          "maximum": 10171.568375,
+          "sample_stdev": 4060.460910464221,
+          "observed_sum": 18107.365303
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 27,
+          "median": 27,
+          "minimum": 27,
+          "maximum": 27,
+          "sample_stdev": 0.0,
+          "observed_sum": 81
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6666666666666666,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 2
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6666666666666666,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 2
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.6666666666666666,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 2
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 40.666666666666664,
+          "median": 41,
+          "minimum": 39,
+          "maximum": 42,
+          "sample_stdev": 1.5275252316519468,
+          "observed_sum": 122
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1900.3258393094875,
+          "median": 1918.884901833022,
+          "minimum": 1836.3475979648065,
+          "maximum": 1945.745018130634,
+          "sample_stdev": 57.01120930175923,
+          "observed_sum": 5700.9775179284625
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 466266,
+          "median": 465326,
+          "minimum": 457970,
+          "maximum": 475502,
+          "sample_stdev": 8803.718305352575,
+          "observed_sum": 1398798
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 3075.3333333333335,
+          "median": 3044,
+          "minimum": 2880,
+          "maximum": 3302,
+          "sample_stdev": 212.73771018165382,
+          "observed_sum": 9226
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 193.39583333333334,
+          "median": 202.1875,
+          "minimum": 165.703125,
+          "maximum": 212.296875,
+          "sample_stdev": 24.509476470315686,
+          "observed_sum": 580.1875
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2045.6666666666667,
+          "median": 2062,
+          "minimum": 1967,
+          "maximum": 2108,
+          "sample_stdev": 71.90502995850383,
+          "observed_sum": 6137
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 3.6666666666666665,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 10,
+          "sample_stdev": 5.507570547286102,
+          "observed_sum": 11
+        }
+      },
+      "primary_attempt_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1591.3667827916797,
+          "median": 2052.7215315829962,
+          "minimum": 591.8875609999523,
+          "maximum": 2129.4912557920907,
+          "sample_stdev": 866.4250883566524,
+          "observed_sum": 4774.100348375039
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 4274.151424000001,
+          "median": 2055.090053,
+          "minimum": 595.795844,
+          "maximum": 10171.568375,
+          "sample_stdev": 5159.169498820701,
+          "observed_sum": 12822.454272
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 22.666666666666668,
+          "median": 27,
+          "minimum": 14,
+          "maximum": 27,
+          "sample_stdev": 7.505553499465135,
+          "observed_sum": 68
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0.3333333333333333,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 1
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1.3333333333333333,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 2,
+          "sample_stdev": 0.5773502691896257,
+          "observed_sum": 4
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 3
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1,
+          "median": 1,
+          "minimum": 1,
+          "maximum": 1,
+          "sample_stdev": 0.0,
+          "observed_sum": 3
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 36,
+          "median": 41,
+          "minimum": 25,
+          "maximum": 42,
+          "sample_stdev": 9.539392014169456,
+          "observed_sum": 108
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1379.732856613972,
+          "median": 1836.3475979648065,
+          "minimum": 383.96607004408725,
+          "maximum": 1918.884901833022,
+          "sample_stdev": 863.3462350408695,
+          "observed_sum": 4139.198569841916
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 360806.3333333333,
+          "median": 457970,
+          "minimum": 148947,
+          "maximum": 475502,
+          "sample_stdev": 183684.85401995815,
+          "observed_sum": 1082419
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 2602.6666666666665,
+          "median": 2880,
+          "minimum": 1884,
+          "maximum": 3044,
+          "sample_stdev": 627.7621630309789,
+          "observed_sum": 7808
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 206.625,
+          "median": 205.390625,
+          "minimum": 202.1875,
+          "maximum": 212.296875,
+          "sample_stdev": 5.1664907774160405,
+          "observed_sum": 619.875
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 1536.6666666666667,
+          "median": 1967,
+          "minimum": 581,
+          "maximum": 2062,
+          "sample_stdev": 828.9935665210758,
+          "observed_sum": 4610
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 3.6666666666666665,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 10,
+          "sample_stdev": 5.507570547286102,
+          "observed_sum": 11
+        }
+      },
+      "all_attempt_costs": {
+        "workflow_seconds": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1421.581462325016,
+          "median": 2052.7215315829962,
+          "minimum": 163.54949883301742,
+          "maximum": 2170.2574644170236,
+          "sample_stdev": 965.7932244897939,
+          "observed_sum": 7107.90731162508
+        },
+        "launcher_wall_seconds": {
+          "n": 4,
+          "missing": 1,
+          "mean": 4675.79028675,
+          "median": 3967.898464,
+          "minimum": 595.795844,
+          "maximum": 10171.568375,
+          "sample_stdev": 4288.349532861372,
+          "observed_sum": 18703.161147
+        },
+        "tool_calls": {
+          "n": 5,
+          "missing": 0,
+          "mean": 20.4,
+          "median": 27,
+          "minimum": 7,
+          "maximum": 27,
+          "sample_stdev": 9.370165420097983,
+          "observed_sum": 102
+        },
+        "tool_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.2,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.4472135954999579,
+          "observed_sum": 1
+        },
+        "phase_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.8,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 2,
+          "sample_stdev": 0.8366600265340756,
+          "observed_sum": 4
+        },
+        "phase_retries": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.6,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5477225575051661,
+          "observed_sum": 3
+        },
+        "phase_recoveries": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.6,
+          "median": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.5477225575051661,
+          "observed_sum": 3
+        },
+        "llm_calls": {
+          "n": 5,
+          "missing": 0,
+          "mean": 32,
+          "median": 39,
+          "minimum": 13,
+          "maximum": 42,
+          "sample_stdev": 12.649110640673518,
+          "observed_sum": 160
+        },
+        "llm_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.2,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.4472135954999579,
+          "observed_sum": 1
+        },
+        "llm_usage_unknown_calls": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0.2,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 1,
+          "sample_stdev": 0.4472135954999579,
+          "observed_sum": 1
+        },
+        "llm_seconds": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1248.6100376278628,
+          "median": 1836.3475979648065,
+          "minimum": 158.1066001667641,
+          "maximum": 1945.745018130634,
+          "sample_stdev": 896.8706640661952,
+          "observed_sum": 6243.050188139314
+        },
+        "prompt_tokens": {
+          "n": 5,
+          "missing": 0,
+          "mean": 323202,
+          "median": 457970,
+          "minimum": 68265,
+          "maximum": 475502,
+          "sample_stdev": 198062.24665114752,
+          "observed_sum": 1616010
+        },
+        "completion_tokens": {
+          "n": 5,
+          "missing": 0,
+          "mean": 2470,
+          "median": 2880,
+          "minimum": 1240,
+          "maximum": 3302,
+          "sample_stdev": 872.6534249059016,
+          "observed_sum": 12350
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 5,
+          "missing": 0,
+          "mean": 183.15,
+          "median": 202.1875,
+          "minimum": 130.171875,
+          "maximum": 212.296875,
+          "sample_stdev": 34.704781027574214,
+          "observed_sum": 915.75
+        },
+        "memory_samples": {
+          "n": 5,
+          "missing": 0,
+          "mean": 1375.8,
+          "median": 1967,
+          "minimum": 161,
+          "maximum": 2108,
+          "sample_stdev": 930.5846012050705,
+          "observed_sum": 6879
+        },
+        "memory_incomplete_samples": {
+          "n": 5,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 5,
+          "missing": 0,
+          "mean": 2.2,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 10,
+          "sample_stdev": 4.381780460041329,
+          "observed_sum": 11
+        }
+      }
+    },
+    {
+      "tenant": "tenant-b",
+      "mode": "deterministic",
+      "scheduled": 3,
+      "completed": 3,
+      "exhausted_slots": 0,
+      "attempts": 3,
+      "first_attempts": 3,
+      "first_attempt_completions": 3,
+      "failed_attempts": 0,
+      "external_interruptions": 0,
+      "environment_failures": 0,
+      "execution_failures": 0,
+      "conforming_choices": 3,
+      "choices": {
+        "S_PLACK_SECURE_SID": 3
+      },
+      "conditional_completed_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 203.0670890972639,
+          "median": 202.82384649990126,
+          "minimum": 200.2174042079132,
+          "maximum": 206.16001658397727,
+          "sample_stdev": 2.9787641202210415,
+          "observed_sum": 609.2012672917917
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 204.03817833333332,
+          "median": 203.635812,
+          "minimum": 201.446714,
+          "maximum": 207.032009,
+          "sample_stdev": 2.8143034766894526,
+          "observed_sum": 612.1145349999999
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26,
+          "median": 26,
+          "minimum": 26,
+          "maximum": 26,
+          "sample_stdev": 0.0,
+          "observed_sum": 78
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 124.54166666666667,
+          "median": 118.25,
+          "minimum": 116.6875,
+          "maximum": 138.6875,
+          "sample_stdev": 12.275536733004115,
+          "observed_sum": 373.625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 200.33333333333334,
+          "median": 200,
+          "minimum": 197,
+          "maximum": 204,
+          "sample_stdev": 3.511884584284246,
+          "observed_sum": 601
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        }
+      },
+      "primary_attempt_metrics": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 203.0670890972639,
+          "median": 202.82384649990126,
+          "minimum": 200.2174042079132,
+          "maximum": 206.16001658397727,
+          "sample_stdev": 2.9787641202210415,
+          "observed_sum": 609.2012672917917
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 204.03817833333332,
+          "median": 203.635812,
+          "minimum": 201.446714,
+          "maximum": 207.032009,
+          "sample_stdev": 2.8143034766894526,
+          "observed_sum": 612.1145349999999
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26,
+          "median": 26,
+          "minimum": 26,
+          "maximum": 26,
+          "sample_stdev": 0.0,
+          "observed_sum": 78
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 124.54166666666667,
+          "median": 118.25,
+          "minimum": 116.6875,
+          "maximum": 138.6875,
+          "sample_stdev": 12.275536733004115,
+          "observed_sum": 373.625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 200.33333333333334,
+          "median": 200,
+          "minimum": 197,
+          "maximum": 204,
+          "sample_stdev": 3.511884584284246,
+          "observed_sum": 601
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        }
+      },
+      "all_attempt_costs": {
+        "workflow_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 203.0670890972639,
+          "median": 202.82384649990126,
+          "minimum": 200.2174042079132,
+          "maximum": 206.16001658397727,
+          "sample_stdev": 2.9787641202210415,
+          "observed_sum": 609.2012672917917
+        },
+        "launcher_wall_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 204.03817833333332,
+          "median": 203.635812,
+          "minimum": 201.446714,
+          "maximum": 207.032009,
+          "sample_stdev": 2.8143034766894526,
+          "observed_sum": 612.1145349999999
+        },
+        "tool_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 26,
+          "median": 26,
+          "minimum": 26,
+          "maximum": 26,
+          "sample_stdev": 0.0,
+          "observed_sum": 78
+        },
+        "tool_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_retries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "phase_recoveries": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_usage_unknown_calls": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "llm_seconds": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "prompt_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "completion_tokens": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampled_peak_tree_rss_mib": {
+          "n": 3,
+          "missing": 0,
+          "mean": 124.54166666666667,
+          "median": 118.25,
+          "minimum": 116.6875,
+          "maximum": 138.6875,
+          "sample_stdev": 12.275536733004115,
+          "observed_sum": 373.625
+        },
+        "memory_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 200.33333333333334,
+          "median": 200,
+          "minimum": 197,
+          "maximum": 204,
+          "sample_stdev": 3.511884584284246,
+          "observed_sum": 601
+        },
+        "memory_incomplete_samples": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        },
+        "sampling_errors": {
+          "n": 3,
+          "missing": 0,
+          "mean": 0,
+          "median": 0,
+          "minimum": 0,
+          "maximum": 0,
+          "sample_stdev": 0.0,
+          "observed_sum": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "La campagna attraversa uno spegnimento esterno e un ripristino incompleto: 32 container iniziali, 18 con CA mancanti, poi 20 con CA ripristinate. Le cause ambientali sono distinte dagli errori di esecuzione; non è un benchmark ininterrotto in condizioni identiche.",
+    "Un caso CTI fissato, due rimedi del catalogo operatore e tre ripetizioni per cella: risultati descrittivi, senza significatività statistica dichiarata.",
+    "CAMEL rivede e coordina un catalogo circoscritto; ranking, validazione e policy di selezione restano nativi e condivisi.",
+    "Le latenze dei run conclusi sono condizionate al completamento; fallimenti iniziali e costi osservati di tutti i tentativi sono riportati separatamente.",
+    "Ordine seriale parzialmente alternato, senza randomizzazione o confronto a freddo; cache dei prefissi Ollama non svuotata.",
+    "RSS campionata di launcher e discendenti, esclusi Ollama e servizi esterni; le pagine condivise possono essere contate più volte e i picchi brevi possono sfuggire.",
+    "Le finestre Fabric includono tutto il traffico dei peer condivisi; i quattro contatori non vanno sommati come transazioni uniche.",
+    "Retry interni SDK/HTTP non misurati; dati mancanti conservati come null.",
+    "workflow_seconds usa il timer monotono, launcher_wall_seconds l'orologio civile. Scarti superiori a cinque secondi sono una diagnostica a posteriori, senza esclusioni: sono compatibili con sospensione del computer, ma la causa non è verificata.",
+    "I token sono conteggi osservati del provider: richieste interrotte senza risposta possono avere uso non noto, indicato da llm_usage_unknown_calls.",
+    "Le osservazioni del workload sono eventi SDK registrati e riacquisiti via HTTP/MCP; non è una nuova prova di attacco o attuazione operativa del rimedio.",
+    "Gli amministratori consortili possono ispezionare lo stato condiviso; la separazione applicativa dei tenant non dimostra riservatezza dagli amministratori.",
+    "Il feedback è una prova separata di riuso e riqualificazione immutabile; non aggiorna i pesi del ranking e non misura efficacia operativa."
+  ],
+  "case": "CVE-2025-40923",
+  "scope": "comparative_replication",
+  "feedback_in_comparative_cohort": false,
+  "environment_continuation": {
+    "at": "2026-11-24T15:21:52.302862+00:00",
+    "reason": "user_stopped_all_docker_containers_to_reduce_power_then_requested_resume",
+    "original_protocol_sha256": "8086c821709214c80c799beed3331c275b861af35cbf1a552d4fd8240234be5d",
+    "completed_before_interruption": 5,
+    "failed_attempt": "s06-tenant-a-camel-r2-a1",
+    "failure_classification": "external_environment_shutdown",
+    "failed_attempt_artifacts_preserved": true,
+    "preflight_failure_did_not_start_second_attempt": true,
+    "resume_attempt": "s06-tenant-a-camel-r2-a2",
+    "containers_retained": 57,
+    "containers_running": 18,
+    "containers_started": [
+      "ccaas_peer0.org1.costa.test_consortium_argumentation_1.0",
+      "ccaas_peer0.org1.costa.test_consortium_user-registry_1.0",
+      "ccaas_peer0.org2.costa.test_consortium_argumentation_1.0",
+      "ccaas_peer0.org2.costa.test_consortium_user-registry_1.0",
+      "ccaas_peer1.org1.costa.test_consortium_argumentation_1.0",
+      "ccaas_peer1.org1.costa.test_consortium_user-registry_1.0",
+      "ccaas_peer1.org2.costa.test_consortium_argumentation_1.0",
+      "ccaas_peer1.org2.costa.test_consortium_user-registry_1.0",
+      "orderer0.orderergroup1.orderer.costa.test",
+      "peer0.org1.costa.test",
+      "peer0.org2.costa.test",
+      "peer1.org1.costa.test",
+      "peer1.org2.costa.test",
+      "plack-feedback-saas-saas-node-org1-1",
+      "plack-feedback-saas-saas-node-org2-1",
+      "plack-metrics-20261123-exporter-1",
+      "plack-metrics-20261123-grafana-1",
+      "plack-metrics-20261123-prometheus-1"
+    ],
+    "old_running_count": 32,
+    "service_images_sources_profiles_and_catalog_unchanged": true,
+    "comparability_limit": "two_environment_epochs_docker_restart_and_reduced_background_services_no_uninterrupted_benchmark_claim"
+  },
+  "ca_dependency_repair": {
+    "at": "2026-11-24T15:52:26.297031+00:00",
+    "cause": "operator_omitted_two_tenant_CAs_during_initial_restart",
+    "bridge_requires_enrollment_for_each_new_session": true,
+    "restored_containers": [
+      "ca.org1.costa.test",
+      "ca.org2.costa.test"
+    ],
+    "running_containers": 20,
+    "original_running_count": 32,
+    "previous_restart_running_count": 18,
+    "code_images_profiles_catalog_model_unchanged": true,
+    "backend_failure_attempt": "s07-tenant-b-camel-r2-a1",
+    "operator_interrupted_attempt": "s07-tenant-b-camel-r2-a2",
+    "attempts_still_consume_original_three_attempt_budget": true,
+    "verification": [
+      {
+        "tenant": "Org1MSP",
+        "independent_authenticated_readback": true
+      },
+      {
+        "tenant": "Org2MSP",
+        "independent_authenticated_readback": true
+      }
+    ],
+    "measurement_window": "CA_restore_and_authenticated_readback_after_interrupted_child_exit_before_next_attempt"
+  },
+  "inference_scope": "bounded_review_and_coordination_of_fixed_operator_catalog",
+  "clock_divergences": [
+    {
+      "attempt": "s07-tenant-b-camel-r2-a3",
+      "wall_seconds": 5878.513254,
+      "monotonic_seconds": 2170.3479556248058,
+      "wall_minus_monotonic_seconds": 3708.1652983751947,
+      "absolute_divergence_exceeds_5s": true,
+      "diagnostic_threshold_seconds": 5,
+      "cause": "not_verified",
+      "source_events_sha256": "c22cf4c3bd2f8e989f689282017dae34ec461236f1118833b0985d25732cd601"
+    },
+    {
+      "attempt": "s12-tenant-b-camel-r3-a1",
+      "wall_seconds": 10169.491184,
+      "monotonic_seconds": 2129.5942707501817,
+      "wall_minus_monotonic_seconds": 8039.896913249819,
+      "absolute_divergence_exceeds_5s": true,
+      "diagnostic_threshold_seconds": 5,
+      "cause": "not_verified",
+      "source_events_sha256": "029d3694afadb941302e18d8d24c46e83143ff50367089c71829735100118b67"
+    }
+  ]
+}

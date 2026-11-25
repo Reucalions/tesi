@@ -17,6 +17,7 @@ from thesis_agents.mcp.operational_contracts import (
     absolute_iri,
     effective_status,
 )
+from thesis_agents.mcp.taxonomy_contracts import TaxonomyAnnotations
 from thesis_agents.schemas.base import Text, require_unique
 
 Finite = Annotated[float, Field(strict=True, allow_inf_nan=False)]
@@ -35,6 +36,17 @@ class SharedCandidate(WireModel):
     name: Text
     description: str | None = None
     d3fend_technique: str | None = None
+    taxonomy_annotations: TaxonomyAnnotations | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+
+    @model_validator(mode="after")
+    def reviewed_mapping(self):
+        if self.taxonomy_annotations is not None and (
+            self.d3fend_technique != self.taxonomy_annotations.d3fend.technique_uri
+        ):
+            raise ValueError("Candidate technique differs from its reviewed annotation")
+        return self
 
 
 class SharedAssetContext(WireModel):
@@ -85,6 +97,12 @@ class RankRemediationsRequest(WireModel):
         ids = [candidate.id for candidate in self.candidates]
         require_unique(ids, "shared candidate IDs")
         require_unique([candidate.name for candidate in self.candidates], "shared candidate names")
+        if any(
+            candidate.taxonomy_annotations is not None
+            and candidate.taxonomy_annotations.cve_id != self.cve_id
+            for candidate in self.candidates
+        ):
+            raise ValueError("Taxonomy annotations belong to a different CVE")
         if self.graph is not None and {
             node.id for node in self.graph.nodes if node.type == "strategy"
         } != set(ids):
@@ -101,6 +119,8 @@ class RankRemediationsRequest(WireModel):
             candidate = dict(candidate)
             if "d3fend_technique" in candidate:
                 candidate["d3fendTechnique"] = candidate.pop("d3fend_technique")
+            if "taxonomy_annotations" in candidate:
+                candidate["taxonomyAnnotations"] = candidate.pop("taxonomy_annotations")
             result["candidates"].append(candidate)
         for source, target in (
             ("asset_context", "assetContext"),
@@ -156,7 +176,18 @@ class NativeRankedStrategy(WireModel):
     name: Text
     score: Finite
     d3fend_technique: str | None = Field(default=None, alias="d3fendTechnique")
+    taxonomy_annotations: TaxonomyAnnotations | None = Field(
+        default=None, alias="taxonomyAnnotations", exclude_if=lambda value: value is None
+    )
     explanation: dict[str, Any] | None = None
+
+    @model_validator(mode="after")
+    def annotated_identity(self):
+        if self.taxonomy_annotations is not None and (
+            self.d3fend_technique != self.taxonomy_annotations.d3fend.technique_uri
+        ):
+            raise ValueError("Ranked technique differs from its reviewed annotation")
+        return self
 
 
 class DecisionFields(WireModel):
@@ -173,6 +204,11 @@ class DecisionFields(WireModel):
     def ranking(self):
         rows = self.ranked_strategies
         require_unique([row.id for row in rows], "native ranked candidate IDs")
+        if any(
+            row.taxonomy_annotations is not None and row.taxonomy_annotations.cve_id != self.cve_id
+            for row in rows
+        ):
+            raise ValueError("Ranked taxonomy belongs to a different CVE")
         if [row.rank for row in rows] != list(range(1, len(rows) + 1)) or rows != sorted(
             rows, key=lambda row: (-row.score, row.id)
         ):
@@ -295,6 +331,32 @@ class SharedProvenance(WireModel):
     knowledge_snapshot_digest: Digest | None = Field(default=None, alias="knowledgeSnapshotDigest")
 
 
+def verify_taxonomy_provenance(ranked_strategies, provenance):
+    expected = {
+        row.id: row.taxonomy_annotations.model_dump(mode="json")
+        for row in ranked_strategies
+        if row.taxonomy_annotations is not None
+    }
+    rows = [
+        entity
+        for entity in provenance.entities
+        if entity.get("attributes", {}).get("entityType") == "cti:ReviewedTaxonomyAnnotations"
+    ]
+    actual = {
+        row["attributes"].get("candidateId"): row["attributes"].get("annotations") for row in rows
+    }
+    if (
+        len(actual) != len(rows)
+        or actual != expected
+        or any(
+            row["attributes"].get("origin") != "submitted-operator-reviewed"
+            or row["attributes"].get("nativeReasoningEffect") != "annotation-only"
+            for row in rows
+        )
+    ):
+        raise ValueError("Provenance changed or omitted submitted taxonomy annotations")
+
+
 REQUESTS = {
     "rank_remediations": RankRemediationsRequest,
     "validate_countermeasure": ValidateCountermeasureRequest,
@@ -309,9 +371,22 @@ RESPONSES = {
 }
 
 
-def shared_contracts() -> dict:
+def shared_contracts(operational_schema_version: int = 1, taxonomy_schema_version: int = 0) -> dict:
     # Snapshot della discovery del bridge, senza descrizioni. L'assenza di
     # outputSchema e esplicita: gli output sono sempre validati dai modelli sopra.
-    return json.loads(
-        files("thesis_agents").joinpath("data/shared-mcp-schemas-v1.json").read_text()
+    if operational_schema_version not in (1, 2):
+        raise ValueError("Unsupported operational MCP schema version")
+    if taxonomy_schema_version not in (0, 1):
+        raise ValueError("Unsupported taxonomy MCP schema version")
+    contracts = json.loads(
+        files("thesis_agents")
+        .joinpath(f"data/shared-mcp-schemas-v{operational_schema_version}.json")
+        .read_text()
     )
+    if taxonomy_schema_version == 1:
+        contracts.update(
+            json.loads(
+                files("thesis_agents").joinpath("data/shared-mcp-taxonomy-v1.json").read_text()
+            )
+        )
+    return contracts

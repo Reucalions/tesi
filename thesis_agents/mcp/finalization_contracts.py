@@ -46,6 +46,34 @@ def strict_json(raw: str):
     )
 
 
+class RegistryReference(WireModel):
+    owner_msp: str = Field(pattern=r"^[A-Za-z0-9_-]{1,100}$")
+    cve_id: str = Field(pattern=r"^CVE-[0-9]{4}-[0-9]{4,}$")
+    strategy_id: str = Field(pattern=r"^[A-Za-z0-9_-]{1,100}$")
+    version: str = Field(pattern=r"^[0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5}$")
+    content_sha256: Digest
+    source_finalization_id: FinalizationID
+    publication_transaction_id: str = Field(min_length=1)
+
+    @property
+    def uri(self):
+        return (
+            f"urn:cti:strategy:{self.cve_id}:{self.owner_msp}:{self.strategy_id}:"
+            f"{self.version}:{self.content_sha256[7:]}"
+        )
+
+
+class FeedbackReference(WireModel):
+    feedback_id: str = Field(pattern=r"^FB_[a-f0-9]{64}$")
+    target_sha256: Digest
+    outcome_sha256: Digest
+    transaction_id: str = Field(min_length=1)
+
+    @property
+    def uri(self):
+        return f"urn:cti:feedback:{self.feedback_id}"
+
+
 class FinalizationDocument(WireModel):
     contract: Literal["shared-recommendation-finalization-v1"] = (
         "shared-recommendation-finalization-v1"
@@ -62,16 +90,34 @@ class FinalizationDocument(WireModel):
         "first-effective-accepted-per-cve-v1"
     )
     source_digests: dict[str, Digest]
+    registry_sources: list[RegistryReference] = Field(
+        default_factory=list, exclude_if=lambda v: not v
+    )
+    feedback_sources: list[FeedbackReference] = Field(
+        default_factory=list, max_length=256, exclude_if=lambda v: not v
+    )
     recommendation: CVERecommendation
     action_execution: Literal["not_performed"] = "not_performed"
 
     @model_validator(mode="after")
     def correlate(self):
+        if self.feedback_sources:
+            ids = [r.feedback_id for r in self.feedback_sources]
+            if not self.registry_sources or len(ids) != len(set(ids)):
+                raise ValueError("Feedback requires reused versions and unique references")
         if (
             set(self.source_digests) != set(SOURCES)
             or self.recommendation.ranking_decision_id != self.ranking_decision_id
         ):
             raise ValueError("Finalization source set or parent ranking differs")
+        if self.registry_sources:
+            ids = [r.strategy_id for r in self.registry_sources]
+            if (
+                len(set(ids)) != len(ids)
+                or set(ids) != {r.validation.strategy_id for r in self.recommendation.candidates}
+                or any(r.cve_id != self.recommendation.cve_id for r in self.registry_sources)
+            ):
+                raise ValueError("Registry references must cover the finalized candidates")
         for row in self.recommendation.candidates:
             context = row.validation.request.operational_context
             if (
@@ -181,6 +227,24 @@ class StoredFinalization(WireModel):
             ]
             if len(matching) != 1:
                 raise ValueError("Provenance must bind every original producer artifact")
+        for reference in doc.feedback_sources:
+            attributes = entities.get(reference.uri, {}).get("attributes", {})
+            if (
+                any(attributes.get(k) != v for k, v in reference.model_dump().items())
+                or attributes.get("action_execution") != "not_performed"
+                or (final_uri, "prov:wasDerivedFrom", reference.uri) not in relations
+            ):
+                raise ValueError("Provenance lost the consumer feedback reference")
+        for reference in doc.registry_sources:
+            attributes = entities.get(reference.uri, {}).get("attributes", {})
+            if (
+                attributes.get("content_sha256") != reference.content_sha256
+                or attributes.get("source_finalization_id") != reference.source_finalization_id
+                or attributes.get("publication_transaction_id")
+                != reference.publication_transaction_id
+                or (final_uri, "prov:wasDerivedFrom", reference.uri) not in relations
+            ):
+                raise ValueError("Provenance lost the reused registry version")
         generators = {o for s, p, o in relations if s == final_uri and p == "prov:wasGeneratedBy"}
         if len(generators) != 1 or not generators <= set(activities):
             raise ValueError("Final recommendation is disconnected from its generation activity")

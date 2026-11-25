@@ -10,6 +10,8 @@ from pydantic import Field, model_validator
 from thesis_agents.canonical.preparation import bytes_digest
 from thesis_agents.mcp.finalization_contracts import FinalizationDocument, FinalizationResponse
 from thesis_agents.mcp.shared_contracts import WireModel
+from thesis_agents.mcp.strategy_feedback import StrategyFeedback
+from thesis_agents.mcp.strategy_registry import StrategyVersion
 from thesis_agents.schemas.base import Identifier, require_unique
 from thesis_agents.strategic.selection_contracts import NativeStrategicRecommendation
 from thesis_agents.strategic.selection_session import (
@@ -91,7 +93,7 @@ class NativeFinalizationSession:
         self._check()
 
     def _build_documents(self):
-        _, _, ranking, preparation, _ = self._checkpoint
+        _, _, ranking, preparation, inputs = self._checkpoint
         root = "validation-input/"
         ranking_path = root + "ranking-input/"
         prep_path = ranking_path + "preparation/"
@@ -128,6 +130,14 @@ class NativeFinalizationSession:
                 ontology_digest=ranking.settings.ontology_digest,
                 selection_policy=self.recommendation.selection_policy,
                 source_digests=digests,
+                registry_sources=[
+                    StrategyVersion.model_validate(version).reference
+                    for version in inputs["candidate_strategies"].get("registry_versions", [])
+                ],
+                feedback_sources=[
+                    StrategyFeedback.model_validate(record).reference
+                    for record in inputs["candidate_strategies"].get("feedback_records", [])
+                ],
                 recommendation=result,
             )
             documents[result.cve_id] = doc.model_dump_json(by_alias=True)

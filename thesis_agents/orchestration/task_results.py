@@ -2,7 +2,7 @@
 
 from camel.societies.workforce.structured_output_handler import StructuredOutputHandler
 
-from thesis_agents.orchestration.artifacts import ARTIFACT_SCHEMAS, ArtifactSession
+from thesis_agents.orchestration.artifacts import ArtifactSession
 
 
 class ArtifactTaskHandler(StructuredOutputHandler):
@@ -19,7 +19,7 @@ class ArtifactTaskHandler(StructuredOutputHandler):
         missing = []
         for name in self.outputs:
             try:
-                self.session.require(name, ARTIFACT_SCHEMAS[name])
+                self.session.require(name, self.session.artifact_schema(name))
             except ValueError:
                 missing.append(name)
         return missing
@@ -30,7 +30,7 @@ class ArtifactTaskHandler(StructuredOutputHandler):
         # Il worker chiama questo metodo prima di astep: nessuna inferenza del
         # ruolo può partire senza artefatti validi, anche in modalità auto.
         for name in self.inputs:
-            self.session.require(name, ARTIFACT_SCHEMAS[name])
+            self.session.require(name, self.session.artifact_schema(name))
         # CAMEL 0.2.90 antepone al task esempi di risposte senza tool. Conserviamo
         # task, parent e dipendenze, rimuovendo solo quel preambolo di formattazione.
         # Il marker fa parte di PROCESS_TASK_PROMPT nell'SDK fissato nel progetto.

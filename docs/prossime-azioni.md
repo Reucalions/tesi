@@ -1,5 +1,38 @@
 # Prossime azioni dopo il porting dei servizi condivisi
 
+## Stato corrente Plack — 24 novembre 2026
+
+Conclusi tutti gli otto punti della [roadmap](roadmap-plack-attuale.md).
+Il punto 8 conserva 12 slot osservati, 11 workflow completati, uno slot
+esaurito e 16 tentativi. L'utente ha scelto di mantenere il codice fissato
+e includere i fallimenti; nessun tentativo oltre il budget di tre.
+La [sintesi sperimentale](tecnica/plack-sintesi-sperimentale.md) distingue
+successi iniziali, latenze condizionate al completamento e costi complessivi.
+[PDF e dati riproducibili](../evaluation/plack-comparison/results-20261124/README.md).
+
+Le undici scelte concluse rispettano le policy: A upgrade, B generatore
+sicuro. Tool calling, spegnimento Docker, CA inizialmente omesse e scarti
+tra timer sono dichiarati separatamente; i tempi restano descrittivi.
+Sono attivi 20 container su 57 conservati, quattro peer Costa all'altezza
+92 e sei target di monitoraggio. Rete storica e vecchie versioni restano
+spente. Codice misurato e input rimangono invariati.
+
+Restano attività di consegna: inserire risultati e limiti nella tesi,
+preparare la demo e selezionare le modifiche per i commit. Un eventuale
+intervento sul tool calling o una nuova campagna costituiscono lavoro
+successivo, con una nuova revisione fissata prima delle misure. Le sezioni
+seguenti conservano gli stati storici alle date indicate.
+
+## Stato precedente Plack — 23 novembre 2026
+
+Conclusi i punti 1–7 della [roadmap corrente](roadmap-plack-attuale.md),
+compresi registro, feedback, composizione predefinita e
+[metriche/dashboard](integrazioni/plack-metriche-dashboard.md).
+Il prossimo task è raccogliere le 12 repliche comparative e produrre la
+sintesi sperimentale, mantenendo separata la prova di feedback e dichiarando
+fallimenti, recuperi e lacune di raccolta. Le sezioni sottostanti conservano
+gli stati storici alle date indicate.
+
 ## Proposta per il nuovo perimetro del professore — 16 novembre 2026
 
 Ispezionate le revisioni remote aggiornate di Principe, incluso il testbed a due

@@ -1,0 +1,746 @@
+{
+  "contract": "plack-run-metrics-v1",
+  "measurement_kind": "live_observation",
+  "run_id": "run-3e15028761144de7b7e03ea176c7eaca",
+  "tenant": "Org1MSP",
+  "mode": "deterministic",
+  "scope": "comparative_replication",
+  "status": "completed",
+  "workflow_seconds": 197.395898666,
+  "phases": [
+    {
+      "phase": "countermeasure",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 0.19468820793554187,
+      "sampled_peak_tree_rss_bytes": null
+    },
+    {
+      "phase": "preflight",
+      "origin": "configuration_and_input_integrity",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 3.118226208956912,
+      "sampled_peak_tree_rss_bytes": 117194752
+    },
+    {
+      "phase": "semantic_preparation",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 190.62343320902437,
+      "sampled_peak_tree_rss_bytes": 104677376
+    },
+    {
+      "phase": "strategic_native_finalization",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 0.2778877089731395,
+      "sampled_peak_tree_rss_bytes": null
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 1.757773500168696,
+      "sampled_peak_tree_rss_bytes": 108232704
+    },
+    {
+      "phase": "strategic_native_selection",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 0.036736292066052556,
+      "sampled_peak_tree_rss_bytes": null
+    },
+    {
+      "phase": "strategic_native_validation",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 0.14386491593904793,
+      "sampled_peak_tree_rss_bytes": 140361728
+    },
+    {
+      "phase": "telemetry",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 0.06122387503273785,
+      "sampled_peak_tree_rss_bytes": null
+    },
+    {
+      "phase": "vulnerability",
+      "origin": "guarded_dag_operation",
+      "attempts": 1,
+      "retries": 0,
+      "errors": 0,
+      "recovered": false,
+      "status": "completed",
+      "duration_seconds": 0.09039366710931063,
+      "sampled_peak_tree_rss_bytes": null
+    }
+  ],
+  "tools": [
+    {
+      "phase": "countermeasure",
+      "name": "collect_countermeasure_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.1839006661903113
+    },
+    {
+      "phase": "countermeasure",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.008265500189736485
+    },
+    {
+      "phase": "countermeasure",
+      "name": "publish_catalog",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0014416670892387629
+    },
+    {
+      "phase": "semantic_preparation",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.00033900002017617226
+    },
+    {
+      "phase": "semantic_preparation",
+      "name": "prepare_argumentation",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 190.61869262484834
+    },
+    {
+      "phase": "strategic_native_finalization",
+      "name": "finalize_recommendation",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.19724445790052414
+    },
+    {
+      "phase": "strategic_native_finalization",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0037017909344285727
+    },
+    {
+      "phase": "strategic_native_finalization",
+      "name": "publish_native_finalization",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.010358250001445413
+    },
+    {
+      "phase": "strategic_native_finalization",
+      "name": "read_finalization",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.030341082951053977
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0008273329585790634
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "get_decision",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.009928541025146842
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "get_provenance",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.00837195897474885
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "publish_native_ranking",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.004262541886419058
+    },
+    {
+      "phase": "strategic_native_ranking",
+      "name": "rank_remediations",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 1.4739834589418024
+    },
+    {
+      "phase": "strategic_native_selection",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0035786249209195375
+    },
+    {
+      "phase": "strategic_native_selection",
+      "name": "publish_native_recommendation",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.008402667008340359
+    },
+    {
+      "phase": "strategic_native_validation",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.002117374911904335
+    },
+    {
+      "phase": "strategic_native_validation",
+      "name": "publish_native_validation",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.004096833057701588
+    },
+    {
+      "phase": "strategic_native_validation",
+      "name": "validate_countermeasure",
+      "calls": 2,
+      "errors": 0,
+      "duration_seconds": 0.11790904216468334
+    },
+    {
+      "phase": "telemetry",
+      "name": "collect_runtime_evidence",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0517276250757277
+    },
+    {
+      "phase": "telemetry",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.00817475002259016
+    },
+    {
+      "phase": "telemetry",
+      "name": "publish_runtime_evidence",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0004221671260893345
+    },
+    {
+      "phase": "vulnerability",
+      "name": "get_context",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.008895458187907934
+    },
+    {
+      "phase": "vulnerability",
+      "name": "lookup_vulnerabilities",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0798982500564307
+    },
+    {
+      "phase": "vulnerability",
+      "name": "publish_acquired_vulnerability_report",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.0006689170841127634
+    }
+  ],
+  "tool_calls": 26,
+  "tool_errors": 0,
+  "phase_errors": 0,
+  "phase_retries": 0,
+  "phase_recoveries": 0,
+  "llm_calls": 0,
+  "llm_errors": 0,
+  "llm_seconds": 0,
+  "llm_tokens": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "transport_retries": null,
+  "transport_retry_scope": "SDK_internal_HTTP_retries_not_instrumented",
+  "memory": {
+    "samples": 196,
+    "interval_seconds": 1.0,
+    "sampled_peak_root_rss_bytes": 117194752,
+    "sampled_peak_tree_rss_bytes": 140361728,
+    "scope": "launcher_and_descendant_processes_excludes_external_services_and_Ollama",
+    "incomplete_samples": 0
+  },
+  "fabric": [
+    {
+      "peer": "peer0.org1.costa.test",
+      "samples": 40,
+      "first_at": "2026-11-24T09:48:39.784923+00:00",
+      "last_at": "2026-11-24T09:51:57.224298+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "endorser_proposals_received",
+          "labels": {},
+          "delta": 9.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "endorser_successful_proposals",
+          "labels": {},
+          "delta": 9.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_count",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_sum",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0028910419999999964,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "_lifecycle:syscc",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "argumentation:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "unknown",
+            "channel": "consortium",
+            "transaction_type": "CONFIG",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "user-registry:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer0.org2.costa.test",
+      "samples": 40,
+      "first_at": "2026-11-24T09:48:39.796261+00:00",
+      "last_at": "2026-11-24T09:51:57.233090+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "endorser_proposals_received",
+          "labels": {},
+          "delta": 2.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "endorser_successful_proposals",
+          "labels": {},
+          "delta": 2.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_count",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_sum",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.014746625999999992,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "_lifecycle:syscc",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "argumentation:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "unknown",
+            "channel": "consortium",
+            "transaction_type": "CONFIG",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "user-registry:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer1.org1.costa.test",
+      "samples": 40,
+      "first_at": "2026-11-24T09:48:39.790308+00:00",
+      "last_at": "2026-11-24T09:51:57.228325+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "endorser_proposals_received",
+          "labels": {},
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "endorser_successful_proposals",
+          "labels": {},
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_count",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_sum",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.003956916000000005,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "_lifecycle:syscc",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "argumentation:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "unknown",
+            "channel": "consortium",
+            "transaction_type": "CONFIG",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "user-registry:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    },
+    {
+      "peer": "peer1.org2.costa.test",
+      "samples": 40,
+      "first_at": "2026-11-24T09:48:39.801425+00:00",
+      "last_at": "2026-11-24T09:51:57.236557+00:00",
+      "attribution": "all_peer_traffic_in_observation_window",
+      "deltas": [
+        {
+          "name": "endorser_proposals_received",
+          "labels": {},
+          "delta": 1.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "endorser_successful_proposals",
+          "labels": {},
+          "delta": 1.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_count",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_block_processing_time_sum",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 0.0037162500000000043,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_blockchain_height",
+          "labels": {
+            "channel": "consortium"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "_lifecycle:syscc",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "argumentation:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 3.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "unknown",
+            "channel": "consortium",
+            "transaction_type": "CONFIG",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        },
+        {
+          "name": "ledger_transaction_count",
+          "labels": {
+            "chaincode": "user-registry:1.0",
+            "channel": "consortium",
+            "transaction_type": "ENDORSER_TRANSACTION",
+            "validation_code": "VALID"
+          },
+          "delta": 0.0,
+          "unavailable_reason": null
+        }
+      ]
+    }
+  ],
+  "mcp": [
+    {
+      "client": "cti",
+      "name": "assess_software",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.079336
+    },
+    {
+      "client": "shared",
+      "name": "finalize_recommendation",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.192847
+    },
+    {
+      "client": "shared",
+      "name": "get_decision",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.006512
+    },
+    {
+      "client": "shared",
+      "name": "get_finalization",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.025221
+    },
+    {
+      "client": "shared",
+      "name": "get_provenance",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 0.006159
+    },
+    {
+      "client": "shared",
+      "name": "rank_remediations",
+      "calls": 1,
+      "errors": 0,
+      "duration_seconds": 1.468104
+    },
+    {
+      "client": "shared",
+      "name": "validate_countermeasure",
+      "calls": 2,
+      "errors": 0,
+      "duration_seconds": 0.110965
+    }
+  ],
+  "collection_errors": {},
+  "coverage": {
+    "phase_timers": true,
+    "resources": true,
+    "fabric": true,
+    "tool_timers": true,
+    "coordinator_retries": true,
+    "sdk_transport_retries": false
+  },
+  "source_digests": {
+    "metrics/events.jsonl": "ed558d6b6a7cf5751628c0b63c767c908bf2634a40cab56c403f107594e1fd6a",
+    "artifacts/shared_mcp_events.jsonl": "8d0cf143c50a5497b994442bdb071aa31952996ffa47269cc8b93c80d86c0bf1",
+    "artifacts/sources/mcp_events.jsonl": "b6c3631380e406ede64d1ce1c65b0821276e1f84deebd2c3c29054aed43cb99f"
+  },
+  "commits": [
+    {
+      "finalization_id": "FIN_b1316a94f0d8bbdfec8c6499f6ff77ab0968365001228c5c85c9c3216c7d21f1",
+      "transaction_id": "a9dcb27256482aa050cd4171ec5c034586b70cb1540b842d3063636ed6f8a09d",
+      "block_number": "58",
+      "validation_code": 0,
+      "successful": true
+    }
+  ],
+  "selected_strategies": [
+    "S_PLACK_UPGRADE"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "at": "2026-11-24T15:52:26.297031+00:00",
+  "cause": "operator_omitted_two_tenant_CAs_during_initial_restart",
+  "bridge_requires_enrollment_for_each_new_session": true,
+  "restored_containers": [
+    "ca.org1.costa.test",
+    "ca.org2.costa.test"
+  ],
+  "running_containers": 20,
+  "original_running_count": 32,
+  "previous_restart_running_count": 18,
+  "code_images_profiles_catalog_model_unchanged": true,
+  "backend_failure_attempt": "s07-tenant-b-camel-r2-a1",
+  "operator_interrupted_attempt": "s07-tenant-b-camel-r2-a2",
+  "attempts_still_consume_original_three_attempt_budget": true,
+  "verification": [
+    {
+      "tenant": "Org1MSP",
+      "independent_authenticated_readback": true
+    },
+    {
+      "tenant": "Org2MSP",
+      "independent_authenticated_readback": true
+    }
+  ],
+  "measurement_window": "CA_restore_and_authenticated_readback_after_interrupted_child_exit_before_next_attempt"
+}

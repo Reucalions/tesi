@@ -1,12 +1,1113 @@
 # Resoconto operativo
 
+## Report accademico aggiornato con il dimostratore Plack
+
+Integrata la nuova implementazione nel report, entro il massimo di quaranta
+pagine richiesto dall'utente. Conservati i capitoli architetturali e le
+precedenti valutazioni; introdotto un capitolo dedicato a fonti, profili,
+comunità distinte, baseline, registro, feedback, composizione e dashboard.
+La valutazione aggiunge quattro sezioni con esiti, risorse, fasi, recuperi
+e fallimenti. Introduzione, sommario e conclusioni raccordano l'intero lavoro.
+
+Le tre richieste sperimentali del docente sono collegate a realizzazioni
+e verifiche concrete. Il caso distingue dodici slot osservati, undici
+workflow conclusi e sedici tentativi, senza nascondere lo slot esaurito.
+Grafici e tabelle derivano dai dati congelati; sono dichiarati limiti dei
+timer, cause ambientali, costi osservati, riuso senza apprendimento e
+composizione locale. Nessuna nuova inferenza o chiamata ai backend.
+
+PDF e Word conservano PT Sans, gerarchia tipografica, didascalie e
+numerazione coerenti. Il PDF conta quaranta pagine, undici figure e
+quarantadue tabelle numerate; il Word mantiene contenuti e font incorporati.
+Nella narrativa non compaiono date operative precise, comandi o nomi di
+file; identificatori scientifici necessari restano presenti. La versione
+precedente è conservata integralmente e i documenti manuali rimangono intatti.
+
+[Report aggiornato e verifiche](docs/materiali/report-finale/README.md).
+
+## Plack: repliche e sintesi sperimentale concluse — 24 novembre 2026
+
+Concluso il punto 8 e tutti gli otto punti della
+[roadmap concordata](docs/roadmap-plack-attuale.md), nel perimetro dichiarato.
+Dodici slot osservati, undici workflow conclusi, uno slot esaurito e sedici
+tentativi conservati. L'utente ha scelto di mantenere il codice fissato e
+includere i fallimenti; il limite rimane tre tentativi, senza sostituzioni
+selettive o modifiche a launcher, prompt, profili, modello, catalogo e snapshot.
+Il protocollo originario e la politica di continuazione conservano digest
+distinti. La chiusura della raccolta non equivale a dodici successi.
+
+Baseline: sei slot conclusi al primo tentativo, 26 tool e zero richieste LLM.
+CAMEL: quattro slot conclusi al primo tentativo e cinque entro il budget,
+27 tool e 39–42 richieste LLM per completamento. Quattro dei cinque successi
+CAMEL recuperano un errore del CountermeasureAgent con retry interno.
+Tutte le undici scelte concluse rispettano le policy: A upgrade, B rifiuto
+dell'upgrade e generatore sicuro. I due score nativi rimangono in pareggio;
+l'ordine stabile per ID presenta prima l'upgrade, senza manipolazioni.
+
+Mediane del workflow monotono, condizionate al completamento: A
+deterministico 198,07 s (n=3), A CAMEL 1.964,12 s (n=2), B deterministico
+202,82 s (n=3), B CAMEL 2.129,49 s (n=3). Tutti i sedici tentativi sommano
+14.698,69 s monotoni, 308 chiamate LLM e 352 tool. I token osservati sono
+almeno 3.142.809 prompt e 26.319 completion; una richiesta interrotta ha
+uso ignoto. Le altre dodici risposte di quel tentativo rimangono conteggiate.
+
+Lo slot CAMEL A r2 esaurisce il budget dopo spegnimento Docker e due errori
+di pubblicazione CTI senza vera chiamata al tool. La ricevuta nativa al
+blocco 73 del primo tentativo è riletta e confermata, ma il workflow resta
+fallito. Due ulteriori tentativi B r2 falliscono per CA omesse nel ripristino
+e interruzione operativa per ripararle; il terzo conclude. Cause ambientali
+e limiti dell'orchestrazione restano distinti. Tre condizioni Docker
+(32, 18 e 20 attivi) e due scarti tra orologio civile e monotono,
+compatibili con sospensione ma senza verifica indipendente della causa,
+limitano il confronto dei tempi. Nessuna generalizzazione statistica.
+
+Verificati sorgenti identici, sedici processi distinti, dieci comunità CAMEL,
+separazione di agenti/memorie/artefatti, equivalenza di grafi/score/validazioni
+e scelte per tenant, undici riletture indipendenti e idempotenza, rifiuti
+cross-tenant in entrambe le direzioni. Feedback 1.0.1 riletto separatamente
+al commit originale 42, con contenuto invariato; nessun nuovo ciclo o
+apprendimento. Azioni sempre in dry-run e Fabric accessibile tramite tool MCP.
+
+Quattro peer Costa concordi all'altezza 92; venti container attivi sui
+cinquantasette conservati. Rete storica spenta, ultima altezza verificata
+203. Immagini, mount, reti, libreria, ontologia e tre gateway fonte verificati.
+Tre campi DNS vuoti di docker inspect passano da null a [], senza valori
+aggiunti; confronto esatto allo snapshot del ripristino. Grafana verifica
+18 pannelli, sei target, sedici tentativi e scope separato dagli import.
+
+970 test Python passati dopo le misure, inclusi dieci per l'analisi e quattro
+per la continuazione. La prima suite finale nel sandbox è interrotta per
+PermissionError sui socket locali; log conservato e suite completa passata
+con accesso ai server di test. Nessuna suite dei servizi nei repository
+originali. Artefatti storici e file protetti sono confrontati con i digest
+prima del task; servizi su costa-thesis, framework full e HEAD invariati.
+
+[Sintesi sperimentale](docs/tecnica/plack-sintesi-sperimentale.md),
+[PDF di tre pagine in PT Sans](evaluation/plack-comparison/results-20261124/figures/sintesi-sperimentale.pdf),
+[dati e ricalcolo offline](evaluation/plack-comparison/results-20261124/README.md).
+Prove integrali in `output/plack-replications-20261124/` con manifest finale.
+CAMEL dimostra revisione e coordinamento sul catalogo fissato, senza un
+miglioramento decisionale dimostrato rispetto alla baseline. Restano attività
+di consegna e redazione della tesi; eventuali correzioni del tool calling o
+nuove campagne sono lavoro successivo e non riscrivono questi risultati.
+
+## Plack: dipendenza CA ripristinata — 24 novembre 2026
+
+Il ripristino iniziale a 18 container aveva omesso le due CA dei tenant,
+necessarie all’enrollment di ogni nuova sessione del bridge MCP. Dopo
+un errore HTTP al primo ranking B r2, il tentativo successivo è stato
+interrotto e conservato; il controller è rimasto fermo durante la correzione.
+Riavviate soltanto le due CA Costa esistenti e verificate due riletture
+MCP autenticate dei record originali A/B prima della continuazione.
+Ora sono attivi 20 container; rete storica, CA dell’orderer, CLI e
+versioni precedenti restano spenti. Codice misurato e input sono invariati.
+
+L’omissione dell’operatore e l’interruzione per il ripristino restano
+classificate come cause ambientali, distinte dai fallimenti di tool calling.
+Il budget di tre tentativi per slot non è esteso. Le tre condizioni
+dell’ambiente, la pausa e i dati non osservati sono documentati nella
+[guida delle repliche](docs/integrazioni/plack-repliche-comparative.md).
+La raccolta dei dodici slot prosegue secondo la scelta dell’utente.
+
+## Plack: continuazione sul codice fissato — 24 novembre 2026
+
+L’utente ha scelto di mantenere il codice fissato e completare l’osservazione
+di tutti i dodici slot, includendo gli esiti falliti. La raccolta prosegue
+con lo stesso limite di tre tentativi: uno slot esaurito resta fallito e
+si passa al successivo, senza un quarto tentativo dello slot 6. Controller
+originale, launcher, prompt, profili, modello, catalogo e snapshot non sono
+modificati. `continuation-policy.json` e il digest del controller esterno
+fissano la variazione della sola regola di arresto globale prima della ripresa.
+I quattro test della continuazione sono passati prima dei nuovi run.
+
+La sintesi userà dodici osservazioni primarie e statistiche separate per
+completamenti e costi di tutti i tentativi, con n effettivo. Un fallimento
+rimane un risultato; non viene sostituito selettivamente fino a ottenere
+successo. La [guida](docs/integrazioni/plack-repliche-comparative.md) documenta
+la decisione e le due condizioni dell’ambiente Docker. Raccolta in corso:
+lo stato numerico della sezione precedente alla decisione resta storico.
+
+## Plack: ripresa Docker e raccolta parziale — 24 novembre 2026
+
+Avviata la raccolta comparativa del punto 8, con protocollo e sorgenti
+congelati in `output/plack-replications-20261124/`. Cinque repliche concluse:
+A deterministico r1; B CAMEL r1; A CAMEL r1; B deterministico r1 e r2.
+Sono preservati tre tentativi falliti dello slot CAMEL A r2. Il primo
+ha incontrato lo spegnimento di Docker richiesto dall’utente per ridurre
+il consumo del computer: ricevuta di pubblicazione al blocco 73 presente,
+rilettura e chiusura del workflow non concluse. Il successivo preflight
+ha fermato il runner senza avviare un altro processo misurato.
+
+Su richiesta di ripresa sono stati riavviati soltanto 18 container
+esistenti: orderer e quattro peer Costa, otto chaincode, due SaaS correnti
+e tre servizi di monitoraggio. Rete storica, CA, CLI e versioni precedenti
+restano spente; inventario di 57 container preservato. I peer Costa erano
+concordi all’altezza 74 e i sei target di monitoraggio erano attivi.
+Codice, profili, catalogo, modello e cinque prove concluse sono verificati.
+I due repository dei servizi rimangono su `costa-thesis`; framework su `full`.
+Nessuna immagine, volume o sorgente applicativo è stato sostituito.
+
+I tentativi 2 e 3, a Docker disponibile, sono falliti dopo i retry interni:
+VulnerabilityAgent ha descritto la pubblicazione nel testo della risposta,
+senza emettere la chiamata al tool necessaria. Il controllo del contratto
+ha bloccato le fasi dipendenti. Le tracce SDK distinguono `finish_reason=stop`
+e assenza di `tool_calls` dalla vera invocazione. Si tratta di un limite
+osservato dell’orchestrazione, separato dallo spegnimento esterno.
+Il runner si è fermato al limite di tre tentativi stabilito dal protocollo;
+le dodici repliche e la sintesi finale non sono ancora concluse.
+
+Sono preparati analizzatore, verifiche delle ricevute, confezionamento,
+ricalcolo offline e grafici/PDF in PT Sans in `evaluation/plack-comparison/`.
+Nove test dell’analisi passati, a raccolta ferma e senza sovrapposizione alle
+misure; la suite precedente alla raccolta contava 956 test passati.
+Nessuna suite dei servizi è stata eseguita nei repository originali.
+
+La [guida del protocollo](docs/integrazioni/plack-repliche-comparative.md)
+e `restart-20261124/continuation-addendum.json` documentano le due condizioni
+dell’ambiente, da 32 a 18 container attivi. Le durate non vanno presentate
+come benchmark ininterrotto in condizioni identiche. La rete storica rimane
+spenta: ultimo livello verificato 203, senza nuova lettura del ledger.
+È richiesta una scelta sul seguito: osservare tutti i dodici slot includendo
+gli esiti falliti, oppure correggere il tool calling e avviare una nuova
+campagna fissata prima delle misure. Nessun tentativo oltre il budget è
+stato avviato e nessuna modifica è stata introdotta nel codice congelato.
+
+## Plack: metriche e dashboard concluse — 23 novembre 2026
+
+Concluso il punto 7 della [roadmap](docs/roadmap-plack-attuale.md).
+I launcher CAMEL e deterministico registrano tempi monotoni di run e fasi,
+tool, richieste logiche LLM e token del provider, errori, tentativi e recuperi
+del coordinatore, RSS campionata del launcher e figli, finestre metriche dei
+quattro peer Fabric. Eventi JSONL e riepiloghi JSON/Prometheus correlano
+run_id, tenant, modalità e ambito. Retry interni SDK/HTTP non osservati
+restano null; RSS esclude Ollama già avviato e servizi esterni.
+
+Nuova raccolta su B, distinta dalle repliche comparative:
+deterministico run-bd129457f6e640698592161982dae7d5, 197,018 secondi,
+26 tool, zero LLM, finalizzazione al blocco 52;
+CAMEL run-6a88063659cf4ea7ad37272cfa0586df, 1.950,710 secondi,
+27 tool, 41 LLM, finalizzazione al blocco 55. Entrambi completano otto nodi
+e nove durate con il preflight. Stessi profili/catalogo/grafi, score,
+validazioni e selezione del generatore sicuro. Nuove acquisizioni delle
+osservazioni SDK registrate e preparazione dal KG; nessuna mitigazione.
+Il CountermeasureAgent conclude il primo tentativo senza pubblicare
+l'artefatto richiesto; il coordinatore recupera al secondo tentativo:
+un errore di fase, un retry e un
+recupero effettivamente osservati. Conteggi LLM e token coincidono con i file
+SDK: 457.766 token prompt e 2.757 completamento per CAMEL.
+
+Primo tentativo deterministico B fallito conservato:
+run-c5948b0bc1a84f5e82c467ba1b6efacc. StoreGraph valido al blocco 49;
+RankGraph incontra Org1 prima della propagazione del blocco e riceve risposte
+di endorsement discordanti. Diagnosi con log dei peer, nessun retry nascosto
+aggiunto e nessuna modifica al backend. Sei timeout ReadTimeout intermedi
+nel campionamento Fabric CAMEL restano nei dati; estremi completi su tutti
+i peer e delta di tre blocchi. Nessun valore mancante sostituito con zero.
+Il primo controllo locale troppo restrittivo sui timeout è conservato;
+la verifica finale controlla errori registrati ed estremi delle finestre.
+Il collaudo CAMEL è in parte concorrente alla suite: questi tempi verificano
+la raccolta, non costituiscono un confronto prestazionale controllato.
+
+Exporter Node in sola lettura, Prometheus 3.16.0 e Grafana 13.3.1 aggiunti con
+immagini per ID immutabile e progetto Compose separato. Dashboard locale
+http://127.0.0.1:33000/d/plack-runs-v1: 18 pannelli, filtri tenant/modalità/run/
+ambito, sei target attivi e query datasource effettiva verificati, anche nel
+browser. Valori dei run pubblicati a esecuzione conclusa; metriche Fabric
+correnti condivise distinte dalle finestre per run. La stessa transazione
+non va sommata sui quattro peer. Provisioning corretto da .json a .yaml,
+con contenuto JSON, riavviando solo la nuova Grafana; tentativo iniziale
+conservato. Credenziale amministrativa locale esclusa dalle copie di evidenza.
+
+Quattro import storici A/B CAMEL/deterministici in sola lettura, senza
+retrodatare durate di fase o memoria non raccolte. Bundle di sette record
+con digest delle fonti, JSON e cinque CSV; ambiti historical_integration e
+metrics_smoke separati dalle future comparative_replication. Riletture MCP
+indipendenti, idempotenza e rifiuti cross-tenant passati per entrambi i run.
+
+947 test Python passati, inclusi 18 per le metriche; ultimo riordino dei
+pannelli ricontrollato, Ruff e nuove righe verificati. Nessuna suite dei
+servizi eseguita nei repository con dati locali. Tutti i 54 container
+originali invariati per avvii, immagini, mount e reti; tre nuovi servizi con
+volumi propri, totale 57 e 32 attivi. Quattro peer Costa ad altezza 56,
+rete storica invariata a 203, tre gateway fonte invariati, libreria e
+ontologia native invariate. Servizi sempre costa-thesis, framework full,
+HEAD invariati e nessun commit/push. Tutti i 31.249 artefatti storici e i 143
+file protetti censiti conservano i digest, sulla base accettata degli audit
+precedenti; nessuna nuova eccezione di conservazione.
+
+Prove in output/plack-metrics-20261123/, registro e configurazioni operative
+di monitoraggio in output/plack-monitoring-services-20261123/.
+Deployment applicativo sempre output/plack-feedback-20261123/services/.
+[Guida delle metriche](docs/integrazioni/plack-metriche-dashboard.md).
+Prossimo task: punto 8, 12 repliche comparative e sintesi, con protocollo
+comune fissato, tutti i tentativi dichiarati e feedback separato.
+Stima orientativa residua 0,5–1 giornata, salvo interventi sul testbed da
+valutare prima della raccolta alla luce del ritardo di propagazione osservato.
+
+
+## Plack: composizione predefinita conclusa — 23 novembre 2026
+
+Concluso il punto 6 della [roadmap](docs/roadmap-plack-attuale.md).
+Piano versionato PLACK_SECURE_SID_THEN_UPGRADE:1.0.0: configurare il
+SID sicuro sulla 0.34, poi aggiornare a 0.36 conservando l'override.
+Stati richiesti, effetti previsti e dipendenza fra i due passi espliciti;
+ordine inverso, rimozione dell'override o altri passi non sono ammessi dal
+contratto. Gli effetti ipotetici non assegnano capacità o permessi e non
+modificano le osservazioni.
+
+Due nuovi percorsi nativi completi sui profili comuni e sul catalogo fissato:
+A run-45e4b01f675f410c9f47ea15919e6006, finalizzazione al blocco 45;
+B run-e5061909c88a4a25bc686c9ea6b0138f, finalizzazione al blocco 48.
+Ogni run completa otto nodi con 26 chiamate comprese otto letture di contesto,
+zero richieste LLM. Acquisizioni dagli eventi SDK registrati e preparazione
+dal KG ripetute; grafi, ranking, validazioni e scelte dei singoli rimedi
+coerenti con i riferimenti CAMEL. Prove separate dalle repliche comparative.
+
+NativeCompositionSession rilegge la finalizzazione via MCP e richiede record
+e ricevuta identici prima di pubblicare la valutazione locale. Le valutazioni
+native dei componenti rimangono quelle del contesto originale; il valutatore
+del framework aggiunge i controlli sull'ordine e sulle transizioni ammesse.
+I digest del bundle/preflight sono verificati: stesso modulo applicativo e
+runtime, override osservato sulla 0.34 e sulla 0.36 nello stesso prefisso di
+installazione, callback e sei richieste/cookie per fase. È riuso dichiarato
+del preflight locale, senza continuità delle sessioni attraverso il riavvio
+verificata e senza attivazione di mitigazioni sui servizi correnti.
+
+A accetta entrambi i passi della sequenza. B accetta il primo, ma l'upgrade
+rimane vietato con upgrade_permitted mancante: intera sequenza rifiutata,
+prefisso ammissibile di un passo. Senza evidenze sufficienti sulla
+configurazione iniziale la valutazione richiede revisione e blocca il passo
+dipendente. La raccomandazione individuale resta upgrade per A e generatore
+sicuro per B; il piano non modifica gli score né sostituisce queste scelte.
+
+La composizione è un artefatto locale con input immutabili e PROV-O collegata
+alla finalizzazione Fabric dei componenti. Non è pubblicata una nuova
+strategia o decisione composta sul ledger: composition_ledger_publication
+not_performed, action_execution not_performed. Ripetizione indipendente con
+nuove sessioni MCP: stessi byte di valutazione, ricevute e provenance.
+Il DAG comparativo resta invariato; nessun nuovo collaudo CAMEL della
+composizione dichiarato e nessun planner generale introdotto.
+
+929 test Python passati, inclusi 33 nuovi; Ruff e controlli sulle nuove righe
+passati. I primi tentativi di test rimangono nei log: fixture A incompleta e
+avvio pytest senza import dalla radice, corretti prima della suite completa
+con python -m pytest. Nessun sorgente SaaS/bridge/Go modificato e nessuna
+loro suite eseguita nei repository con dati locali. Servizi sempre
+costa-thesis e framework full; HEAD invariati, nessun commit/push.
+
+Tutti i 54 container invariati, 29 attivi, stessi avvii/immagini/mount/reti;
+quattro peer Costa concordi ad altezza 49 e rete storica a 203. Gateway,
+libreria nativa e ontologia invariati. Tutti i 28.955 artefatti storici
+censiti, compresi workload e preflight di upgrade, e i 143 file protetti
+conservano i digest. Nessuna nuova eccezione di conservazione.
+
+Prove in output/plack-composition-20261123/ e
+[guida della composizione](docs/integrazioni/plack-composizione.md).
+Deployment corrente ancora in output/plack-feedback-20261123/services/.
+Prossimo task: punto 7, raccordo delle metriche e della dashboard, seguito
+dalle 12 repliche comparative e dalla sintesi dei risultati. Stima residua
+orientativa 1–2 giornate di lavoro effettivo.
+
+
+
+## Plack: feedback sul riuso e versione derivata conclusi — 23 novembre 2026
+
+Concluso il punto 5 della [roadmap](docs/roadmap-plack-attuale.md).
+Quattro nuovi tool MCP: record_strategy_feedback, get_strategy_feedback,
+search_strategy_feedback e publish_derived_strategy_version. Feedback
+immutabile derivato dagli esiti nativi della finalizzazione del consumatore,
+con autore autenticato e riferimento alla versione originale; nessun esito
+arbitrario inserito dal chiamante e nessuna mitigazione applicata.
+
+B registra due feedback sulle versioni 1.0.0 di A: generatore sicuro accettato
+al blocco 37 e upgrade rifiutato al blocco 38. A li recupera via MCP.
+Nuovo run di B run-18b5f914c9624ba6bd366fb77b7f422e: fonti riacquisite,
+preparazione dal KG, ranking, validazioni, selezione e finalizzazione ripetuti;
+otto nodi completati, 26 chiamate comprese otto letture di contesto,
+zero richieste LLM. Policy, capacità, punteggi ed esiti conservati:
+upgrade rifiutato, S_PLACK_SECURE_SID selezionato. Finalizzazione al blocco 41.
+Feedback e versioni originali sono legati a candidate, documento e PROV-O,
+verificati da SaaS, chaincode e client.
+
+B pubblica S_PLACK_SECURE_SID:1.0.1 al blocco 42, qualificazione
+selected-validated, derivata dalla 1.0.0 di A. È una riqualificazione del
+consumatore: contenuto del template invariato, nuova finalizzazione e
+lineage esplicita; nessun apprendimento dei pesi o prova di efficacia.
+Le versioni originali restano immutabili. Rifiuti attesi per autore diverso,
+finalizzazione precedente, versione non consumata e candidata non accettata.
+La pubblicazione ordinaria non può omettere la derivazione per un run con
+feedback. Prova separata dalle 12 repliche comparative ancora da raccogliere.
+
+Riletture a freddo da entrambi i tenant, ricevute e idempotenza verificate;
+finalizzazione precedente di A ancora leggibile e rifiuto cross-tenant
+confermato. Il primo tentativo diagnostico è conservato: il rifiuto della
+candidata non accettata restituiva un errore generico; controllo SaaS
+corretto e collaudato via MCP. Le due istanze SaaS intermedie del solo task 5
+sono ricreate da Compose mantenendo i volumi; l'audit registra l'esito reale.
+Tutti i 48 container presenti prima del task restano conservati: 42 invariati,
+sei vecchi endpoint spenti, sei endpoint nuovi; totale 54. Quattro peer Costa
+concordi ad altezza 43, rete storica a 203; libreria, ontologie e gateway
+invariati. Servizi costa-thesis, framework full, HEAD invariati e nessun push.
+
+896 test Python, 234 SaaS in copia isolata, 55 bridge e 27 test Go principali
+(57 con i sottotest); build TypeScript, Ruff e nuove righe verificati.
+Tutti i 6.354 artefatti storici e i 143 file protetti censiti all'avvio
+conservano i digest: nessuna nuova eccezione di conservazione. La base del
+confronto include lo stato accettato dopo le anomalie documentate del task 4.
+Prove in output/plack-feedback-20261123/ e
+[guida del feedback](docs/integrazioni/plack-feedback-riuso.md).
+Deployment corrente in services/compose.{saas,ranking}.json dentro tale
+cartella; profili in cycle-r1/profiles/.
+
+Prossimo task: punto 6, composizione predefinita di due azioni, con ordine,
+prerequisiti, effetti e compatibilità verificati per ciascun tenant.
+Restano poi metriche e repliche; stima orientativa residua 1,5–3 giornate
+di lavoro effettivo.
+
+
+## Plack: registro condiviso e tool MCP conclusi — 23 novembre 2026
+
+Concluso il punto 4 della [roadmap](docs/roadmap-plack-attuale.md).
+Nuovi tool publish_strategy_version, search_strategy_versions e
+get_strategy_version nel percorso MCP → SaaS → argumentation Fabric.
+Versioni immutabili con proprietario derivato dall'identità Fabric,
+visibilità consortile, digest e finalizzazione sorgente. Ammissione distinta
+fra selected-validated e validated-alternative; nessuna contromisura applicata.
+
+A pubblica upgrade 1.0.0 al blocco 32 e generatore sicuro 1.0.0 al blocco 33,
+entrambe dalla propria finalizzazione della baseline. B le cerca in due
+pagine, le recupera con i byte/digest originali e materializza requisiti propri
+del template conservando policy e capacità del tenant. Nuovo run deterministico
+run-a0be4244f5644b089f7685b08c8f9903: otto nodi completati, 26 chiamate comprese
+otto letture di contesto, zero richieste LLM. Nuovi ranking e validazioni:
+upgrade rifiutato, S_PLACK_SECURE_SID selezionato; finalizzazione al blocco 36.
+Riferimenti alle versioni in candidate, documento finale e PROV-O, verificati
+da SaaS, chaincode e client. Supportata anche la pubblicazione delle candidate
+con revisione CAMEL; il collaudo del registro è deterministico e separato dalle
+12 repliche comparative.
+
+Riletture indipendenti prima/dopo il riavvio dei due SaaS: ricevute invariate,
+idempotenza, conflitto di versione con diversa origine e rifiuti attesi.
+Quarantadue container precedenti conservati (36 invariati e sei vecchi endpoint
+spenti), sei nuovi endpoint attivi: totale 48. Peer Costa ad altezza 37,
+rete storica invariata a 203; libreria nativa, ontologia e tre gateway invariati.
+Servizi sempre costa-thesis, framework full; nessun commit/push.
+
+874 test Python, 218 SaaS nella copia isolata, 47 bridge MCP e 22 test Go
+principali (52 con i sottotest); Ruff e nuove righe verificati. Whitespace
+preesistente del bridge conservato. Prove in
+output/plack-registry-20261122/ e [guida del registro](docs/integrazioni/plack-registro-strategie.md).
+I primi tentativi diagnostici restano archiviati.
+
+Due anomalie registrate nell'audit: l'invocazione di un vecchio script con
+--help ha rigenerato uno snapshot Docker della baseline (solo ordine dei
+mount diverso, stato semanticamente identico); le prime suite SaaS nel
+repository esterno hanno rigenerato benchmark locale e dati delle decisioni.
+Quindici file storici sono ripristinati da copie con digest identico; il vecchio
+benchmark locale non ha una copia recuperabile. Restano invariati 141 dei 142
+file protetti e 5.721 dei 5.722 artefatti storici verificati; relazioni e
+DOCX/PDF preservati. Test SaaS successivi sempre in copia isolata.
+
+Prossimo task: punto 5, feedback riferito alla versione originale,
+rivalutazione completa e nuova versione/adattamento tracciato. Stima residua
+orientativa: 2–4 giornate di lavoro effettivo.
+
+
+## Plack: baseline deterministica conclusa — 22 novembre 2026
+
+Concluso il punto 3 della [roadmap](docs/roadmap-plack-attuale.md), completando
+la prima milestone funzionale: stesso caso su due tenant, CAMEL e percorso
+deterministico sui backend reali. La raccolta delle 12 repliche resta separata.
+
+Nuova modalità run_real con inference_mode=deterministic: controllore fisso,
+stessi otto nodi del DAG e sessioni native, modello/factory LLM vietati.
+Nuove acquisizioni OTel/SBOM via HTTP e CTI via MCP; catalogo preservato senza
+revisioni generative, origine tool_findings_with_operator_case_catalog.
+Il generatore rigenera dal KG completo; MCP → SaaS → Fabric per ranking,
+validazione e finalizzazione. Nessuna mitigazione applicata o memoria
+conversazionale creata. Ogni tenant esegue 26 chiamate ai tool, con otto letture
+di contesto e audit del controllore, senza inferenza.
+
+A seleziona S_PLACK_UPGRADE e finalizza al blocco 28; B rifiuta l'upgrade e
+seleziona S_PLACK_SECURE_SID, finalizzato al blocco 31. Confronto tipizzato
+con i run CAMEL congelati: stessi profili, fatti osservati, catalogo, KG,
+generatore, ontologia ALN, grafi/richieste native, score, annotazioni,
+validazioni e scelte. Nuovi ID di run, decisione e finalizzazione; metadati di
+acquisizione e digest specifici della modalità conservati. Riletture MCP
+indipendenti, idempotenza e rifiuto cross-tenant ACCESS_DENIED verificati.
+Il confronto collauda gli esiti; non costituisce un benchmark prestazionale.
+
+Quattro peer Costa concordi ad altezza 32; rete storica invariata ad altezza
+203, 42 container e tre gateway originari preservati.
+
+855 test Python passati, inclusi 12 nuovi test della baseline; Ruff riuscito.
+I primi avvii mirati con errori di import/fixture restano conservati come
+diagnostica. Repository esterni sempre costa-thesis e invariati, framework
+full; nessun commit/push. Prove in output/plack-baseline-20261122/ e
+[guida di riproduzione](docs/integrazioni/plack-baseline-deterministica.md).
+
+Prossimo task: punto 4, registro minimo di strategie condivise e tool MCP
+per pubblicazione qualificata di A, recupero e rivalidazione da parte di B.
+Stima residua orientativa dopo il punto 3: 3–6 giornate di lavoro effettivo.
+
+## Plack: due comunità CAMEL concluse — 22 novembre 2026
+
+Concluso il punto 2 della [roadmap aggiornata](docs/roadmap-plack-attuale.md).
+Eseguiti due processi reali CAMEL/Ollama, con identità Org1MSP/Org2MSP,
+run ID, sessioni, memorie, artefatti e provenance separati. Stessi fatti
+osservati, catalogo e snapshot Plack v2; policy dei tenant preservate.
+Gli agenti acquisiscono OTel/SBOM via HTTP e CTI via MCP, poi usano i tool
+di dominio MCP → SaaS → Fabric per il percorso nativo. Nessuna mitigazione
+applicata; entrambi i run sono dry_run_completed con otto nodi completati.
+
+A sceglie S_PLACK_UPGRADE e finalizza al blocco 22. B rifiuta l'upgrade
+(azione proibita e upgrade_permitted mancante), accetta S_PLACK_SECURE_SID
+e finalizza al blocco 25. Rimane il pareggio del ranking nativo:
+0.9803590774536133; il fallback deriva dalla validazione, senza nuovi pesi.
+Riletture indipendenti via MCP confermano decisioni, provenance, finalizzazioni,
+idempotenza e rifiuto cross-tenant ACCESS_DENIED. Quattro peer concordi ad
+altezza 26, rete storica invariata ad altezza 203, 42 container e tre gateway
+originari invariati.
+
+Nuovo catalogo CAMEL opzionale: il modello pubblica revisioni delle due
+candidate fissate, senza alterare azioni, prerequisiti o introdurre score.
+Origine canonica distinta: camel_tool_findings_with_case_catalog. Audit e
+log SDK verificano 85 richieste con risposta, 56 tool call e 19 consegne di
+contesto con digest corrispondente. Memorie distinte anche nei cloni;
+i coordinatori interni ricreati dall'SDK sono riconosciuti separatamente.
+
+Conservato il tentativo diagnostico tenant-a-r1, fallito dopo una pubblicazione
+emessa come testo e il successivo rifiuto per budget, senza finalizzazione.
+I due run conclusi usano lo stesso modello Qwen3 4B fissato, temperatura 0,
+contesto 32768, risposta massima 4096 e scelta esplicita dell'unico tool
+autorizzato quando la fase ne espone uno. Nessun testo reinterpretato come
+chiamata. Le fonti sono riacquisizioni degli eventi registrati, senza nuove
+osservazioni applicative. L'assurance chaincode mantiene i limiti precedenti.
+
+Test: 843 Python passati e controlli Ruff riusciti. Nessuna modifica ai
+repository esterni, entrambi costa-thesis; framework full. Nessun commit/push.
+Prove in output/plack-camel-20261121/; [guida e riproduzione](docs/integrazioni/plack-comunita-camel.md).
+Prossimo task: punto 3, baseline deterministica sugli stessi backend reali.
+Stima residua orientativa dopo il punto 2: 4–7 giornate di lavoro effettivo.
+
+## Plack: primo percorso nativo concluso — 21 novembre 2026
+
+Concluso il punto 1 della [roadmap aggiornata](docs/roadmap-plack-attuale.md).
+Pubblicate/rilette tramite MCP le tre ontologie, verificati i byte effettivi
+nei quattro ranking CCaaS e attivato lo snapshot Plack v2 nei due SaaS,
+con registro persistente. Rigenerata la proiezione dal KG originale per A/B;
+entrambi i digest coincidono con il bundle tassonomico precedente.
+
+Ranking nativo in pareggio (0.9803590774536133 per entrambe le candidate),
+ordinato stabilmente per ID: upgrade prima del workaround. A accetta entrambi
+e sceglie l’upgrade. B rifiuta l’upgrade e seleziona il generatore sicuro:
+fallback verificato in presenza di pareggio, senza cambiare pesi o topologia.
+Finalizzazioni ai blocchi 14 e 17 con commit valido, provenance completa e
+rilettura indipendente. Riavvio dei SaaS e ripetizioni idempotenti mantengono
+record e commit originali; rifiuti cross-tenant e input alterati verificati.
+
+Raccordi aggiunti: tre tool di dominio per la conoscenza, registrazione
+snapshot limitata ai file/digest configurati e persistente, mount della vera
+ontologia Plack, compatibilità delle annotazioni nella finalizzazione SaaS/Go.
+Il primo tentativo A rifiutato e la ripresa esplicita restano archiviati.
+Catalogo operatore senza score inventati; nessuna inferenza CAMEL o mitigazione
+eseguita. Assurance chaincode ancora UNVERIFIABLE, con audit immagini/binari
+separato e limiti espliciti.
+
+Configurazioni correnti: `output/plack-native-20261121/services/`;
+bundle immutato: `output/plack-taxonomy-20261121/bundle-r1/`.
+Test: 830 Python, 200 SaaS, 40 bridge, 18 Go. Rete storica invariata ad altezza
+203, quattro peer Costa concordi ad altezza 18, 32 container protetti invariati.
+Repository esterni sempre costa-thesis, framework full; nessun commit o push.
+[Dettagli, prove e riproduzione](docs/integrazioni/plack-primo-percorso-nativo.md).
+
+Il prossimo task è il punto 2, collegare due comunità CAMEL al caso fissato.
+Seguono baseline deterministica, registro condiviso, feedback, composizione,
+metriche e repliche. Stima residua indicativa: 5–8 giornate di lavoro effettivo.
+
+## Plack: D3FEND raccordato e ipotesi ATT&CK tracciata — 21 novembre 2026
+
+Completato il raccordo tassonomico prima del primo ranking reale Plack.
+Acquisita la distribuzione ufficiale D3FEND 1.6.0, con digest e verifica RDF
+delle identità. Otto profili incorporati nel SaaS sono allineati ai nomi/ID
+ufficiali; corrette anche le associazioni ConfigurationHardening/D3-CH e
+CredentialHardening/D3-CRH. Le estensioni locali non ricevono più ID MITRE
+inventati. Il vecchio vocabolario minimale resta conservato come artefatto
+storico e non viene caricato automaticamente dal classificatore aggiornato.
+
+Il catalogo Plack usa Software Update/D3-SU per l'upgrade e Application
+Configuration Hardening/D3-ACH per l'override sid_generator. Mapping espliciti
+dell'operatore, motivati dall'advisory e dalle definizioni MITRE. Aggiunta una
+sola ipotesi contestuale ATT&CK T1606.001/Web Cookies, tecnica 1.1 nel catalogo
+Enterprise 20: possibile costruzione di un cookie con identificativo indovinato.
+Non è un mapping CVE ufficiale né un attacco osservato. observed=false è
+obbligatorio; nessuna predizione, falsificazione o intrusione è stata eseguita.
+Gli eventi OTel restano osservazioni delle richieste lecite già acquisite.
+
+Nuovo contratto taxonomy-annotations-v1, con fonte, versione, digest, metodo
+e motivazione. CandidateBinding trasferisce le annotazioni al payload canonico;
+il generatore originale riceve soltanto il contratto topologico precedente.
+Il nuovo schema MCP è opt-in, senza modificare la discovery v1/v2 predefinita
+o la policy operativa v2. Il SaaS valida e conserva i metadati nelle decisioni
+persistite e nella provenance come input submitted-operator-reviewed. Il client
+verifica restituzione e riletture. Non vengono aggiunti pesi, archi o assiomi
+D3FEND al reasoner ALN. Le policy A/B conservano i permessi precedenti.
+
+Nuovo bundle output/plack-taxonomy-20261121/bundle-r1/, contratto
+plack-context-bindings-v3. canonical-bindings.json è il raccordo aggiornato
+per la preparazione; bindings.json conserva gli IRI operativi originali.
+Le ontologie, le fonti osservate e le policy sono preservate. Nuovo snapshot
+urn:costa:plack:snapshot:v2:0202bc974230e8a5, con digest del materiale esteso.
+Non è ancora registrato nei SaaS: i due nodi mantengono lo snapshot bootstrap
+seed, che non è presentato come conoscenza reale Plack.
+
+Costruita e verificata costa-fablo-rest:plack-taxonomy-20261121, ID immutabile
+sha256:12c00f711027f7192b2449e7183c7f60b0e173eeeadad4a0319bd7fbb182cbaa.
+Aggiornati esclusivamente i due SaaS Plack su 8801/8802, con gli stessi volumi,
+MSP, rete e chiavi ontologiche. Nuovi profili in
+output/plack-taxonomy-20261121/services/ con taxonomy_schema_version=1 e bridge
+aggiornato. Enrollment/discovery riusciti; mapping incoerente respinto con
+INVALID_REQUEST tramite MCP. Altri 36 container invariati. Nessun ranking
+valido, caricamento ontologico, mitigazione o inferenza LLM eseguiti qui.
+
+Passati 819 test Python (due warning RDFLib preesistenti), 190 test SaaS e 40
+test bridge, build TypeScript e controlli statici. Collaudo completo di
+trasporto framework → MCP → HTTP SaaS su entrambe le identità: annotazioni e
+provenance preservate, topologia e score identici con/senza annotazioni.
+Fabric e autenticazione sono simulati in questa specifica prova di trasporto;
+non sono risultati di ranking nativo. Le prime esecuzioni della suite sono
+conservate come diagnostica: limite loopback del sandbox e regressione dei
+campi opzionali dei binding, entrambi risolti prima dell'esito finale.
+Repository esterni sempre costa-thesis, framework full; nessun commit o push.
+
+**Prossimo task:** distribuire e rileggere le ontologie tramite tool, registrare
+e verificare lo snapshot Plack v2 dei profili aggiornati; quindi ranking e
+validazione reali per i due tenant. CAMEL, baseline deterministica e feedback
+restano nei task seguenti.
+
+[Guida, fonti e riproduzione](docs/integrazioni/plack-tassonomie.md).
+Evidenze e backup: output/plack-taxonomy-20261121/.
+
+## Plack: build SaaS aggiornata e servizi attivi — 21 novembre 2026
+
+Costruita costa-fablo-rest:plack-20261121 dai sorgenti Costa correnti in una
+copia isolata. Il runtime contiene Node 22.12.0 e policy operativa v2 con il
+digest atteso. Il tag del 19 novembre è preservato. Nuovo prepare_services.py:
+compila configurazioni con ID immutabile dell'immagine, MSP/peer, volumi,
+porte loopback e chiavi ontologiche specifici dei tenant; non esegue lifecycle
+o pubblicazioni. I profili MCP selezionano discovery v2 e canale consortium.
+
+Avviato il nuovo Fabric dal target testbed/fablo-target/ già generato, senza
+toccare quello storico. Dominio costa.test, rete costa_cti_consortium_basic,
+quattro peer, canale consortium. Installati i due contratti 1.0/sequenza 1;
+altezza 9 e hash concordanti su tutti i peer. Sono nuove transazioni di
+bootstrap/lifecycle, non ranking o risultati semantici Plack.
+
+Due nuovi SaaS su 8801/8802 con progetto plack-costa-saas e volumi distinti.
+Enrollment e discovery riusciti da entrambe le organizzazioni; schema MCP v2
+verificato tramite i client del framework. Le letture di decisioni assenti
+producono errori attesi senza creare ranking. La rotta di finalizzazione
+rifiuta l'MSP opposto con 403; il tenant corretto arriva alla verifica della
+decisione assente (400). La cache asset conserva la lettura pubblica prevista
+dal servizio: non è dichiarato isolamento uniforme di tutte le rotte o
+riservatezza dello stato consortile dai peer degli altri membri.
+
+Attivi anche CTI MCP HTTP su 8003, gateway OTel su 8004 e SBOM su 8005.
+Collaudo reale tramite tool per A e B: stesso evidence ID e Session 0.34,
+CVE-2025-40923 e OSV unsupported. Le fonti sono gli artefatti già acquisiti;
+gli eventi non vengono presentati come nuove richieste applicative. Nuovi
+timestamp delle acquisizioni gateway, directory di collaudo separate e
+backend strategici disabilitati. Processi Python dedicati registrati per PID
+e firma, bridge stdio avviati dal client quando servono.
+
+I nuovi SaaS hanno ancora lo snapshot bootstrap seed del servizio originario;
+non è lo snapshot del caso Plack e non è dichiarato come KG reale. Le chiavi
+di validazione Plack sono configurate, ma le relative ontologie non sono ancora
+caricate. Nessun ranking, validazione semantica, inferenza LLM o mitigazione
+eseguiti. Il percorso degli agenti rimane MCP → SaaS → Fabric.
+
+Passati build TypeScript, 181 test SaaS, 34 test bridge e otto test Python
+del preparatore in copie isolate, Ruff e git diff --check. Il canale storico
+mantiene altezza 203 e gli stessi hash. Repository esterni sempre costa-thesis,
+framework sul full concordato; store live e materiali precedenti preservati.
+
+**Prossimo task:** distribuire e rileggere le ontologie tramite tool, registrare
+e verificare lo snapshot reale Plack nei nuovi SaaS; poi eseguire ranking e
+validazione sui due tenant. Rimangono comunità CAMEL, baseline deterministica,
+feedback e gli altri punti della roadmap.
+
+[Stato dei servizi, file e ripresa](docs/integrazioni/plack-servizi-attivi.md).
+Evidenze: output/plack-saas-services-20261121/.
+
+## Plack: evidenze OTel/SBOM collegate ai contesti — 21 novembre 2026
+
+Completato il riallineamento dei contesti alla baseline già osservata il 20
+novembre: istanza plack-c522c956a76f9efb74a8168c2f7a5c74, Session 0.34,
+sei evidence ID OTel. Nuovo source_binding.py e opzioni source-integration,
+source-check e upgrade-reference in prepare_scenario.py. Verificata la catena
+dal report nativo fino agli snapshot, al CTI reale e al contesto supply chain.
+Il compilatore ricostruisce le proiezioni e verifica i digest, senza fidarsi
+del solo flag di riuscita del collaudo precedente. Nessuna nuova acquisizione,
+esecuzione del workload o riscrittura dei timestamp storici.
+
+Bundle definitivo output/plack-source-rebinding-20261121/bundle-r2/, contratto
+plack-context-bindings-v2. Ogni contesto collega istanza, sei evidence ID,
+snapshot OTel e snapshot supply chain del tenant con relazioni di provenienza.
+Catalogo, binding, proiezione e snapshot di ranking comune restano identici
+al bundle qualificato dell'upgrade. Le acquisizioni storiche separate hanno
+digest distinti, conservati senza forzarne l'uguaglianza. Copiati gli artefatti
+di origine, gli input e le evidenze runtime per ogni tenant. Le nuove chiavi
+ontologiche derivano dai digest aggiornati; il percorso v1 resta disponibile.
+
+La prova separata di upgrade 0.34 → 0.36 conserva i digest del suo riferimento
+originale. Il riuso richiede una dichiarazione esplicita del riferimento e
+verifica runtime/eseguibile Perl, lock, applicazione, observer, versione Plack
+e byte dei 104 moduli caricati. Tutti coincidono nel perimetro verificato.
+Nuovo upgrade-reuse.json con riferimenti originali e destinatari distinti;
+package_upgrade e upgrade_compatibility_verified hanno origine
+reused-local-upgrade-preflight. Nessun upgrade eseguito sulla nuova baseline,
+che resta 0.34. Non sono attestati intero host, estensioni native compilate
+o deployment remoto. B continua a vietare upgrade; nessun permesso deriva
+dalla telemetria o dalla compatibilità. Senza prova i prerequisiti restano ignoti.
+
+Il vendor MIYAGAWA viene verificato nell'identità risolta dal KG, senza
+aggiungerlo alla query OTel originaria che non lo osservava. CVE-2025-40923
+resta il finding autorevole; OSV unsupported ed esposizione/deserializzazione
+ignote conservano il loro significato. Il parser canonico fissato legge
+123 asserzioni per tenant e conserva tutte le 81 della proiezione originale.
+È un controllo strutturale, non un'inferenza Tiny-ME o una validazione SaaS.
+
+Passati 85 test mirati, inclusi replay CTI, scambio di policy, capacità
+iniettate, export/SBOM differenti, provenienza SDK e prove di upgrade non
+equivalenti. Nessuna chiamata LLM, Fabric o avvio di servizi in questo passo.
+I repository esterni restano costa-thesis; framework sul full concordato.
+Suite completa: 791 test passati, due warning RDFLib preesistenti; passati
+Ruff e git diff --check.
+
+**Prossimo task:** build SaaS aggiornata e predisposizione dei servizi; poi
+distribuzione/rilettura delle ontologie attraverso tool e ranking/validazione
+reali per i due tenant. Le porte temporanee del precedente collaudo non sono
+considerate attive; non è ancora un profilo completo di esecuzione.
+
+[Guida e riproduzione](docs/integrazioni/plack-source-rebinding.md).
+Audit, controlli strutturali e preservazione in
+output/plack-source-rebinding-20261121/verification.json.
+
+## Plack: fonti OTel e SBOM collegate — 20 novembre 2026
+
+Completata l'integrazione delle fonti con nuove esecuzioni isolate del workload
+Session 0.34. integrate_sources.py genera 12 log mediante OpenTelemetry SDK
+Python 1.44.0 e una SBOM CycloneDX 1.6 con 39 distribuzioni CPAN, validata
+contro lo schema ufficiale fissato. L'osservatore SDK è esterno al processo
+Perl e acquisisce i report nativi dopo le richieste: timestamp dell'evento e
+di osservazione restano distinti. Non è una strumentazione SDK Perl o Collector.
+Moduli caricati, archivi, inventario, report e istanze sono correlati tramite
+digest; gli hash degli archivi e quelli dei file .pm restano separati.
+
+Il gateway SBOM ora accetta CPAN con contratto sbom-cpan-v1. La copertura OSV
+è esplicitamente unsupported: nessuna query, endpoint nullo e nessuna pagina.
+Non significa assenza di vulnerabilità. Il percorso Maven/OSV precedente
+conserva i propri controlli. CountermeasureAgent riceve questo limite e il
+client verifica origine, modalità, query e digest della SBOM fornita.
+
+check_sources.py ha verificato HTTP effettivo per OTel/SBOM e MCP stdio per
+il backend CTI esterno in sola lettura, sul dataset reale già fissato.
+Tre sessioni: baseline tenant A e B, workaround A come controllo distinto.
+La baseline condivide osservazioni, istanza, selettori e evidence ID; directory,
+run ID e policy sono separati. I timestamp di acquisizione producono snapshot
+distinti. B conserva il divieto di upgrade. Tutte le sessioni osservano 0.34 e
+ottengono CVE-2025-40923: il workaround non cambia la versione della dipendenza.
+Esposizione e deserializzazione restano ignote. Nessun ranking, validazione,
+inferenza LLM, accesso Fabric o rimedio applicato; backend strategici disabilitati
+nel collaudo. Gateway temporanei e processo CTI terminati.
+
+Passati 19 controlli Perl, 86 test Python mirati e l'intera suite di 766 test;
+due warning RDFLib preesistenti. Ruff e git diff --check passati.
+Repository esterni sempre costa-thesis, senza modifiche a sorgenti, HEAD o
+riferimenti. Framework sul full concordato; materiali Word e dati SaaS preservati.
+Evidenze definitive: output/plack-otel-sbom-20261120/run-r2/ e http-check-r3/.
+Le prove preliminari restano conservate come diagnostica.
+
+**Prossimo task:** riallineare esplicitamente le nuove istanze/evidence ID ai
+contesti dei tenant, preservando la provenienza della prova separata di upgrade;
+poi build SaaS aggiornata, distribuzione/rilettura tramite tool e ranking/
+validazione reali per entrambi i tenant. Restano gli altri punti della roadmap.
+
+[Guida, comandi e limiti](docs/integrazioni/plack-otel-sbom.md).
+
+## Plack: upgrade locale 0.34 → 0.36 qualificato — 20 novembre 2026
+
+Proseguiti i task con la prova reale dell'upgrade, necessaria per qualificare
+package_upgrade e upgrade_compatibility_verified. Nuovo check_upgrade.py e
+cpan-upgrade-lock.json: archivio ufficiale CPAN 0.36 fissato, SHA
+92a5831658810d23732e6e3bae7a44a1fa5a7d8a6a6e6dcd75b91c6a9c24b466.
+Le altre 38 distribuzioni mantengono versioni e digest. Applicazione identica
+a quella osservata, stesso macOS arm64/Perl 5.42.2/Plack 1.0057.
+
+Installazione 0.34 nuova, raccolta e snapshot, quindi installazione 0.36 nello
+STESSO prefisso e nuove osservazioni. Due configurazioni per versione, default
+e workaround: 24 richieste riuscite e 12 sessioni create/riprese. Dieci moduli
+Session e perllocal.pod sono i soli file installati con digest diversi.
+Le osservazioni prima dell'upgrade conservano i percorsi runtime originali;
+gli snapshot conservano i byte sostituiti. Nessun aggiornamento dell'ambiente
+di riferimento o dei servizi attivi. Prova finale run-r2, preliminare conservata.
+
+Passati 19 controlli del generatore prima dell'upgrade e otto nuovi controlli
+della 0.36: default con byte Crypt::SysRandom effettivamente usati nel cookie,
+lettura di 20 byte, ripresa della sessione e guasto di entropia senza cookie
+di fallback. I test deterministici verificano il collegamento, non la qualità
+statistica dell'entropia o la sicurezza globale. Test CPAN upstream esclusi.
+Passati 67 test Python mirati e Ruff; la suite completa del precedente passo
+sui binding rimane quella già documentata di 741 test. Nessun nuovo reasoner,
+ranking o run CAMEL; nessuna interrogazione CTI o Fabric aggiuntiva.
+
+prepare_scenario.py accetta upgrade-evidence opzionale. Verifica hash, lock,
+versioni, snapshot, TAP, prefisso e correlazione con manifesto/istanza/applicazione
+di riferimento. Solo con questa prova i due prerequisiti diventano fatti di
+verifica locale; senza prova restano ignoti. La policy non può attribuirli.
+Il catalogo fissa 0.36 e i profili aggiornati hanno nuova chiave/digest.
+Nuovo bundle-r3 con stesso catalogo/snapshot/ranking per A e B, contesti di
+validazione separati: upgrade tecnicamente qualificato, A lo permette e B
+continua a vietarlo. Il workaround e il permesso di riavvio restano distinti.
+Nessun esito semantico o fallback dichiarato prima del collaudo tramite tool.
+
+Repository esterni sempre costa-thesis, sorgenti/HEAD/riferimenti/stati invariati;
+materiali, Word e dati SaaS preservati. Nessun nuovo container, immagine,
+servizio o accesso al ledger. I processi dimostrativi sono terminati.
+Sessioni soltanto entro ciascun processo, store volatile: continuità durante
+riavvio, migrazioni DBI, hot reload e indisponibilità non verificati.
+
+**Prossimo task:** collegare il workload alle fonti OTel/SBOM con provenienza
+esplicita; poi build SaaS aggiornata, distribuzione/rilettura delle ontologie
+attraverso tool e ranking/validazione reali per entrambi i tenant. Restano
+comunità CAMEL, baseline deterministica e gli altri punti della roadmap.
+
+[Upgrade, risultati e riproduzione](docs/integrazioni/upgrade-plack.md).
+Evidenze: `output/plack-upgrade-check-20261120/`, prova `run-r2/`, bundle `bundle-r3/`.
+
+## Plack: binding semantici e policy dei tenant preparati — 20 novembre 2026
+
+Proseguiti i task su richiesta dell'utente, mantenendo il confine Fabric
+blackbox per gli agenti. Creato examples/observed-plack/prepare_scenario.py:
+verifica gli artefatti del workload e la correlazione con il risultato CTI
+reale già conservato, poi genera catalogo, binding e configurazioni distinte.
+Nessuna nuova interrogazione CTI o Fabric, né inferenza o decisione locale.
+
+Due candidate fisse: S_PLACK_UPGRADE e S_PLACK_SECURE_SID, associate agli
+individui KG originali Solutions/Workarounds di CVE-2025-40923. Il ranking
+conserva quegli ID e la proiezione originale, SHA 1fa6d8d6..., senza nuovi pesi.
+Nuovi IRI urn:costa:plack:validation:v1#UpgradeRequest e
+#SecureSidGeneratorRequest descrivono i prerequisiti delle azioni; la relazione
+validatesCanonicalRemedy e il manifesto esplicitano l'associazione, senza
+attribuire nuovi rimedi o equivalenze al KG sorgente.
+
+I due profili ranking condividono snapshot, catalogo, binding e digest
+dell'ontologia; differiscono le identità dichiarate Org1MSP/Org2MSP. Per la
+validazione ogni tenant ha ontologia, chiave derivata dal digest, IRI di contesto
+e provenance separati, riferiti allo stesso workload di riferimento osservato.
+Le asserzioni originarie sono conservate; nessuna distribuzione o nuovo run.
+
+Policy esplicite in config/plack/tenant-policies.json: A permette upgrade e
+modifica del generatore; B vieta il cambio della dipendenza e permette il
+workaround. Entrambi dichiarano finestra di manutenzione e permesso di riavvio
+controllato. Queste sono scelte del dimostratore, non fatti di telemetria.
+Quattro condizioni tecniche del generatore rinviano alle evidenze osservate;
+package_upgrade e upgrade_compatibility_verified restano ignoti, senza
+asserzioni positive o negative. Il modello di policy rifiuta tentativi di
+attribuire direttamente capacità tecniche. Divieto esplicito in OWL mediante
+ObjectComplementOf; capacità ignote omesse nel profilo operativo.
+
+La configurazione del workaround richiede controlled_restart_permitted,
+collegato al vincolo di attivazione tramite nuovo processo. I binding possono
+fissare expected_action: una candidata con azione diversa viene rifiutata
+prima della chiamata MCP. Campo interno alla configurazione, non inoltrato;
+i vecchi binding conservano la serializzazione precedente. Policy v2 e
+relativo digest invariati. Non cambia il percorso MCP/SaaS/Fabric.
+
+Test e controllo strutturale verificano identità distinte, policy rigorose,
+fatti ignoti, vincoli, richieste del framework e binding precedenti. Il parser
+canonico controlla le asserzioni OWL e i riferimenti alle evidenze: non è una
+nuova valutazione Tiny-ME. Conteggio completo e preservazione in verification.json.
+Suite Python completa: 741 test passati, due warning RDFLib preesistenti;
+Ruff e git diff --check passati. Parser strutturale: 104 asserzioni per tenant,
+tre asserzioni di classe originarie preservate e riferimenti alle evidenze validi.
+Repository esterni costa-thesis, HEAD/riferimenti/stati e sorgenti invariati;
+materiali, Word e dati SaaS preservati. Nessun nuovo servizio, container,
+immagine, scrittura ledger, pubblicazione o azione operativa.
+
+**Prossimo passo tecnico:** verificare l'upgrade su una versione precisa e
+osservarne compatibilità e percorso di installazione. Poi fonti OTel/SBOM,
+nuova build SaaS, distribuzione e rilettura delle ontologie tramite tool,
+ranking/validazione reali sui due tenant. Il bundle è pronto come preparazione,
+non come profilo completo già eseguito; fallback e comunità CAMEL non ancora
+dimostrati. Il giorno 1 della roadmap resta aperto.
+
+[Profili, policy e riproduzione](docs/integrazioni/profili-plack-tenant.md).
+Evidenze: `output/plack-context-bindings-20261120/`, bundle finale `bundle-r2/`.
+
+## Workload Plack: prime evidenze reali completate — 19–20 novembre 2026
+
+Completato il passo graduale autorizzato con «procedi»: piccolo workload Perl
+in examples/observed-plack, separato dall'esempio Java. Middleware reale
+Plack::Middleware::Session 0.34 e Plack 1.0057, Perl 5.42.2 su macOS arm64.
+Lock di 39 distribuzioni CPAN con SHA-256 e 307 voci dell'indice congelato;
+installazione locale senza moduli globali, 449 file installati nella prova
+finale. Due nuove installazioni dal mirror congelato dopo la scoperta iniziale.
+
+Eseguite due configurazioni in processi distinti: generatore originale
+(baseline locale del generatore, NON baseline deterministica/CAMEL) e override
+con Crypt::SysRandom 0.007. Tre sessioni create e riprese per configurazione,
+sei richieste riuscite ciascuna tramite Plack::Test::MockHTTP. Middleware e
+oggetti HTTP reali nello stesso processo; nessun server di rete. Nel workaround
+tre invocazioni del callback corrispondono agli hash dei cookie effettivi.
+Versione letta dal modulo caricato, identità dell'istanza, percorsi, hash e
+timestamp verificati contro sorgenti congelati e finestra del processo.
+
+Il generatore codifica 20 byte del sistema in 40 caratteri hex accettati dal
+validatore originale. Letture tramite la libreria e direttamente da
+/dev/urandom riuscite. Il backend della libreria è dedotto dal sorgente 0.007
+verificato e dall'assenza dei backend XS/Win32, non dal nome anonimo del callback.
+Quattro prerequisiti tecnici v2 hanno evidenze di verifica preliminare locale;
+configuration_change_permitted resta ignoto e richiede una policy del tenant.
+L'attivazione dimostrata è un nuovo processo di prova: nessuna prova di hot
+reload, permesso di riavvio, continuità o migrazione delle sessioni.
+
+Passati 19 controlli Perl, compresi sei guasti di entropia e un errore durante
+una richiesta PSGI che non produce sessione/cookie. Nessun fallback debole.
+Passati 48 test Python pertinenti, di cui 15 nuovi su integrità/provenienza,
+e Ruff. Non ripetuta la suite completa precedente; test CPAN upstream saltati
+durante l'installazione. Non è una certificazione crittografica.
+
+Due lookup reali in-process con SQLite in sola lettura usano identità/versione
+osservate, correlate al digest del report. Il vendor MIYAGAWA proviene dal
+publisher dell'archivio, non dal runtime. Dataset/motore/assessment invariati
+rispetto alla prova semantica: matched e unica CVE positiva CVE-2025-40923
+in entrambe le configurazioni. Il workaround mantiene la versione 0.34,
+quindi non elimina il finding nel motore che valuta le versioni.
+Nessun MCP/HTTP, CAMEL, ranking o nuovo Tiny-ME in questo diagnostico.
+
+Sorgenti eseguiti, inventario, report e capacità conservati in run-r2;
+tentativi preliminari e archivi mantenuti. Sono osservazioni JSON native,
+non export OpenTelemetry, e un inventario locale, non SBOM CycloneDX.
+Repository esterni sempre costa-thesis e invariati; materiali, Word e dati
+SaaS preservati. Nessun container, immagine, servizio, transazione o
+riconfigurazione dei servizi attivi. Il workaround è attivo solo nella nuova
+istanza dimostrativa temporanea, già terminata.
+
+**Prossimo passo graduale:** raccordare queste evidenze ai profili semantici
+dei rimedi canonici e fissare le policy dei due tenant, tenendo separati fatti
+tecnici e permessi. L'upgrade richiede ancora una prova di compatibilità su una
+versione fissata. Restano integrazione OTel/SBOM, nuova build SaaS, testbed,
+comunità CAMEL e baseline deterministica, fallback completo. Il giorno 1
+della roadmap non è dichiarato interamente concluso.
+
+[Workload, risultati e riproduzione](docs/integrazioni/workload-plack-osservato.md).
+Evidenze: `output/plack-observed-workload-20261119/`.
+
+## Workaround Plack: supporto operativo implementato — 19 novembre 2026
+
+Completato il passo successivo richiesto dall'utente: azione
+configure_sid_generator nei contratti framework, MCP e SaaS. Aggiunta la policy
+operational-action-policy-v2, digest
+sha256:af4c010aa823e9d12698f2fa663fdd06b93fee8f21e1d2d945d4195c385c3b9d.
+Richiede configuration_change_permitted, sid_generator_override_supported,
+system_entropy_available, secure_generator_implementation_verified e
+configuration_activation_verified. Sono condizioni dichiarate da attestare,
+non verifiche eseguite dal validatore o capacità attribuite automaticamente.
+
+Conservati policy/digest v1 e gli hash degli schemi storici. Il vecchio endpoint
+semantic-validation-v1 mantiene quattro azioni tramite un modello wire
+congelato, usato anche dal server e dalle fixture. La discovery condivisa v2
+è esplicita: FABLO_OPERATIONAL_SCHEMA_VERSION=2 nel bridge e
+operational_schema_version=2 nel profilo MCP; policy_id/digest v2 nel profilo
+di validazione. I vecchi profili conservano la serializzazione precedente.
+Digest errato, downgrade o azione fuori dalla policy sono rifiutati.
+
+I requisiti restano obbligatori con prerequisites=[]; divieti, capacità mancanti,
+vincoli da revisionare e priorità dell'esito semantico sono verificati. Il
+SaaS restituisce la policy effettivamente valutata, correlata al contesto;
+il framework verifica integralmente risposta e digest. Nessun nuovo reasoner,
+peso di ranking, rimedio KG o binding ontologico introdotto.
+
+Build TypeScript riuscite nelle copie isolate. Suite finali: 706 Python,
+181 SaaS in 18 suite, 34 bridge in quattro file; due warning RDFLib preesistenti.
+Verificate anche 38 regressioni dedicate ai vecchi trasporti. Collaudo con
+MCP stdio e HTTP SaaS reali: 18 scenari, discovery v1/v2 corrispondente agli
+snapshot, errori INVALID_REQUEST per digest/downgrade. Identità, Fabric,
+ranking e Tiny-ME sono simulati nel collaudo di trasporto; nessuna nuova
+inferenza nativa o run CAMEL reale. Diagnostica e tentativi falliti conservati.
+
+Applicati otto file esterni, cinque nella pipeline e tre nel SaaS: tre nuovi
+e cinque modificati con backup, identici ai sorgenti collaudati. Entrambi i
+repository sempre costa-thesis, HEAD/riferimenti invariati; tutti gli altri
+sorgenti preservati. Verificati invariati 142 file protetti tra materiali
+della relazione e dati SaaS. Test eseguiti lontano dagli store live. Nessuna
+modifica a chaincode/librerie native, compilati attivi, immagini o servizi;
+nessuna transazione o contromisura. La nuova versione resta da distribuire.
+
+**Prossimo passo graduale:** preparare il piccolo workload Perl e raccogliere
+evidenze reali di identità/versione e delle capacità rilevanti. Restano il
+raccordo dei profili semantici ai rimedi canonici, ontologia/chiave/digest,
+nuova build SaaS e percorsi sui due tenant. Fallback completo non dimostrato;
+il giorno 1 della roadmap resta aperto per scenario, metriche e ATT&CK.
+
+[Contratto operativo e attivazione](docs/integrazioni/workaround-plack-contratto-operativo.md).
+Evidenze: `output/plack-operational-action-20261119/`.
+
+## Caso Plack: primo controllo semantico completato — 19 novembre 2026
+
+Su richiesta dell'utente avviato gradualmente il caso CVE-2025-40923,
+Plack::Middleware::Session 0.34. Confermati i due rimedi già nel KG: aggiornamento
+alla 0.35 o successiva secondo l'avviso CPAN e override di `sid_generator` con
+entropia sicura. Fonte ufficiale archiviata con provenienza e digest.
+
+Due query in-process con LookupService reale e mapping del framework:
+0.34 matched con la sola CVE-2025-40923; 0.35 no_findings nello snapshot.
+Dataset, motore e assessment invariati rispetto al 6 novembre. Riusata la
+proiezione ALN completa precedente, verificando il digest corrente del KG
+originale da 5 GB e il proiettore fissato. Non sono osservazioni di un workload.
+
+Eseguiti 18 confronti con Tiny-ME reale e parser SaaS Costa. Nel modello
+originale entrambi i rimedi restano requires_prerequisites: abduzione 35,
+contrazione 0, score 65. Creati quindi due profili sperimentali separati per
+validare i prerequisiti delle azioni, associati ai rimedi originali. Contesti
+dichiarati: A accetta entrambi; B con upgrade vietato accetta il workaround;
+senza entropia sicura il workaround richiede prerequisiti. Verificati anche
+permesso ignoto, entrambe le modifiche vietate, compatibilità non attestata e
+target diverso. Tutti gli stati attesi verificati. Le capacità sono ipotesi
+del dimostratore, non osservazioni runtime o prove di efficacia.
+
+Provato il limite operativo: configure_sid_generator è rifiutato con
+INVALID_REQUEST dal contratto attuale. Nessuna sostituzione con un'altra
+categoria e nessuna modifica a sorgenti applicativi o ontologie attive.
+Il ranking BWAF non è stato eseguito; non è dimostrato il fallback completo.
+
+Entrambi gli esterni sempre costa-thesis: 105 file pipeline e 881 ledger,
+HEAD/riferimenti/stato invariati. Tutti i 17 container, reti, volumi e immagini
+precedenti conservati. Nuovo builder di prova materializzato dalla cache Costa;
+test nativo e parser in container temporanei senza rete. Tentativi preliminari
+falliti conservati. Nessun avvio del nuovo testbed, transazione, pubblicazione
+ontologica, contromisura o modifica ai report/Word.
+
+**Prossimo task circoscritto:** supportare l'azione operativa del workaround
+nei contratti framework/MCP/SaaS. Restano workload Perl osservato, associazioni
+canoniche dei profili ai rimedi, ontologia contestuale/chiave/digest e run reali.
+Plack è confermato per proseguire, non ancora qualificato come caso end-to-end.
+Il giorno 1 resta aperto anche per scenario definitivo, metriche e ATT&CK.
+
+[Verifica semantica e riproduzione](docs/integrazioni/caso-plack-verifica-semantica.md).
+Evidenze: `output/plack-semantic-check-20261119/`.
+
+## Prerequisiti infrastrutturali verificati — 19 novembre 2026
+
+Su richiesta dell'utente completata la prima verifica tecnica della roadmap.
+Entrambi i repository esterni sempre **costa-thesis**, HEAD/riferimenti invariati.
+Confrontati gli schemi e launcher ufficiali Fablo 2.4.1/2.4.3: gli schemi
+differiscono solo nell'URL di versione richiesto. Conservato il launcher locale
+2.4.1, identico all'ufficiale; generazione reale riuscita con schema corrispondente.
+
+Nel ledger Costa applicati nove file: helper `testbed/coexistence.py`, profilo
+`testbed/coexistence/` e aggiornamento del README del testbed. Quest'ultimo è
+l'unico file preesistente modificato, con backup. Il target nuovo
+`testbed/fablo-target/` contiene 32 file generati ed è separato da quello storico.
+Org1/Org2, quattro peer, canale consortium; dominio costa.test, progetto
+costa_cti_consortium e offset host 30000 evitano i conflitti con la rete attiva.
+Verificate libere tutte le 25 porte. Confermato e corretto nei nuovi file generati
+il difetto Org2 dei comandi CCaaS; otto istanze distinte, MSP corretti e porte
+localhost. Campi upstream ignorati dal generatore non presentati come effettivi.
+
+Costruite e controllate tre nuove immagini da sorgenti Costa, senza sostituire
+i tag esistenti: costa-cti-user-registry:20261119 e costa-cti-argumentation:20261119
+su amd64, costa-fablo-rest:20261119 su arm64. Manifesti/digest e label verificati;
+SaaS Node 22.12.0 e sette dichiarazioni D3FEND caricate. Le build non sono un
+deployment del nuovo testbed né un'integrazione D3FEND nel percorso canonico.
+
+Sulla rete storica confermati in sola lettura my-channel e due contratti 1.0,
+sequenza 1. Binario/libreria attivi coerenti con il collaudo del 13 novembre.
+ReadOntology sulla chiave controlled-logback-83b4f9629816003e restituisce gli
+stessi 9280 byte del file montato (SHA 83b4f962...). ReadTBoxStatus non trova il
+relativo stato: diagnostica conservata senza ricostruirlo. Peer/orderer metrici
+HTTP 200. Ledger ancora ad altezza 203 con gli stessi hash; 17 container,
+quattro reti, 20 volumi e immagini precedenti invariati. Sorgenti applicativi,
+report e Word preservati; nessun avvio/stop/reset, nuova transazione o inferenza.
+
+**Prossimo task del giorno 1: scelta del caso CTI con due/tre contromisure
+documentate e profili semantici adeguati**, quindi fissare ontologia, chiave/digest,
+snapshot e contesti dei tenant. Il nuovo Fabric e i due SaaS non sono avviati.
+L'immagine argumentation nuova include l'ontologia di base, diversa da quella
+contestuale C1; non usare automaticamente la vecchia chiave per il nuovo caso.
+C1 resta condizionato, senza candidata accettata. L'intero giorno 1 non è ancora
+concluso: restano scenario, perimetro delle metriche e valutazione ATT&CK.
+
+[Verifica e ripresa](docs/integrazioni/prerequisiti-testbed.md).
+Evidenze: `output/testbed-prerequisites-20261119/`.
+
+## Relazione breve di fine tirocinio — 18 novembre 2026
+
+Prima di procedere alle nuove implementazioni, su richiesta dell'utente preparata
+una relazione discorsiva dedicata soltanto alla prima parte del lavoro: ricerca
+e studio delle tecnologie, poi sviluppo e verifica del piccolo prototipo mockup.
+PDF verificato di **due pagine**, entro il massimo richiesto di tre; Word
+modificabile e sorgenti disponibili nella nuova cartella
+`docs/materiali/relazione-tirocinio/`. Font PT Sans come nei materiali precedenti,
+corpo 12 punti, caratteri incorporati in PDF e nelle quattro varianti DOCX.
+
+Contenuti ricavati dalla relazione storica del mockup, dalle fonti e dai quattro
+scenari documentati. Verificati testo PDF/Word, font e margini; PDF ispezionato
+visivamente. Paginazione nativa Word non verificata. Report completo e due Word
+manuali preesistenti preservati; nessun backend, esperimento o nuovo sviluppo.
+La roadmap e il prossimo passo tecnico restano quelli riportati sotto.
+
+[Relazione e file per la consegna](docs/materiali/relazione-tirocinio/README.md).
+
+## Aggiornamento di ripresa — porting preparatorio completato, 17 novembre 2026
+
+Su nuova richiesta dell'utente, completate verifica, copia e applicazione
+selettiva dei componenti Principe utili alla roadmap. Teste remote riconfermate:
+pipeline `18384d7`, ledger `5a31ca8`. Archiviati 110 file originali con revisione,
+hash e decisione per ciascun file; applicati 25 file nei due working tree
+**costa-thesis**: 9 nella pipeline, 16 nel ledger. Sono 24 file nuovi e il solo
+`.gitignore` del ledger aggiornato fra quelli esistenti. Nessun commit/push,
+fetch nei repository esterni, cambio di branch o modifica dei riferimenti Git.
+
+- Pipeline: `app/observability/principe_thesis/`, con tre moduli metrici originali,
+  package marker, main/OTel di riferimento e manifesto. Copia disponibile per il
+  raccordo successivo a CAMEL; sampler RSS originale ancora Linux-only.
+- Ledger: testbed due org/quattro peer/un canale, helper Python postGenerate,
+  setup circoscritto ai SaaS/monitoraggio, compose con volumi separati e binding
+  Costa, Docker multi-stage Node 22.12.0, vocabolario D3FEND e manifesti.
+- D3FENDEnricher e SelectiveRecomputationEngine già identici: riusati. Preservati
+  codice Costa, preparazione canonica fissata, Identity/Ubuntu, bridge, contratti,
+  validazioni, finalizzazione e correzioni native. Dashboard/monitoring precedenti
+  conservati. Test generici Fablo/KV e altri sorgenti divergenti sono nell'archivio
+  degli originali e non sostituiscono quelli applicativi collaudati.
+
+Passati undici gruppi di verifiche isolate, inclusi generazione/guardie,
+Compose, sintassi, compilazione TypeScript del SaaS e caricamento automatico
+delle sette dichiarazioni D3FEND. Il primo tentativo ha rilevato una collisione
+del namespace Python `utils`, risolta con il marker nel package copiato; moduli
+originali invariati. Check ripetuto nella destinazione; 25 file visibili a Git,
+hash applicati verificati e 41 file del report/Word protetti invariati.
+
+**Prossimo passo: verifica dei prerequisiti del giorno 1.** Testbed copiato e
+verificato staticamente, non distribuito: nessuna build Docker, esecuzione CAMEL,
+transazione o avvio/stop/reset di servizi. Il testbed richiede di verificare
+Fablo 2.4.3 contro il launcher locale 2.4.1, conflitti con la rete esistente,
+immagini Costa e ontologia effettive. Restano scelta del caso semantico e tutti
+i raccordi funzionali previsti dalla roadmap sotto.
+
+[Porting e verifiche](docs/integrazioni/porting-testbed-principe.md).
+Originali, staging, backup, piano e risultati:
+`output/porting-principe-costa-20261117/`.
+
 ## Punto di ripresa: roadmap concordata nei tre punti del professore — 17 novembre 2026
 
-**Leggere prima questa sezione per riprendere il lavoro.** Riassume le decisioni
+**Questa sezione conserva la roadmap concordata; lo stato aggiornato è sopra.** Riassume le decisioni
 della chat successive all'ispezione del 16 novembre; le sezioni sotto conservano
 la cronologia e possono riportare stati precedenti. Il report accademico è
-considerato soddisfacente dall'utente. Non sono iniziate le nuove implementazioni.
-L'ultima richiesta autorizza soltanto questo aggiornamento di `resoconto.md`.
+considerato soddisfacente dall'utente. Al momento dell'accordo le nuove
+implementazioni non erano iniziate; allora era autorizzato solo l'aggiornamento
+di `resoconto.md`, seguito dal porting richiesto e documentato sopra.
 
 ### Perimetro e decisioni concordate
 
@@ -173,9 +1274,9 @@ la fattibilità settimanale. Non fabbricare accettazioni o modificare gli score.
 
 - Nuove integrazioni esterne solo su `costa-thesis`; ispezionare prima i
   componenti disponibili e riusare framework, backend, contratti e osservabilità.
-- Separare attività proposte, implementate e collaudate. La roadmap è accettata,
-  ma l'esecuzione non è ancora iniziata: non interpretare questa nota come
-  un collaudo o come avvio dei servizi.
+- Separare attività proposte, implementate e collaudate. La roadmap è accettata;
+  il porting preparatorio è descritto nell'aggiornamento iniziale e non attesta
+  il collaudo sperimentale o l'avvio dei servizi.
 - Lo stato resta dry-run: strategia proposta/validata/selezionata o riusata nel
   ragionamento non significa azione applicata né efficacia misurata sul campo.
 - Fuori dal dimostratore settimanale: catalogo generale, composizione automatica,

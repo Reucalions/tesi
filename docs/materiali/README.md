@@ -1,14 +1,23 @@
 # Materiali per l'incontro con il docente
 
+## Relazione breve di fine tirocinio
+
+Disponibile la [relazione discorsiva sulla prima parte del lavoro](relazione-tirocinio/README.md):
+[PDF di due pagine](relazione-tirocinio/RelazioneFineTirocinio_AlessandroCosta.pdf)
+e [Word modificabile](relazione-tirocinio/RelazioneFineTirocinio_AlessandroCosta.docx),
+in PT Sans. Descrive lo studio delle tecnologie e il primo prototipo mockup.
+
 ## Report accademico completo
 
 Disponibile il [nuovo report completo](report-finale/README.md):
-[PDF di 29 pagine](report-finale/report.pdf) e
+[PDF di 40 pagine](report-finale/report.pdf) e
 [Word modificabile](report-finale/report.docx), con PT Sans,
 frontespizio per il prof. Saverio Ieva e l'insegnamento Information Systems Design
 and Big Data. Comprende mockup, architettura completa, risultati, metriche,
 limiti e sviluppi futuri; il caso C1 è illustrato attraverso gli assiomi OWL,
-i profili ALN e la risposta del reasoner. I documenti manuali restano conservati.
+i profili ALN e la risposta del reasoner. Il caso Plack aggiunge comunità
+multi-tenant, confronto deterministico/CAMEL, registro, feedback, composizione
+e risultati comparativi con tabelle e grafici. I documenti manuali restano conservati.
 
 Il percorso di studio corrente e nell'[indice della documentazione](../README.md).
 La pulizia del repository ha aggiornato i collegamenti nei sorgenti Markdown,

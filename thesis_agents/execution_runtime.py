@@ -15,6 +15,7 @@ from thesis_agents.canonical.session import PreparationSession
 from thesis_agents.execution_profiles import RealExecutionProfile
 from thesis_agents.mcp.client import MCPClient
 from thesis_agents.mcp.shared_client import SharedServicesClient
+from thesis_agents.observability.metrics import bind_run_id, metric_phase
 from thesis_agents.orchestration.artifacts import ArtifactSession
 from thesis_agents.strategic.validation_contracts import ValidationProfile
 from thesis_agents.telemetry.settings import TelemetryHTTPSettings
@@ -35,12 +36,12 @@ class UnconfiguredBackend:
 
 
 class RealSourceSession(ArtifactSession):
-    def __init__(self, case, output_dir, profile, *, model=None):
+    def __init__(self, case, output_dir, profile, *, model=None, inference_mode="camel"):
         blocked = UnconfiguredBackend()
         super().__init__(
             case,
             output_dir,
-            mode="camel",
+            mode=inference_mode,
             model=model,
             vulnerability_tool=blocked,
             ranking_tool=blocked,
@@ -161,11 +162,19 @@ def preflight_real(profile, case):
     profile.shared.connection.environment()
 
 
-def run_real(profile, case, output_dir, backend_factory, *, workflow="pipeline", model=None):
+def run_real(
+    profile,
+    case,
+    output_dir,
+    backend_factory=None,
+    *,
+    workflow="pipeline",
+    model=None,
+    inference_mode="camel",
+):
     """Execute the artifact DAG through shared finalization, with no backend fallback."""
     from thesis_agents.agents.contracts import AGENT_CONTRACTS
     from thesis_agents.canonical.agent import run_preparation_agent
-    from thesis_agents.orchestration.artifacts import ARTIFACT_SCHEMAS
     from thesis_agents.orchestration.native_dag import NativeArtifactDAG
     from thesis_agents.orchestration.workforce import run_camel_sources
     from thesis_agents.strategic.agent import run_native_strategic_agent
@@ -177,15 +186,25 @@ def run_real(profile, case, output_dir, backend_factory, *, workflow="pipeline",
     from thesis_agents.strategic.validation_agent import run_validation_agent
     from thesis_agents.strategic.validation_session import NativeValidationSession
 
+    if inference_mode not in ("camel", "deterministic"):
+        raise ValueError("Unknown real inference mode")
+    if inference_mode == "deterministic":
+        if backend_factory is not None or model is not None or workflow != "pipeline":
+            raise ValueError("Deterministic mode requires a fixed pipeline and no model/factory")
+        if profile.candidate_catalog is None:
+            raise ValueError("Deterministic Plack baseline requires the frozen case catalog")
+    elif not callable(backend_factory):
+        raise ValueError("CAMEL mode requires a model backend factory")
     profile = RealExecutionProfile.model_validate(profile.model_dump())
-    preflight_real(profile, case)
+    with metric_phase("preflight", "configuration_and_input_integrity"):
+        preflight_real(profile, case)
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=False)
     (root / "real-profile.json").write_text(profile.model_dump_json(indent=2) + "\n")
     (root / "input.json").write_text(case.model_dump_json(indent=2) + "\n")
     state = {
         "backend_mode": "real",
-        "inference_mode": "camel",
+        "inference_mode": inference_mode,
         "status": "running",
         "workflow": workflow,
         "completed_stages": [],
@@ -202,16 +221,35 @@ def run_real(profile, case, output_dir, backend_factory, *, workflow="pipeline",
 
     save()
     try:
-        sources = RealSourceSession(case, root / "sources", profile, model=model)
+        if inference_mode == "deterministic":
+            from thesis_agents.plack_baseline import PlackBaselineSourceSession
+
+            source_type = PlackBaselineSourceSession
+        elif profile.candidate_catalog is not None:
+            from thesis_agents.plack_catalog_session import PlackCatalogSourceSession
+
+            source_type = PlackCatalogSourceSession
+        else:
+            source_type = RealSourceSession
+        sources = source_type(case, root / "sources", profile, model=model)
         state["run_id"] = sources.run_id
-        dag = NativeArtifactDAG(root, run_id=sources.run_id, workflow=workflow)
+        bind_run_id(sources.run_id)
+        dag = NativeArtifactDAG(
+            root, run_id=sources.run_id, workflow=workflow, inference_mode=inference_mode
+        )
+        controller = None
+        if inference_mode == "deterministic":
+            from thesis_agents.orchestration.deterministic import DeterministicController
+
+            controller = DeterministicController(root, sources.run_id)
+            state.update(controller_policy=controller.policy, llm_requests=0, model=None)
         save()
 
         def source_validator(name):
             snapshot = []
 
             def validate():
-                model = sources.require(name, ARTIFACT_SCHEMAS[name])
+                model = sources.require(name, sources.artifact_schema(name))
                 raw = (sources.output_dir / f"{name}.json").read_bytes()
                 if json.loads(raw) != model.model_dump(mode="json"):
                     raise ValueError("Source publication differs from its producer artifact")
@@ -225,14 +263,19 @@ def run_real(profile, case, output_dir, backend_factory, *, workflow="pipeline",
         source_checks = [(c.task_id, source_validator(c.outputs[0])) for c in AGENT_CONTRACTS[:3]]
         try:
             with connect_real_sources(sources, profile.sources):
-                evidence, report, candidates = run_camel_sources(
-                    sources, backend_factory, workflow=workflow
-                )
+                if controller is not None:
+                    evidence, report, candidates = controller.sources(sources, dag, source_checks)
+                else:
+                    evidence, report, candidates = run_camel_sources(
+                        sources, backend_factory, workflow=workflow
+                    )
         except BaseException:
-            dag.fail_sources(source_checks)
+            if controller is None:
+                dag.fail_sources(source_checks)
             raise
-        for task_id, validator in source_checks:
-            dag.complete_source(task_id, validator)
+        if controller is None:
+            for task_id, validator in source_checks:
+                dag.complete_source(task_id, validator)
         save("sources")
         if not candidates.strategies:
             outcome = (
@@ -253,6 +296,8 @@ def run_real(profile, case, output_dir, backend_factory, *, workflow="pipeline",
         def execute(task_id, stage, constructor, runner):
             def operation():
                 sessions[stage] = constructor()
+                if controller is not None:
+                    return controller.finish(stage, sessions[stage])
                 return runner(sessions[stage], backend_factory())
 
             result = dag.execute(task_id, operation, lambda: sessions[stage].assert_complete())
@@ -267,6 +312,17 @@ def run_real(profile, case, output_dir, backend_factory, *, workflow="pipeline",
                     name: bytes_digest((sources.output_dir / f"{name}.json").read_bytes())
                     for name in ("runtime_evidence", "vulnerability_report", "candidate_strategies")
                 },
+                candidate_origin=(
+                    "shared-strategy-feedback"
+                    if profile.candidate_catalog.load_feedback_records()
+                    else "shared-strategy-registry"
+                    if profile.candidate_catalog.load_registry_versions()
+                    else "operator-case-catalog"
+                    if controller is not None
+                    else "camel-case-catalog"
+                )
+                if profile.candidate_catalog
+                else None,
                 **profile.preparation_scope.model_dump(),
             )
             return PreparationSession(

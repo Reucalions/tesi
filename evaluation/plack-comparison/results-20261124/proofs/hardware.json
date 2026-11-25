@@ -1,0 +1,9 @@
+{
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "python": "3.12.6",
+  "machine": "arm64",
+  "model": "Mac15,6",
+  "logical_cpus": "11",
+  "physical_cpus": "11",
+  "memory_bytes": "19327352832"
+}

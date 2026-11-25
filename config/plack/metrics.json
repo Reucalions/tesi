@@ -1,0 +1,13 @@
+{
+  "contract": "plack-run-observation-v1",
+  "resource_interval_seconds": 1.0,
+  "fabric_interval_seconds": 5.0,
+  "fabric_timeout_seconds": 2.0,
+  "channel": "consortium",
+  "fabric_endpoints": {
+    "peer0.org1.costa.test": "http://127.0.0.1:38041/metrics",
+    "peer1.org1.costa.test": "http://127.0.0.1:38042/metrics",
+    "peer0.org2.costa.test": "http://127.0.0.1:38061/metrics",
+    "peer1.org2.costa.test": "http://127.0.0.1:38062/metrics"
+  }
+}

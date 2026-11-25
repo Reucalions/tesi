@@ -4,10 +4,14 @@ from typing import Annotated, Literal
 
 from pydantic import Field, StrictBool, field_validator
 
-from thesis_agents.mcp.v1_domain import DecisionContext, LookupResult, legacy_payload
+from thesis_agents.mcp.v1_domain import (
+    CountermeasureCandidate,
+    DecisionContext,
+    LookupResult,
+    legacy_payload,
+)
 from thesis_agents.schemas import (
     ArgumentationGraph,
-    CountermeasureCandidate,
     ProvenanceRecord,
     RankingResult,
     SemanticValidationResult,
@@ -50,6 +54,11 @@ class RankingRequest(Message):
 class SemanticRequest(Message):
     strategy: CountermeasureCandidate
     context: DecisionContext
+
+    @field_validator("strategy", mode="before")
+    @classmethod
+    def preserve_v1_strategy(cls, value):
+        return value.model_dump(mode="json") if hasattr(value, "model_dump") else value
 
     @field_validator("context", mode="before")
     @classmethod

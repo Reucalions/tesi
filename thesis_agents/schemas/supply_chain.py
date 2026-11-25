@@ -1,6 +1,6 @@
 """Contratto dell'ingresso SBOM/OSV; non modifica i finding autorevoli del KG.
 
-Il primo adapter supporta componenti Maven in CycloneDX JSON 1.5/1.6.
+Maven conserva il contratto OSV v1; CPAN usa un contratto distinto senza query OSV.
 I modelli OSV validano i campi utilizzati e conservano il resto nello snapshot;
 non sono una reimplementazione completa degli standard CycloneDX e OSV.
 """
@@ -55,6 +55,20 @@ class MavenComponent(Message):
         }
 
 
+class CpanComponent(Message):
+    bom_ref: Text
+    name: Annotated[str, Field(pattern=r"^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$")]
+    version: Annotated[str, Field(pattern=r"^[A-Za-z0-9_.+-]+$")]
+    purl: Text
+
+    @model_validator(mode="after")
+    def consistent_purl(self):
+        # Deliberately bounded subset: distribution name, no module alias or qualifiers.
+        if self.purl != f"pkg:cpan/{self.name}@{self.version}":
+            raise ValueError("Expected a CPAN distribution purl matching name/version")
+        return self
+
+
 def select_component(document: dict, binding: AssetBinding, query: SupplyChainQuery):
     """Associazione esplicita asset -> bom-ref; nessun alias deciso dal modello."""
     if document.get("bomFormat") != "CycloneDX" or document.get("specVersion") not in (
@@ -81,15 +95,22 @@ def select_component(document: dict, binding: AssetBinding, query: SupplyChainQu
     if len(matches) != 1:
         raise ValueError("Configured SBOM component not found")
     c = matches[0]
-    component = MavenComponent.model_validate(
-        {
-            "bom_ref": c["bom-ref"],
-            "group": c.get("group"),
-            "name": c.get("name"),
-            "version": c.get("version"),
-            "purl": c.get("purl"),
-        }
-    )
+    if str(c.get("purl", "")).startswith("pkg:cpan/"):
+        if c.get("group") is not None:
+            raise ValueError("This CPAN adapter accepts unscoped distribution purls only")
+        component = CpanComponent.model_validate(
+            {"bom_ref": c["bom-ref"], **{key: c.get(key) for key in ("name", "version", "purl")}}
+        )
+    else:
+        component = MavenComponent.model_validate(
+            {
+                "bom_ref": c["bom-ref"],
+                "group": c.get("group"),
+                "name": c.get("name"),
+                "version": c.get("version"),
+                "purl": c.get("purl"),
+            }
+        )
     if component.version != query.software.version:
         raise ValueError("SBOM version differs from runtime evidence")
     return component
@@ -153,12 +174,12 @@ class OSVExchange(Message):
 
 
 class SupplyChainSnapshot(Message):
-    contract: Literal["sbom-osv-v1"] = "sbom-osv-v1"
-    backend: Literal["sbom-osv-http-v1"] = "sbom-osv-http-v1"
+    contract: Literal["sbom-osv-v1", "sbom-cpan-v1"] = "sbom-osv-v1"
+    backend: Literal["sbom-osv-http-v1", "sbom-cpan-http-v1"] = "sbom-osv-http-v1"
     source_id: Identifier
     sbom_kind: Literal["demo", "provided"]
-    osv_kind: Literal["live", "mock"]
-    osv_url: Text
+    osv_kind: Literal["live", "mock", "unsupported"]
+    osv_url: Text | None
     acquired_at: AwareDatetime
     query: SupplyChainQuery
     request_sha256: SHA256
@@ -166,7 +187,7 @@ class SupplyChainSnapshot(Message):
     source_sha256: SHA256
     document_sha256: SHA256
     document: dict
-    pages: list[OSVExchange] = Field(min_length=1, max_length=10)
+    pages: list[OSVExchange] = Field(max_length=10)
 
     @model_validator(mode="after")
     def coherent_assessment(self):
@@ -175,6 +196,20 @@ class SupplyChainSnapshot(Message):
             self.query.model_dump(mode="json")
         ) or self.document_sha256 != digest(self.document):
             raise ValueError("SBOM snapshot digest mismatch")
+        if isinstance(component, CpanComponent):
+            if (self.contract, self.backend, self.osv_kind, self.osv_url, self.pages) != (
+                "sbom-cpan-v1",
+                "sbom-cpan-http-v1",
+                "unsupported",
+                None,
+                [],
+            ):
+                raise ValueError("CPAN requires explicit unsupported OSV coverage and no exchanges")
+            return self
+        if (self.contract, self.backend) != ("sbom-osv-v1", "sbom-osv-http-v1") or (
+            self.osv_kind == "unsupported" or not self.osv_url or not self.pages
+        ):
+            raise ValueError("Maven requires the original OSV contract and complete exchanges")
         if self.osv_kind == "live" and self.osv_url != OSV_URL:
             raise ValueError("Live OSV requires the official query endpoint")
         expected = component.osv_query()
@@ -208,10 +243,10 @@ class AdvisoryContext(Message):
 class CountermeasureContext(Message):
     source_id: Identifier
     sbom_kind: Literal["demo", "provided"]
-    osv_kind: Literal["live", "mock"]
+    osv_kind: Literal["live", "mock", "unsupported"]
     snapshot_file: Literal["supply_chain_snapshot.json"] = "supply_chain_snapshot.json"
     snapshot_sha256: SHA256
-    component: MavenComponent
+    component: MavenComponent | CpanComponent
     runtime_evidence_id: Identifier
     report_sha256: SHA256
     advisories: list[AdvisoryContext]
@@ -235,7 +270,8 @@ def countermeasure_context(snapshot: SupplyChainSnapshot, report) -> Countermeas
             affected = [
                 a
                 for a in v.affected
-                if a.package.ecosystem == "Maven"
+                if isinstance(component, MavenComponent)
+                and a.package.ecosystem == "Maven"
                 and a.package.name == f"{component.group}:{component.name}"
             ]
             if not affected:
@@ -273,6 +309,14 @@ def countermeasure_context(snapshot: SupplyChainSnapshot, report) -> Countermeas
             "Upgrade targets still require vendor, compatibility and all-advisory checks.",
         ],
     )
+    if isinstance(component, CpanComponent):
+        context.limitations = [
+            "CPAN package queries are unsupported by this OSV adapter; no OSV request was made.",
+            "Empty advisory lists mean unavailable OSV coverage, not no vulnerabilities.",
+            "This SBOM inventories the scoped local CPAN installation, not the whole host.",
+            "Runtime-to-distribution binding requires separately verified file hashes.",
+            "CTI remains authoritative; vendor and compatibility checks remain required.",
+        ]
     if len(context.model_dump_json().encode("utf-8")) > 32 * 1024:
         raise ValueError("Supply chain context exceeds 32 KiB; no silent truncation")
     return context

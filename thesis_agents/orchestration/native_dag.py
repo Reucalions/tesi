@@ -9,6 +9,7 @@ from pathlib import Path
 
 from thesis_agents.agents.contracts import AGENT_CONTRACTS, TASK_DEPENDENCIES
 from thesis_agents.canonical.agent import PREPARATION_CONTRACT
+from thesis_agents.observability.metrics import metric_phase
 from thesis_agents.strategic.agent import NATIVE_STRATEGIC_CONTRACT
 from thesis_agents.strategic.finalization_agent import FINALIZATION_CONTRACT
 from thesis_agents.strategic.selection_agent import SELECTION_CONTRACT
@@ -34,7 +35,9 @@ def native_dependencies():
 
 
 class NativeArtifactDAG:
-    def __init__(self, output_dir, *, run_id, workflow):
+    def __init__(self, output_dir, *, run_id, workflow, inference_mode="camel"):
+        if inference_mode not in ("camel", "deterministic"):
+            raise ValueError("Unknown DAG inference mode")
         self.path = Path(output_dir) / "dag.json"
         self.dependencies = native_dependencies()
         if any(self.dependencies[k] != v for k, v in TASK_DEPENDENCIES.items() if k != "strategic"):
@@ -56,6 +59,10 @@ class NativeArtifactDAG:
             },
         }
         self._validators = {}
+        if inference_mode == "deterministic":
+            self.state.update(
+                inference_mode=inference_mode, scheduler="deterministic-artifact-controller"
+            )
         self.save()
 
     def save(self):
@@ -83,16 +90,17 @@ class NativeArtifactDAG:
         if node["status"] != "pending":
             raise ValueError("DAG node already executed or blocked")
         try:
-            self._require_dependencies(task_id)
-            node["status"] = "running"
-            self.save()
-            result = operation()
-            validator()
-            self._require_dependencies(task_id)
-            self._validators[task_id] = validator
-            node["status"] = "completed"
-            self.save()
-            return result
+            with metric_phase(task_id):
+                self._require_dependencies(task_id)
+                node["status"] = "running"
+                self.save()
+                result = operation()
+                validator()
+                self._require_dependencies(task_id)
+                self._validators[task_id] = validator
+                node["status"] = "completed"
+                self.save()
+                return result
         except BaseException as exc:
             node.update(status="failed", error_type=type(exc).__name__)
             self.block_descendants(task_id)

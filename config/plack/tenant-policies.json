@@ -1,0 +1,24 @@
+{
+  "contract": "plack-demo-tenant-policies-v1",
+  "scope": "Policy dichiarate per il dimostratore locale Plack; le verifiche tecniche restano negli artefatti osservati. Nessuna applicazione automatica delle azioni.",
+  "tenants": [
+    {
+      "tenant_id": "tenant-a",
+      "msp_id": "Org1MSP",
+      "upgrade_permitted": true,
+      "configuration_change_permitted": true,
+      "maintenance_window": true,
+      "controlled_restart_permitted": true,
+      "policy_source": "Tenant A del dimostratore: consente upgrade e modifica del generatore; dichiara una finestra di manutenzione e un riavvio controllato. Compatibilità e disponibilità del percorso di upgrade devono essere verificate separatamente."
+    },
+    {
+      "tenant_id": "tenant-b",
+      "msp_id": "Org2MSP",
+      "upgrade_permitted": false,
+      "configuration_change_permitted": true,
+      "maintenance_window": true,
+      "controlled_restart_permitted": true,
+      "policy_source": "Tenant B del dimostratore: vieta il cambio della dipendenza; consente la configurazione del generatore e un riavvio controllato nella finestra dichiarata. Non presume attivazione senza interruzioni."
+    }
+  ]
+}

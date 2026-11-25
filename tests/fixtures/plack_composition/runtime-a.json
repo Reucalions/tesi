@@ -1,0 +1,41 @@
+{
+  "service_name": "observed-plack-session",
+  "software": [
+    {
+      "package": "Plack::Middleware::Session",
+      "version": "0.34",
+      "evidence_id": "otel:8bb619ed2e84ff1300b01580"
+    }
+  ],
+  "endpoint_exposed": null,
+  "deserialization_observed": null,
+  "observations": [
+    "6 explicit OTEL log observations; acquisition=sdk-file.",
+    "Unknown flags remain null; observations do not establish an exploit.",
+    "Identity is declared by instrumentation; this is not a complete software inventory."
+  ],
+  "telemetry": {
+    "source": "opentelemetry",
+    "source_id": "plack-sdk-baseline",
+    "source_sha256": "8298cb70ad75d6741adca56ea4f9a43a7c2b96e593093a64f130a1e2df79a204",
+    "acquisition": "sdk-file",
+    "snapshot_file": "telemetry_snapshot.json",
+    "snapshot_sha256": "f3cfe00e95f2c0095512d16f5ffc9793c4ab3692abce9c8f8ae96c036f62494e",
+    "query": {
+      "service_name": "observed-plack-session",
+      "service_instance_id": "plack-c522c956a76f9efb74a8168c2f7a5c74",
+      "package_name": "Plack::Middleware::Session",
+      "start_time": "2026-11-20T09:10:47Z",
+      "end_time": "2026-11-20T09:10:48Z"
+    },
+    "evidence_ids": [
+      "otel:8bb619ed2e84ff1300b01580",
+      "otel:f3cad9515076e34f79a35caf",
+      "otel:a22229d9caed30ee4d321733",
+      "otel:a1b87b5ad76e592e25899a73",
+      "otel:6ea8a6355ee442a050bbf238",
+      "otel:23c5338df10dca0643bee310"
+    ],
+    "recorded_context": null
+  }
+}
