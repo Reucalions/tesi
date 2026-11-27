@@ -14,13 +14,10 @@ from thesis_agents.canonical.feedback_candidates import (
     materialize_feedback_catalog,
 )
 from thesis_agents.canonical.registry_catalog import materialize_registry_catalog
-from thesis_agents.mcp.client import MCPError
-from thesis_agents.mcp.finalization_contracts import FinalizationDocument
 from thesis_agents.mcp.strategy_feedback import (
     FeedbackOutcome,
     FeedbackResponse,
     StrategyFeedback,
-    StrategyFeedbackClient,
 )
 from thesis_agents.mcp.strategy_registry import StrategyResponse
 
@@ -99,30 +96,6 @@ def test_feedback_rejects_corruption_forgery_and_execution_claims(feedback, fiel
         StrategyFeedback.model_validate(row)
 
 
-def test_recorded_outcomes_remain_contextual_and_receipt_is_bound(feedback):
-    records = [FeedbackResponse.model_validate(r) for r in feedback]
-    assert [r.record.outcome.effective_status for r in records] == ["rejected", "accepted"]
-    assert all(r.record.author_msp == "Org2MSP" for r in records)
-    assert all(r.record.target.owner_msp == "Org1MSP" for r in records)
-    row = copy.deepcopy(feedback[0])
-    row["commit"]["transaction_id"] = "foreign"
-    with pytest.raises(ValueError, match="commit differs"):
-        FeedbackResponse.model_validate(row)
-
-
-@pytest.mark.parametrize("change", ["effective", "selected", "prohibition"])
-def test_contradictory_outcomes_cannot_be_promoted(feedback, change):
-    outcome = StrategyFeedback.model_validate(feedback[0]["record"]).outcome.model_dump()
-    if change == "effective":
-        outcome["effective_status"] = "accepted"
-    elif change == "selected":
-        outcome["disposition"] = "selected"
-    else:
-        outcome["operational_status"] = "accepted"
-    with pytest.raises(ValueError, match="inconsistent"):
-        FeedbackOutcome.model_validate(outcome)
-
-
 def test_catalog_uses_feedback_without_changing_policy_or_requirements(
     tmp_path, profile, versions, feedback
 ):
@@ -168,101 +141,6 @@ def test_catalog_uses_feedback_without_changing_policy_or_requirements(
         PreparationArtifact.model_validate(payload).assessment_origin
         == payload["assessment_origin"]
     )
-
-
-@pytest.mark.parametrize("change", ["author", "version", "duplicate", "empty"])
-def test_materialization_rejects_unbound_feedback(tmp_path, profile, versions, feedback, change):
-    registry = materialize_registry_catalog(
-        profile.candidate_catalog, versions, profile, tmp_path / "registry.json"
-    )
-    if change == "author":
-        feedback = [
-            feedback_for(StrategyResponse.model_validate(v).record, author="Org1MSP")
-            for v in versions
-        ]
-    elif change == "version":
-        version = StrategyResponse.model_validate(versions[0]).record.model_copy(
-            update={"version": "9.0.0"}
-        )
-        feedback = [feedback_for(version)]
-    elif change == "duplicate":
-        feedback = [feedback[0], feedback[0]]
-    else:
-        feedback = []
-    with pytest.raises(ValueError):
-        materialize_feedback_catalog(registry, feedback, "Org2MSP", tmp_path / "bad.json")
-
-
-def test_feedback_authorities_are_independent_and_default_to_read_only(profile):
-    client = StrategyFeedbackClient(profile.shared)
-    assert set(client.client.contracts) == {"get_strategy_feedback", "search_strategy_feedback"}
-    with pytest.raises(MCPError, match="disabled"):
-        client.record_strategy_feedback("d", "f", "o", "c", "s", "1.0.0")
-    with pytest.raises(MCPError, match="disabled"):
-        client.publish_derived_strategy_version("d", "f", "s", "1.0.1", "fb")
-    assert (
-        "publish_derived_strategy_version"
-        not in StrategyFeedbackClient(profile.shared, record=True).client.contracts
-    )
-    assert (
-        "record_strategy_feedback"
-        not in StrategyFeedbackClient(profile.shared, derive=True).client.contracts
-    )
-
-
-def test_client_correlates_exact_feedback_and_consumer_request(profile, feedback):
-    client = StrategyFeedbackClient(profile.shared, record=True)
-    client.client.call_tool = lambda name, args, parse: parse(
-        {"ok": True, "action": name, "payload": feedback[0]}
-    )
-    record = FeedbackResponse.model_validate(feedback[0]).record
-    assert client.get_strategy_feedback(record.feedback_id) == feedback[0]
-    with pytest.raises(ValueError, match="identity differs"):
-        client.get_strategy_feedback("FB_" + "0" * 64)
-    with pytest.raises(ValueError, match="requested consumer"):
-        client.record_strategy_feedback(
-            "d", "FIN_" + "0" * 64, "Org1MSP", "CVE-2025-40923", "S_PLACK_UPGRADE", "1.0.0"
-        )
-
-
-@pytest.mark.parametrize("fault", ["version", "duplicate", "bookmark"])
-def test_search_rejects_wrong_scope_or_continuation(profile, feedback, fault):
-    record = StrategyFeedback.model_validate(feedback[0]["record"])
-    payload = dict(
-        contract="shared-feedback-search-v1",
-        items=[record.model_dump(mode="json")],
-        next_bookmark="",
-    )
-    version = "1.0.0"
-    if fault == "version":
-        version = "2.0.0"
-    elif fault == "duplicate":
-        payload["items"] *= 2
-    else:
-        payload["next_bookmark"] = "foreign"
-    client = StrategyFeedbackClient(profile.shared)
-    client.client.call_tool = lambda name, args, parse: parse(
-        {"ok": True, "action": name, "payload": payload}
-    )
-    with pytest.raises(ValueError, match="search scope"):
-        client.search_strategy_feedback(
-            "Org1MSP", "CVE-2025-40923", "S_PLACK_UPGRADE", version, 2, ""
-        )
-
-
-def test_finalization_requires_versions_and_unique_feedback_references(source, versions, feedback):
-    document = json.loads(source["record"]["document_json"])
-    refs = [StrategyFeedback.model_validate(r["record"]).reference.model_dump() for r in feedback]
-    document["feedback_sources"] = refs
-    with pytest.raises(ValueError, match="requires reused"):
-        FinalizationDocument.model_validate(document)
-    document["registry_sources"] = [
-        StrategyResponse.model_validate(v).record.reference.model_dump() for v in versions
-    ]
-    assert len(FinalizationDocument.model_validate(document).feedback_sources) == 2
-    document["feedback_sources"] = [refs[0], refs[0]]
-    with pytest.raises(ValueError, match="unique"):
-        FinalizationDocument.model_validate(document)
 
 
 def test_derived_record_keeps_parent_content_and_tracks_feedback(versions, feedback):

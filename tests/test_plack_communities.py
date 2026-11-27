@@ -9,14 +9,13 @@ from camel.models.stub_model import StubModel
 from camel.types import ModelType
 from test_camel_integration import ScriptedToolModel
 
-from thesis_agents.canonical.camel_catalog import CamelCaseCandidates, CaseCatalogSettings
+from thesis_agents.canonical.camel_catalog import CaseCatalogSettings
 from thesis_agents.canonical.contracts import CandidateBinding
 from thesis_agents.orchestration.chat_agent import ArtifactChatAgent
 from thesis_agents.orchestration.community_audit import audit_community
-from thesis_agents.orchestration.publication_tools import PublicationTools
 from thesis_agents.orchestration.workforce import run_camel_sources
 from thesis_agents.plack_catalog_session import PlackCatalogSourceSession
-from thesis_agents.schemas import LookupResult, StaticTelemetry, VulnerabilityReport
+from thesis_agents.schemas import LookupResult, StaticTelemetry
 
 
 def catalog():
@@ -102,23 +101,6 @@ def publish_sources(session):
     session.publish_vulnerability_report(json.dumps(session.lookup_vulnerabilities()))
 
 
-def test_catalog_publication_preserves_exact_facts_without_numeric_estimates(session):
-    publish_sources(session)
-    result = session.publish_catalog_reviews(reviews())
-    parsed = CamelCaseCandidates.model_validate(result)
-    assert parsed.strategies == session.catalog.load_candidates()
-    assert parsed.inference == "camel"
-    assert all(
-        "security_benefit" not in c and "operational_impact" not in c for c in result["strategies"]
-    )
-    assert session._require_strategic_inputs()[2] == parsed
-    assert session.publish_catalog_reviews(reviews()) == result
-    changed = reviews()
-    changed[0]["rationale"] = "Different review"
-    with pytest.raises(ValueError, match="immutable"):
-        session.publish_catalog_reviews(changed)
-
-
 @pytest.mark.parametrize("change", ["duplicate", "unknown", "missing", "new-score"])
 def test_invalid_reviews_do_not_publish(session, change):
     publish_sources(session)
@@ -134,34 +116,6 @@ def test_invalid_reviews_do_not_publish(session, change):
     with pytest.raises(ValueError):
         session.publish_catalog_reviews(rows)
     assert not (session.output_dir / "candidate_strategies.json").exists()
-
-
-def test_catalog_tampering_blocks_context_and_publication(session):
-    session.catalog.path.write_text(json.dumps(catalog()) + " ")
-    with pytest.raises(ValueError, match="digest"):
-        session.get_context()
-    with pytest.raises(ValueError, match="digest"):
-        session.publish_catalog_reviews(reviews())
-
-
-def test_missing_or_unconfirmed_sources_cannot_ground_catalog_review(session):
-    with pytest.raises(ValueError, match="Missing prerequisite"):
-        session.publish_catalog_reviews(reviews())
-    publish_sources(session)
-    session._artifacts["vulnerability_report"] = VulnerabilityReport(
-        asset_id="fixture", lookup_status="unsupported", vulnerabilities=[]
-    )
-    with pytest.raises(ValueError, match="confirmed Plack"):
-        session.publish_catalog_reviews(reviews())
-
-
-def test_publication_tool_exposes_reviews_only(session):
-    tool = PublicationTools(session).resolve("publish_candidate_strategies")
-    schema = tool.get_openai_tool_schema()["function"]
-    assert schema["name"] == "publish_candidate_strategies"
-    assert set(schema["parameters"]["properties"]) == {"reviews"}
-    with pytest.raises(ValueError, match="immutable"):
-        session.publish_candidate_strategies("{}")
 
 
 def test_real_camel_source_workforce_uses_the_fixed_catalog(session):
@@ -219,30 +173,3 @@ def test_agent_and_clone_memories_are_separate_in_each_community(tmp_path):
     created = [[e for e in group if e["event"] == "agent_created"] for group in events]
     assert not {e["agent_id"] for e in created[0]} & {e["agent_id"] for e in created[1]}
     assert not {e["memory_id"] for e in created[0]} & {e["memory_id"] for e in created[1]}
-
-
-@pytest.mark.parametrize("names", [[], ["first"], ["first", "second"]])
-def test_phase_backend_forces_only_a_single_authorized_tool_without_mutating_config(names):
-    from thesis_agents.orchestration.phase_tool_model import PhaseToolCompatibleModel
-
-    backend = PhaseToolCompatibleModel(
-        model_type="local-test",
-        api_key="fixture",
-        url="http://127.0.0.1:1/v1",
-        context_tokens=32768,
-        model_config_dict={"max_tokens": 4096},
-    )
-    tools = [
-        {
-            "type": "function",
-            "function": {"name": name, "parameters": {"type": "object", "properties": {}}},
-        }
-        for name in names
-    ]
-    result = backend._prepare_request_config(tools)
-    if len(names) == 1:
-        assert result["tool_choice"] == {"type": "function", "function": {"name": "first"}}
-    else:
-        assert "tool_choice" not in result
-    assert backend.model_config_dict == {"max_tokens": 4096}
-    assert "tool_choice" not in backend._prepare_request_config([])

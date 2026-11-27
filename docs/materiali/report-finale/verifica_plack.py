@@ -5,6 +5,8 @@ import json
 import statistics
 from pathlib import Path
 
+from fonti import source_label, source_path
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 RESULTS = ROOT / "evaluation/plack-comparison/results-20261124"
@@ -27,11 +29,11 @@ def verify():
         RESULTS / "manifest.json",
         RESULTS / "summary.json",
         RESULTS / "records.json",
-        ROOT / "output/plack-replications-20261124/run-verification/verification.json",
-        ROOT / "output/plack-replications-20261124/feedback-readback/verification.json",
-        ROOT / "output/plack-registry-20261122/reuse-verification.json",
-        ROOT / "output/plack-composition-20261123/assessment-r1/verification.json",
-        ROOT / "output/plack-otel-sbom-20261120/verification.json",
+        source_path("output/plack-replications-20261124/run-verification/verification.json"),
+        source_path("output/plack-replications-20261124/feedback-readback/verification.json"),
+        source_path("output/plack-registry-20261122/reuse-verification.json"),
+        source_path("output/plack-composition-20261123/assessment-r1/verification.json"),
+        source_path("output/plack-otel-sbom-20261120/verification.json"),
         ROOT / "thesis_agents/data/mitre-taxonomy-plack-v1.json",
     ]
     manifest = load(sources[0])
@@ -91,7 +93,7 @@ def verify():
             assert abs(value(displayed) - expected) <= 0.51 * 10 ** (-precision)
     figures = load(HERE / "dati-figure-plack.json")
     for relative, digest in figures["sources_sha256"].items():
-        assert sha(ROOT / relative) == digest
+        assert sha(source_path(relative)) == digest
     for i, cell in enumerate(figures["cell_order"]):
         own = [
             r
@@ -171,7 +173,7 @@ def verify():
         comparative_charts_verified=3,
         prof_requirements_mapped=3,
         registry_feedback_and_composition_verified=True,
-        sources_sha256={str(p.relative_to(ROOT)): sha(p) for p in sources},
+        sources_sha256={source_label(p): sha(p) for p in sources},
         measurements_performed=False,
         services_contacted=False,
         actions_executed=False,

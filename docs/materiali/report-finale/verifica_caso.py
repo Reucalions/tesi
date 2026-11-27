@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from fonti import source_path
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
@@ -37,7 +39,9 @@ def verify():
         if b["type"] == "table" and "semantic_table_id" in b
     }
     for relative, expected in data["sources_sha256"].items():
-        assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == expected, relative
+        assert hashlib.sha256((source_path(relative)).read_bytes()).hexdigest() == expected, (
+            relative
+        )
     assert len(data["dag_nodes"]) == 8
     assert all(node["status"] == "completed" for node in data["dag_nodes"].values())
     assert data["otel_observations"] == 5
@@ -122,7 +126,7 @@ def verify():
         "validation_profile": "validation/validation-profile.json",
         "native_strategic_recommendation": "recommendation/native_strategic_recommendation.json",
     }
-    run = ROOT / "output/case-improvements-20261106/runs/C1-r2"
+    run = source_path("output/case-improvements-20261106/runs/C1-r2")
     for name, relative in locations.items():
         assert (
             "sha256:" + hashlib.sha256((run / relative).read_bytes()).hexdigest()

@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "sealed_artifacts_verified": {
+    "output/mitre-knowledge-r1": 45,
+    "output/plack-mitre-smoke-r1": 144
+  },
+  "complete_stix_objects": 31975,
+  "rdf_triples": 47397,
+  "published_mapping_rows": 16249,
+  "tool_names": [
+    "taxonomy_defenses",
+    "taxonomy_read",
+    "taxonomy_relations",
+    "taxonomy_search",
+    "taxonomy_status"
+  ],
+  "authorized_roles": [
+    "CountermeasureAgent",
+    "SemanticPreparationAgent",
+    "StrategicAgent",
+    "VulnerabilityAgent"
+  ],
+  "source_inputs": 8,
+  "mitre_tables_verified": 3,
+  "snapshot_id": "sha256:2237a538b9ef4dd5caffe0f7b5bdf341e5ad860b0d7d7c9505e7f06a2f67e4ec",
+  "offline_rebuild_verified": true,
+  "integration_probe_calls": 16,
+  "plack_compatibility_calls": 17,
+  "plack_mapping_rows": 23,
+  "plack_defense_labels": 9,
+  "plack_reference_outcomes_preserved": true,
+  "full_new_camel_workflow_evaluated": false,
+  "services_contacted": false,
+  "new_experiments_performed": false,
+  "sources_sha256": {
+    "output/mitre-knowledge-r1/artifact-manifest.json": "0f2dc3ac3bc7e7ced67f67caf5dc3706ccd15736e2952d1a84884300c6cc9bda",
+    "output/plack-mitre-smoke-r1/artifact-manifest.json": "8c5f40d6cc68afc19b22a3a3d83cd8dfe7809243ecd2f2630ce0b3888ae98caa",
+    "output/mitre-knowledge-r1/verification.json": "3b7ae357286a6fbd060a94c2d2794b06372cceb01b331cecfddc0c322d412a62",
+    "output/mitre-knowledge-r1/complete-verification.json": "25c0383e0353739d801f4194a1f685bac548bc505c4fde2b76af37cf188aa8c8",
+    "output/mitre-knowledge-r1/snapshot-manifest.json": "96f93a6faced12ecc4ae8cbb05ae6da4b92f123e053aa38204adf5c7e1109de4",
+    "output/mitre-knowledge-r1/rebuild-verification.json": "039b70fc5011ca54175d3c1f0a2c7a1d2b554fbcaeb5a3533f1106ad284d5d25",
+    "output/mitre-knowledge-r1/complete-stdio/verification.json": "454e908c3191a17efe11d3839f94ca7d3e07561ef90d8cb0c5155af52e101e96",
+    "output/plack-mitre-smoke-r1/verification.json": "1c8f7b29af24c53515634dd1a25ea6cd39ecb87b0c384af6f265cfe6b7f138e7",
+    "output/plack-mitre-smoke-r1/probe/knowledge.json": "6a37c259cdc30c5a25b4b510c207765dbc8255f5d26c037d982263d730b90f62",
+    "output/plack-mitre-smoke-r1/probe/knowledge-mcp-events.json": "6cb83f0f08fca8b31157a5f80123c559de3031644c24c28cf359613eefa78c9e",
+    "thesis_agents/data/mitre-datasets-v1.lock.json": "e70f7bd33b70dade910f14f9a5002a80b6b3aea288c4c19cb6cf494c5524867e",
+    "config/mitre-knowledge.stdio.json": "bdbfcd148c64252cb8e1411d2158330992565750fb6ca4918e96b513b251bb0a",
+    "thesis_agents/knowledge/server.py": "072ea30331db7491438636233d09f5f5afcaddbde23297840beb7be403c2c173",
+    "thesis_agents/knowledge/agent_tools.py": "5da3ced0ea99bd3e5e011043e742192dbc046cb2633197f4614b3c1ac5f9f22a"
+  }
+}

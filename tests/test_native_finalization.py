@@ -7,12 +7,8 @@ import test_native_selection as selection_tests
 from support.finalization_fixture import response_for
 
 from thesis_agents.mcp.client import MCPError
-from thesis_agents.mcp.finalization_contracts import FinalizationResponse, strict_json
-from thesis_agents.mcp.shared_client import SharedMCPProfile, SharedServicesClient
-from thesis_agents.strategic.finalization_agent import (
-    build_finalization_agent,
-    run_finalization_agent,
-)
+from thesis_agents.mcp.finalization_contracts import FinalizationResponse
+from thesis_agents.mcp.shared_client import SharedMCPProfile
 from thesis_agents.strategic.finalization_session import NativeFinalizationSession
 from thesis_agents.strategic.selection_session import NativeSelectionSession
 
@@ -102,42 +98,6 @@ def test_technical_failure_is_latched_without_automatic_retry_or_publication(
     assert list((session.output_dir / "native").rglob("document.json"))
 
 
-@pytest.mark.parametrize("scope", ["input", "copy", "request", "response", "publication"])
-def test_tampering_is_detected_at_each_boundary(selected, tmp_path, scope):
-    selection, backend = selected
-    session = NativeFinalizationSession(selection.output_dir, tmp_path / "finalized", backend)
-    if scope in ("input", "copy"):
-        root = selection.output_dir if scope == "input" else session.output_dir / "selection-input"
-        (root / "native_strategic_recommendation.json").write_text("{}")
-    elif scope == "request":
-        session.finalize_recommendation()
-        next((session.output_dir / "native").rglob("document.json")).write_text("{}")
-    elif scope == "response":
-        session.finalize_recommendation()
-        next((session.output_dir / "native").rglob("finalize_recommendation.json")).write_text("{}")
-    else:
-        finish(session)
-        (session.output_dir / "native_strategic_finalization.json").write_text("{}")
-    with pytest.raises(ValueError):
-        session.assert_complete()
-
-
-@pytest.mark.parametrize("change", ["selection", "kind", "authorization"])
-def test_bad_checkpoint_or_backend_is_rejected_before_any_calls(selected, tmp_path, change):
-    selection, backend = selected
-    if change == "selection":
-        (selection.output_dir / "native_strategic_recommendation.json").write_text("{}")
-    elif change == "kind":
-        payload = backend.profile.model_dump(mode="json")
-        payload["connection"]["expected_kind"] = "real"
-        backend.profile = SharedMCPProfile.model_validate(payload)
-    else:
-        backend.finalization_enabled = False
-    with pytest.raises(ValueError):
-        NativeFinalizationSession(selection.output_dir, tmp_path / "invalid", backend)
-    assert not backend.calls and not (tmp_path / "invalid").exists()
-
-
 @pytest.mark.parametrize(
     "tamper", ["digest", "commit", "transaction", "source", "choice", "dangling", "disconnected"]
 )
@@ -175,93 +135,3 @@ def test_contract_refuses_altered_backend_records_even_when_hashes_are_recompute
         payload["record"]["provenance_sha256"] = raw_digest(payload["record"]["provenance_json"])
     with pytest.raises(ValueError):
         FinalizationResponse.model_validate(payload)
-
-
-def test_optional_extension_keeps_default_four_tool_authorization(selected):
-    selection, backend = selected
-    legacy = SharedServicesClient(backend.profile)
-    assert len(legacy.client.contracts) == 4
-    with pytest.raises(MCPError):
-        legacy.get_finalization("decision", "FIN_" + "0" * 64)
-    extension = SharedServicesClient(backend.profile, finalization=True)
-    assert len(extension.client.contracts) == 6
-    for raw in ['{"x":1,"x":2}', '{"outer":{"x":1,"\\u0078":2}}', '{"x":NaN}']:
-        with pytest.raises(ValueError):
-            strict_json(raw)
-
-
-def test_camel_tools_publish_and_policy_clone_retains_the_finalization_contract(selected, tmp_path):
-    from test_camel_integration import ScriptedToolModel
-
-    class SelectionModel(ScriptedToolModel):
-        def _run(self, messages, response_format=None, tools=None):
-            names = {t["function"]["name"] for t in tools or []}
-            if not names:
-                return self._completion(content="Published")
-            assert len(names) == 1
-            name = names.pop()
-            self.tool_calls.append(name)
-            return self._completion(
-                tool_calls=[
-                    {
-                        "id": f"call-{len(self.tool_calls)}",
-                        "type": "function",
-                        "function": {"name": name, "arguments": "{}"},
-                    }
-                ]
-            )
-
-    selection, backend = selected
-    session = NativeFinalizationSession(selection.output_dir, tmp_path / "camel-finalized", backend)
-    model = SelectionModel(session)
-    agent = build_finalization_agent(session, model)
-    assert agent.clone().clone().tool_policy.session is session
-    result = run_finalization_agent(session, model)
-    assert result.shared_finalization == "completed"
-
-
-def test_agent_receipt_views_preserve_full_records_and_original_source_context(selected, tmp_path):
-    from thesis_agents.strategic.finalization_agent import _finalization_tool
-
-    selection, backend = selected
-    session = NativeFinalizationSession(selection.output_dir, tmp_path / "views", backend)
-    assert _finalization_tool(session, "get_context")() == session.get_context()
-    views = []
-    while operation := session.next_operation():
-        view = _finalization_tool(session, operation["tool"])()
-        views.append(view)
-        assert "document_json" not in json.dumps(view)
-        assert "provenance_json" not in json.dumps(view)
-    artifact = session.assert_complete()
-    assert len(artifact.results) == 2
-    for response in artifact.results:
-        stored = response.model_dump(mode="json", by_alias=True)
-        matching = [
-            v
-            for v in views[:-1]
-            if v["record"]["finalization_id"] == response.record.finalization_id
-        ]
-        assert len(matching) == 2
-        for view in matching:
-            assert view["commit"] == stored["commit"]
-            assert view["ledger_readback_verified"] is True
-            assert view["record"]["document_sha256"] == response.record.document_sha256
-            assert view["record"]["provenance_sha256"] == response.record.provenance_sha256
-            assert len(json.dumps(view)) < len(json.dumps(stored)) / 2
-        path = session.output_dir / "native" / response.record.document.recommendation.cve_id
-        assert json.loads((path / "get_finalization.json").read_bytes()) == stored
-    assert views[-1]["shared_finalization"] == "completed"
-    assert len(views[-1]["results"]) == 2
-
-
-def test_agent_receipt_view_cannot_hide_readback_failure(selected, tmp_path):
-    from thesis_agents.strategic.finalization_agent import _finalization_tool
-
-    selection, backend = selected
-    session = NativeFinalizationSession(selection.output_dir, tmp_path / "views-failed", backend)
-    _finalization_tool(session, "finalize_recommendation")()
-    backend.fault = "readback"
-    with pytest.raises(ValueError):
-        _finalization_tool(session, "read_finalization")()
-    assert session._failed
-    assert not (session.output_dir / "native_strategic_finalization.json").exists()

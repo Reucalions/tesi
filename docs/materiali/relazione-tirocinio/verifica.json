@@ -1,26 +1,75 @@
 {
-  "pdf_pages": 2,
-  "maximum_pages": 3,
-  "body_words": 818,
+  "pdf_pages": 4,
+  "maximum_pages": 4,
   "font": "PT Sans",
+  "body_font_size": 12,
+  "separate_cover": true,
+  "cover_pages": 1,
+  "body_pages": 3,
+  "maximum_body_pages": 3,
+  "university_logo": "docs/materiali/assets/logo-poliba.png",
+  "university_logo_sha256": "84f7cb82dea3cce5497fac2c3e4744e65b9d431fe586150ee671c90febe24237",
+  "body_words": 1088,
+  "architecture_figures": 1,
+  "result_tables": 1,
+  "page_layout": [
+    {
+      "page": 1,
+      "text_bottom_pt": 646.4,
+      "body_words": 49
+    },
+    {
+      "page": 2,
+      "text_bottom_pt": 735.31,
+      "body_words": 472
+    },
+    {
+      "page": 3,
+      "text_bottom_pt": 731.44,
+      "body_words": 396
+    },
+    {
+      "page": 4,
+      "text_bottom_pt": 752.31,
+      "body_words": 417
+    }
+  ],
   "pdf_fonts_embedded": [
     "AAAAAA+PTSans-Bold",
     "AAAAAA+PTSans-Regular"
   ],
   "docx_embedded_font_files": 4,
-  "pdf_and_docx_body_match_source": true,
+  "pdf_and_docx_content_match_source": true,
+  "all_sections_on_assigned_pdf_pages": true,
   "pdf_text_within_page": true,
-  "protected_existing_files_unchanged": 38,
+  "protected_existing_files_unchanged": 51,
   "native_word_pagination_verified": false,
-  "sources": [
-    "docs/archivio/relazione-mockup.md",
-    "docs/fonti-e-scelte.md",
-    "docs/tecnica/demo-scenarios.md"
+  "docx_explicit_page_breaks": 3,
+  "scope": "Tirocinio interno concluso con la realizzazione e la verifica del mockup; servizi esterni simulati.",
+  "experimental_evidence": {
+    "source": "output/demo-matrix-20260916T074247Z-80665fa1/summary.json",
+    "sha256": "055ff0d10c05cf29699ab6d5532db0fdcda468ad094cf8bc9ad472359f00cd48",
+    "verified_runs": 8,
+    "scenarios": 4,
+    "repetitions_per_scenario": 2,
+    "reported_agent_outcomes_match": true
+  },
+  "implementation_sources": [
+    "thesis_agents/fixtures.py",
+    "thesis_agents/orchestration/artifacts.py",
+    "thesis_agents/orchestration/workforce.py",
+    "thesis_agents/tools/vulnerability_mock.py",
+    "thesis_agents/tools/ranking_mock.py",
+    "thesis_agents/tools/semantic_mock.py",
+    "thesis_agents/tools/provenance_mock.py"
   ],
   "files_sha256": {
-    "RelazioneFineTirocinio_AlessandroCosta.pdf": "b3fb75017c74426770a8f7fb618171c58e90ae9db1e00cac2fd83104dff012e3",
-    "RelazioneFineTirocinio_AlessandroCosta.docx": "6de58a18782c60921648ab49ab37623488239d44830f5879b531c316776d0783",
-    "contenuto.json": "0787a73ea0858e3639ee6fa2fcc34d9cadc9ac35d87965347ae7fd4af48dc36a",
-    "relazione.md": "545a8eb14cd7d1cf299aeb2bd46f12fde4bd2fe960b400bc1398f1fc569d558b"
+    "RelazioneFineTirocinio_AlessandroCosta.pdf": "934fb9855165742a8bb92cd6dea1ee4705baccb8c381206c0fb749508e96089c",
+    "RelazioneFineTirocinio_AlessandroCosta.docx": "50f6cd2b8fe8278f1ba3b51a585de9fe74c4432b5db08d521edc8d1034b8fc81",
+    "contenuto.json": "cf1492d06c03d08e70eb41cc90eada0cbeddf23f0cdb603133b6eeca7b75116c",
+    "genera_relazione.py": "1c384ca078695426cb96f2e510cf01f5e347e07c3c957ce057c991ddaf509e0e",
+    "requirements.txt": "53db1c606f9f9e09200da3816b92240e708b3acfca5b9276fc7431501607abd5",
+    "architettura-tirocinio.pdf": "05ebddfe5a8d830ff5fae8252a6ab46d80a8642fe795bf7c2be3e7ceb6145a78",
+    "architettura-tirocinio.png": "a7ce5d99797afb8d92459fb4f71d8691051803d8f4c96474552795817bcf98f7"
   }
 }

@@ -8,6 +8,7 @@ from thesis_agents.backends import BackendSettings, LocalBackend
 from thesis_agents.canonical.camel_catalog import CaseCatalogSettings
 from thesis_agents.canonical.contracts import Assessments, CandidateBinding, PreparationRequest
 from thesis_agents.canonical.preparation import PreparationSettings
+from thesis_agents.knowledge.client import KnowledgeProfile
 from thesis_agents.mcp.operational_contracts import (
     POLICY_DIGEST,
     POLICY_ID,
@@ -92,6 +93,7 @@ class ValidationScope(ProfileModel):
 class RealExecutionProfile(ProfileModel):
     contract: Literal["real-execution-v1"] = "real-execution-v1"
     sources: RealSources
+    knowledge: KnowledgeProfile | None = Field(default=None, exclude_if=lambda value: value is None)
     candidate_catalog: CaseCatalogSettings | None = Field(
         default=None, exclude_if=lambda value: value is None
     )

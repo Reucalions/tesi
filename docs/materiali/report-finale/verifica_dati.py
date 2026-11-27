@@ -6,6 +6,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from fonti import source_label, source_path
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 
@@ -32,7 +34,7 @@ def verify():
         if b["type"] == "table" and "metric_table_id" in b
     }
     results = load(ROOT / "evaluation/final-results-v1/results.json")
-    mockpath = ROOT / "output/demo-matrix-20260916T074247Z-80665fa1/summary.json"
+    mockpath = source_path("output/demo-matrix-20260916T074247Z-80665fa1/summary.json")
     mock = load(mockpath)
     for idx, scenario in enumerate(
         [
@@ -131,7 +133,7 @@ def verify():
         "stable_metric_table_ids": [4, 11, 12, 13, 14, 16, 17, 18, 19, 20],
         "scope": "Formatting and consistency checks; no new experiments or rescoring.",
         "sources_sha256": {
-            str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources
+            source_label(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources
         },
     }
     (HERE / "fonti-dati.json").write_text(json.dumps(mapping, indent=2, ensure_ascii=False) + "\n")

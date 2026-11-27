@@ -1,0 +1,79 @@
+{
+  "contract": "mitre-datasets-v1",
+  "index_schema": 1,
+  "attack_commit": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+  "sources": [
+    {
+      "file": "attack-index.json",
+      "format": "attack-index",
+      "domain": "all",
+      "release": "20.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/index.json",
+      "sha256": "cac2458fdcf9368aec5354f4c942f7b078cd83e10f1d372bae40a96b7e4f2527",
+      "size_bytes": 33842
+    },
+    {
+      "file": "attack-LICENSE.txt",
+      "format": "license",
+      "domain": "all",
+      "release": "20.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/LICENSE.txt",
+      "sha256": "738144f7fb054722a4ef9d3367c51710341dc12fc574c6ac3a41daaaecd8bf5e",
+      "size_bytes": 1354
+    },
+    {
+      "file": "attack-enterprise.json",
+      "format": "stix",
+      "domain": "enterprise",
+      "release": "20.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/enterprise-attack/enterprise-attack-20.1.json",
+      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+      "size_bytes": 55277605
+    },
+    {
+      "file": "attack-mobile.json",
+      "format": "stix",
+      "domain": "mobile",
+      "release": "20.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/mobile-attack/mobile-attack-20.1.json",
+      "sha256": "632e2ec40848394f9873a7a3485fc32f92b861a4e7271f7e88e0cb02f11bb6af",
+      "size_bytes": 6144331
+    },
+    {
+      "file": "attack-ics.json",
+      "format": "stix",
+      "domain": "ics",
+      "release": "20.1",
+      "url": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/a8db2f52eb933c9c99060c123e088b3326d3a607/ics-attack/ics-attack-20.1.json",
+      "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+      "size_bytes": 5291092
+    },
+    {
+      "file": "d3fend.ttl",
+      "format": "turtle",
+      "domain": "d3fend",
+      "release": "1.6.0",
+      "url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl",
+      "sha256": "4909a5bb66b75d2c359624398848936fb56a6b246bcd5cfcd277977a1277753a",
+      "size_bytes": 3862115
+    },
+    {
+      "file": "d3fend-full-mappings.json",
+      "format": "sparql-json",
+      "domain": "d3fend",
+      "release": "1.6.0",
+      "url": "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend-full-mappings.json",
+      "sha256": "098e48e2c6de532ac37be6ecdd532da6bb78e85906927c2bcc78b53c45cfe04f",
+      "size_bytes": 60304720
+    },
+    {
+      "file": "d3fend-terms.html",
+      "format": "license",
+      "domain": "d3fend",
+      "release": "1.6.0",
+      "url": "https://d3fend.mitre.org/tou/",
+      "sha256": "f98cbc7ef2dde495590749ff1c7cc94a4f9bf89eebb6f0a53c86e7f463814dcc",
+      "size_bytes": 96126
+    }
+  ]
+}

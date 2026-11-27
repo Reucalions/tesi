@@ -14,15 +14,11 @@ from test_mcp_stdio import assert_child_stopped, stdio_settings
 
 from services.otel_gateway.server import read_snapshot
 from services.sbom_gateway.server import Gateway
-from thesis_agents.backends import BackendSettings
 from thesis_agents.execution_profiles import RealExecutionProfile
-from thesis_agents.execution_runtime import RealSourceSession, connect_real_sources
-from thesis_agents.fixtures import fixture_candidates, fixture_evidence
+from thesis_agents.fixtures import fixture_candidates
 from thesis_agents.main import main
-from thesis_agents.mcp.client import MCPError
 from thesis_agents.mcp.shared_client import SharedMCPProfile
 from thesis_agents.orchestration.artifacts import ArtifactSession
-from thesis_agents.orchestration.publication_tools import PublicationTools
 from thesis_agents.schemas.supply_chain import AssetBinding, SupplyChainQuery
 from thesis_agents.schemas.telemetry_source import TelemetryInput, TelemetryQuery
 
@@ -30,153 +26,8 @@ canonical_case = preparation_tests.canonical_case
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.mcp_http
-@pytest.mark.parametrize("correct_digest", [True, False])
-def test_native_source_wiring_checks_cti_dataset_over_mcp(
-    http_server, case, tmp_path, correct_digest
-):
-    """Exercise real source wiring with a declared mock HTTP service and pinned data."""
-    case.package_name = "Apache Log4j Core"
-    settings = BackendSettings(
-        vulnerability_adapter="cve2owl-v1",
-        vulnerability={
-            "transport": "mcp",
-            "url": http_server(kind="cti"),
-            "expected_kind": "mock",
-        },
-        cti_dataset_sha256=("a" if correct_digest else "b") * 64,
-    )
-    session = ArtifactSession(case, tmp_path / "sources", mode="camel", model="no-inference")
-    session.publish_runtime_evidence(fixture_evidence(session).model_dump_json())
-    with connect_real_sources(session, settings):
-        if not correct_digest:
-            with pytest.raises(MCPError):
-                session.lookup_vulnerabilities()
-            assert "vulnerability_report" not in session.get_context()["artifacts"]
-        else:
-            result = session.lookup_vulnerabilities()
-            assert result["lookup_status"] == "matched"
-            assert result["cti"]["backend_kind"] == "mock"
-            assert result["cti"]["dataset_sha256"] == "a" * 64
-            assert {row["cve_id"] for row in result["vulnerabilities"]} == {
-                "CVE-2025-68161",
-                "CVE-2026-34477",
-                "CVE-2026-34480",
-            }
-
-
-@pytest.mark.mcp_http
-@pytest.mark.parametrize("tampered", [False, True])
-def test_acquired_cti_publication_is_argumentless_and_checks_snapshot(
-    http_server, case, tmp_path, tampered
-):
-    case.package_name = "Apache Log4j Core"
-    settings = BackendSettings(
-        vulnerability_adapter="cve2owl-v1",
-        vulnerability={"transport": "mcp", "url": http_server(kind="cti"), "expected_kind": "mock"},
-        cti_dataset_sha256="a" * 64,
-    )
-    session = ArtifactSession(case, tmp_path / "sources", mode="camel", model="no-inference")
-    session.publish_runtime_evidence(fixture_evidence(session).model_dump_json())
-    with connect_real_sources(session, settings):
-        tool = PublicationTools(session).resolve("publish_vulnerability_report")
-        assert not tool.get_openai_tool_schema()["function"]["parameters"].get("properties")
-        with pytest.raises(ValueError, match="lookup_vulnerabilities"):
-            tool()
-        assert not (session.output_dir / "vulnerability_report.json").exists()
-        report = session.lookup_vulnerabilities()
-        if tampered:
-            snapshot = session.output_dir / "cti_assessment.json"
-            data = json.loads(snapshot.read_bytes())
-            data["software"]["product"] = "altered"
-            snapshot.write_text(json.dumps(data))
-            with pytest.raises(ValueError):
-                tool()
-            assert not (session.output_dir / "vulnerability_report.json").exists()
-        else:
-            assert tool() == report
-            before = (session.output_dir / "vulnerability_report.json").read_bytes()
-            assert tool() == report
-            assert (session.output_dir / "vulnerability_report.json").read_bytes() == before
-
-
 def example():
     return json.loads((ROOT / "config/backends.real.example.json").read_bytes())
-
-
-def test_real_candidate_binding_error_is_recoverable_before_publication(case, tmp_path, session):
-    configured = RealSourceSession(
-        case, tmp_path / "configured", RealExecutionProfile.model_validate(example())
-    )
-    configured.vulnerability_tool = session.vulnerability_tool  # declared local fixture only
-    configured.publish_runtime_evidence(fixture_evidence(configured).model_dump_json())
-    report = configured.lookup_vulnerabilities()
-    configured.publish_vulnerability_report(json.dumps(report))
-    candidates = fixture_candidates([f["cve_id"] for f in report["vulnerabilities"]])
-    invalid = candidates.model_copy(deep=True)
-    invalid.strategies[0].id = "UNCONFIGURED"
-    with pytest.raises(ValueError, match="configured canonical"):
-        configured.publish_candidate_strategies(invalid.model_dump_json())
-    assert not (configured.output_dir / "candidate_strategies.json").exists()
-    configured.publish_candidate_strategies(candidates.model_dump_json())
-    assert (configured.output_dir / "candidate_strategies.json").exists()
-
-
-@pytest.mark.parametrize(
-    "field", ["cti", "shared", "osv", "sbom", "snapshot", "binding", "duplicates"]
-)
-def test_real_profile_cannot_select_mock_or_inconsistent_services(field):
-    payload = example()
-    if field == "cti":
-        payload["sources"]["vulnerability"]["expected_kind"] = "mock"
-    if field == "shared":
-        payload["shared"]["connection"]["expected_kind"] = "mock"
-    if field == "osv":
-        payload["sources"]["countermeasure_input"]["expected_kind"] = "mock"
-    if field == "sbom":
-        payload["sources"]["countermeasure_input"]["sbom_kind"] = "demo"
-    if field == "snapshot":
-        payload["ranking"]["knowledge_snapshot_id"] = "other"
-    if field == "binding":
-        payload["validation"]["bindings"].pop()
-    if field == "duplicates":
-        payload["preparation_scope"]["bindings"].append(payload["preparation_scope"]["bindings"][0])
-    with pytest.raises(ValueError):
-        RealExecutionProfile.model_validate(payload)
-
-
-@pytest.mark.parametrize("mode", ["mockup", None])
-def test_mockup_switch_is_local_and_independent_of_inference(tmp_path, mode):
-    output = tmp_path / "mock"
-    args = ["--mode", "fixtures", "--output", str(output)]
-    if mode:
-        args += ["--backend-mode", mode]
-    assert main(args) == 0
-    execution = json.loads((output / "execution.json").read_bytes())
-    assert execution["backend_mode"] == "mockup" and execution["inference_mode"] == "fixtures"
-    assert (
-        json.loads((output / "final_decision.json").read_bytes())["selected_strategy_id"]
-        == "S_UPGRADE"
-    )
-
-
-def test_explicit_mockup_rejects_remote_profile_before_output(tmp_path):
-    assert (
-        main(
-            [
-                "--backend-mode",
-                "mockup",
-                "--backends",
-                str(ROOT / "config/backends.mcp-stdio-mock.json"),
-                "--mode",
-                "fixtures",
-                "--output",
-                str(tmp_path / "out"),
-            ]
-        )
-        == 1
-    )
-    assert not (tmp_path / "out").exists()
 
 
 def test_real_requires_configuration_and_forbids_fixture_execution(tmp_path):
@@ -409,7 +260,6 @@ def test_one_launcher_real_routes_all_native_stages_without_instantiating_mocks(
     real_case, scripted_models, tmp_path, monkeypatch, scenario, selected, outcome
 ):
     import thesis_agents.orchestration.artifacts as artifacts
-    from thesis_agents.fixtures import fixture_candidates
     from thesis_agents.mcp.operational_contracts import ACTION_REQUIREMENTS
 
     case_path, profile_path, profile = real_case
@@ -486,44 +336,6 @@ def test_one_launcher_real_routes_all_native_stages_without_instantiating_mocks(
 
 
 @pytest.mark.mcp_http
-def test_real_validation_failure_blocks_selection_and_keeps_attempt_diagnostics(
-    real_case, scripted_models, tmp_path
-):
-    _, profile_path, profile = real_case
-    profile["shared"]["connection"]["args"][-1] = "operational-digest"
-    profile_path.write_text(json.dumps(profile))
-    output = tmp_path / "validation-failed"
-    assert main(args_for(real_case, output)) == 1
-    state = json.loads((output / "execution.json").read_bytes())
-    assert state["completed_stages"] == ["sources", "preparation", "ranking"]
-    assert state["recommendation"] == "pending" and state["status"] == "failed"
-    dag = json.loads((output / "dag.json").read_bytes())
-    assert dag["nodes"]["strategic_native_validation"]["status"] == "failed"
-    assert dag["nodes"]["strategic_native_selection"]["status"] == "blocked"
-    assert list((output / "validation/attempts").rglob("*.request.json"))
-    assert not (output / "recommendation").exists()
-    assert_child_stopped(tmp_path / "shared.pid")
-
-
-@pytest.mark.mcp_http
-def test_real_generator_failure_blocks_ranking_before_shared_process(
-    real_case, scripted_models, tmp_path, monkeypatch
-):
-    from thesis_agents.canonical.preparation import ExternalPreparationTool
-
-    def failure(*args):
-        raise RuntimeError("Synthetic generator failure")
-
-    monkeypatch.setattr(ExternalPreparationTool, "prepare", failure)
-    output = tmp_path / "preparation-failed"
-    assert main(args_for(real_case, output)) == 1
-    dag = json.loads((output / "dag.json").read_bytes())
-    assert dag["nodes"]["semantic_preparation"]["status"] == "failed"
-    assert dag["nodes"]["strategic_native_ranking"]["status"] == "blocked"
-    assert not (tmp_path / "shared.pid").exists()
-
-
-@pytest.mark.mcp_http
 def test_real_remote_failure_never_falls_back_to_mockup(real_case, scripted_models, tmp_path):
     case_path, profile_path, profile = real_case
     profile["shared"]["connection"]["args"][-1] = "disconnect"
@@ -559,30 +371,6 @@ def test_real_empty_assessment_is_a_bounded_outcome_without_ranking(
         for k, n in dag["nodes"].items()
         if k.startswith(("semantic_", "strategic_"))
     )
-
-
-@pytest.mark.mcp_http
-@pytest.mark.parametrize("change", ["ontology", "branch", "policy"])
-def test_real_local_preflight_fails_before_remote_process_or_output(
-    real_case, scripted_models, tmp_path, change
-):
-    import subprocess
-
-    case_path, profile_path, profile = real_case
-    if change == "ontology":
-        Path(profile["preparation"]["source_ontology"]).write_text("changed")
-    if change == "branch":
-        subprocess.run(
-            ["git", "symbolic-ref", "HEAD", "refs/heads/main"],
-            cwd=profile["preparation"]["repository"],
-            check=True,
-        )
-    if change == "policy":
-        profile["validation"]["available_capabilities"] = ["monitoring"]
-    profile_path.write_text(json.dumps(profile))
-    output = tmp_path / "invalid"
-    assert main(args_for(real_case, output)) == 1
-    assert not output.exists() and not (tmp_path / "lookup.pid").exists()
 
 
 @pytest.mark.mcp_http

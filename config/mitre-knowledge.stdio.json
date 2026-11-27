@@ -1,0 +1,12 @@
+{
+  "contract": "mitre-knowledge-profile-v1",
+  "connection": {
+    "transport": "mcp-stdio",
+    "command": ".venv/bin/python",
+    "args": ["-m", "thesis_agents.knowledge.server", "--snapshot", "datasets/mitre-v1"],
+    "expected_kind": "real",
+    "timeout_seconds": 120
+  },
+  "snapshot_id": "sha256:2237a538b9ef4dd5caffe0f7b5bdf341e5ad860b0d7d7c9505e7f06a2f67e4ec",
+  "max_calls_per_agent": 6
+}

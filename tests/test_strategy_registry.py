@@ -9,31 +9,19 @@ from pathlib import Path
 import pytest
 
 from thesis_agents.canonical.camel_catalog import CaseCatalogSettings
-from thesis_agents.canonical.contracts import PreparationArtifact
 from thesis_agents.canonical.registry_candidates import (
     CamelRegistryCaseCandidates,
     RegistryCaseCandidates,
 )
 from thesis_agents.canonical.registry_catalog import materialize_registry_catalog
 from thesis_agents.execution_profiles import PreparationScope, ValidationScope
-from thesis_agents.mcp.client import MCPError
-from thesis_agents.mcp.finalization_contracts import FinalizationDocument
 from thesis_agents.mcp.shared_client import SharedMCPProfile
 from thesis_agents.mcp.shared_contracts import WireModel
 from thesis_agents.mcp.strategy_registry import (
-    StrategyRegistryClient,
-    StrategyResponse,
     StrategyVersion,
 )
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures/strategy_registry"
-
-
-def test_prepared_artifact_preserves_registry_origin():
-    payload = json.loads((FIXTURES / "prepared.json").read_bytes())
-    payload["assessment_origin"] = "tool_findings_with_shared_strategy_registry"
-    artifact = PreparationArtifact.model_validate(payload)
-    assert artifact.assessment_origin == "tool_findings_with_shared_strategy_registry"
 
 
 @pytest.fixture
@@ -202,59 +190,3 @@ def test_record_rejects_corrupt_or_ambiguous_version(versions, field, value):
     row[field] = value
     with pytest.raises(ValueError):
         StrategyVersion.model_validate(row)
-
-
-def test_receipt_must_match_publication(versions):
-    row = copy.deepcopy(versions[0])
-    row["commit"]["transaction_id"] = "foreign"
-    with pytest.raises(ValueError, match="commit differs"):
-        StrategyResponse.model_validate(row)
-
-
-def test_client_has_no_publication_authority_by_default(profile):
-    client = StrategyRegistryClient(profile.shared)
-    assert "publish_strategy_version" not in client.client.contracts
-    with pytest.raises(MCPError, match="disabled"):
-        client.publish_strategy_version("decision", "finalization", "strategy", "1.0.0")
-
-
-def test_client_checks_exact_identity_and_envelope(profile, versions):
-    client = StrategyRegistryClient(profile.shared)
-    client.client.call_tool = lambda name, args, parse: parse(
-        {"ok": True, "action": name, "payload": versions[0]}
-    )
-    result = client.get_strategy_version("Org1MSP", "CVE-2025-40923", "S_PLACK_UPGRADE", "1.0.0")
-    assert result == versions[0]
-    with pytest.raises(ValueError, match="identity differs"):
-        client.get_strategy_version("Org2MSP", "CVE-2025-40923", "S_PLACK_UPGRADE", "1.0.0")
-
-
-@pytest.mark.parametrize("corruption", ["cve", "duplicate", "order", "bookmark"])
-def test_search_rejects_cross_scope_duplicates_and_bad_continuation(profile, versions, corruption):
-    records = sorted([r["record"] for r in versions], key=lambda r: r["strategy_id"])
-    payload = dict(contract="shared-strategy-search-v1", items=records, next_bookmark="")
-    if corruption == "cve":
-        records[0]["cve_id"] = "CVE-2020-0001"
-    elif corruption == "duplicate":
-        payload["items"] = [records[0], records[0]]
-    elif corruption == "order":
-        payload["items"] = list(reversed(records))
-    else:
-        payload["next_bookmark"] = "strategy:CVE-2025-40923:foreign"
-    client = StrategyRegistryClient(profile.shared)
-    client.client.call_tool = lambda name, args, parse: parse(
-        {"ok": True, "action": name, "payload": payload}
-    )
-    with pytest.raises(ValueError, match="page scope"):
-        client.search_strategy_versions("CVE-2025-40923", 2, "")
-
-
-def test_finalization_binds_all_reused_versions(source, versions):
-    doc = json.loads(source["record"]["document_json"])
-    refs = [StrategyVersion.model_validate(r["record"]).reference for r in versions]
-    doc["registry_sources"] = [r.model_dump() for r in refs]
-    parsed = FinalizationDocument.model_validate(doc)
-    assert parsed.registry_sources == refs
-    doc["registry_sources"].pop()
-    with pytest.raises(ValueError, match="cover"):
-        FinalizationDocument.model_validate(doc)

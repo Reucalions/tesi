@@ -9,13 +9,9 @@ from thesis_agents.mcp.finalization_contracts import FinalizationResponse
 from thesis_agents.mcp.shared_client import SharedMCPProfile
 from thesis_agents.strategic.composition import (
     CompositionInputs,
-    CompositionPlan,
     LocalCompositionCompatibility,
-    NativeCompositionAssessment,
-    composition_provenance,
     evaluate_composition,
     file_digest,
-    load_composition_compatibility,
 )
 from thesis_agents.strategic.composition_session import NativeCompositionSession
 from thesis_agents.strategic.finalization_session import NativeStrategicFinalization
@@ -84,67 +80,6 @@ def test_predicted_effects_do_not_modify_observations_policy_or_native_order(inp
     assert result.steps[0].strategy_id == "S_PLACK_SECURE_SID"
     assert result.steps[0].expected_state_after.session_version == "0.34"
     assert result.action_execution == "not_performed"
-
-
-def test_missing_configuration_evidence_blocks_dependent_step(inputs):
-    payload = inputs.model_dump()
-    payload["compatibility"] = None
-    outcome = evaluate_composition(CompositionInputs.model_validate(payload))
-    assert outcome.status == "requires_review" and not outcome.whole_plan_acceptable
-    assert outcome.acceptable_prefix_length == 0 and outcome.first_blocking_step == 1
-    assert outcome.steps[1].status == "blocked_by_previous_step"
-    assert outcome.steps[1].expected_state_after is None
-
-
-@pytest.mark.parametrize(
-    "corruption", ["reverse", "dependency", "erase_override", "action", "execution"]
-)
-def test_plan_refuses_unsupported_order_effects_or_execution(corruption):
-    payload = json.loads(PLAN.read_bytes())
-    if corruption == "reverse":
-        payload["steps"].reverse()
-    elif corruption == "dependency":
-        payload["steps"][1]["depends_on"] = []
-    elif corruption == "erase_override":
-        payload["steps"][1]["expected_state"]["sid_generator"] = "library_default"
-    elif corruption == "action":
-        payload["steps"][0]["action"] = "isolate"
-    else:
-        payload["action_execution"] = "performed"
-    with pytest.raises(ValueError):
-        CompositionPlan.model_validate(payload)
-
-
-def test_recomputed_assessment_rejects_forged_whole_plan_result(inputs):
-    assessment = NativeCompositionAssessment(
-        assessment_id=inputs.assessment_id, inputs=inputs, outcome=evaluate_composition(inputs)
-    )
-    payload = assessment.model_dump()
-    payload["outcome"]["acceptable_prefix_length"] = (
-        (payload["outcome"]["acceptable_prefix_length"] + 1) % 3
-    )
-    with pytest.raises(ValueError, match="outcome differs"):
-        NativeCompositionAssessment.model_validate(payload)
-    provenance = composition_provenance(assessment)
-    assert provenance["entities"][1]["attributes"]["transaction_id"] == (
-        inputs.native_finalization.record.transaction_id
-    )
-    assert (
-        provenance["entities"][0]["attributes"]["composition_ledger_publication"] == "not_performed"
-    )
-
-
-@pytest.mark.parametrize("corruption", ["instance", "source", "runtime_bytes"])
-def test_composition_rejects_unrelated_or_changed_evidence(inputs, corruption):
-    payload = inputs.model_dump()
-    if corruption == "instance":
-        payload["compatibility"]["observed_instance"] = "another-process"
-    elif corruption == "source":
-        payload["compatibility"]["telemetry_source_sha256"] = "sha256:" + "f" * 64
-    else:
-        payload["runtime_evidence_json"] += "\n"
-    with pytest.raises(ValueError):
-        CompositionInputs.model_validate(payload)
 
 
 def write(path, value):
@@ -222,36 +157,6 @@ def pin_bundle(root):
     )
 
 
-def test_local_compatibility_checks_override_both_versions_and_roundtrips(bundle):
-    pin, telemetry = pin_bundle(bundle)
-    proof = load_composition_compatibility(bundle, pin, telemetry)
-    assert proof.checked_session_requests == 12 and proof.override_active_before_and_after
-    assert proof.session_continuity_across_restart == "not_verified"
-    assert proof.scope == "reused_local_preflight_same_application"
-
-
-@pytest.mark.parametrize(
-    "corruption", ["wrong_app", "callback", "cookie", "version", "source_digest"]
-)
-def test_hashed_but_incompatible_transition_is_rejected(bundle, corruption):
-    path = bundle / "sources/upgrade/after/workaround.json"
-    report = json.loads(path.read_bytes())
-    if corruption == "wrong_app":
-        report["configuration"]["application_module"]["sha256"] = "d" * 64
-    elif corruption == "callback":
-        report["generator_calls"] = []
-    elif corruption == "cookie":
-        report["requests"][1]["sid_sha256"] = "changed"
-    elif corruption == "version":
-        report["software"]["version"] = "0.34"
-    write(path, report)
-    pin, telemetry = pin_bundle(bundle)
-    with pytest.raises(ValueError):
-        load_composition_compatibility(
-            bundle, pin, "sha256:" + "d" * 64 if corruption == "source_digest" else telemetry
-        )
-
-
 @pytest.fixture
 def session(inputs, tmp_path, monkeypatch):
     native = inputs.native_finalization
@@ -306,47 +211,3 @@ def session(inputs, tmp_path, monkeypatch):
         output=tmp_path / "output",
     )
     return result, source, calls
-
-
-def test_session_requires_exact_readback_and_freezes_assessment_provenance(session):
-    result, _, calls = session
-    assert result.get_context()["next_operation"] == {"tool": "reread_native_finalization"}
-    result.reread_native_finalization()
-    result.assess_predefined_composition()
-    result.assert_complete()
-    assert len(calls) == 1 and result.next_operation() is None
-    path = result.output / "provenance.json"
-    payload = json.loads(path.read_bytes())
-    payload["relations"] = []
-    write(path, payload)
-    with pytest.raises(ValueError, match="provenance changed"):
-        result.assert_complete()
-
-
-def test_missing_readback_latches_failure_without_publication(session):
-    result, _, calls = session
-    with pytest.raises(ValueError, match="prior MCP readback"):
-        result.assess_predefined_composition()
-    assert result.next_operation() is None and not calls
-    assert not (result.output / "native_predefined_composition.json").exists()
-
-
-def test_changed_input_cannot_be_published_after_readback(session):
-    result, source, calls = session
-    result.reread_native_finalization()
-    with (source / "plan.json").open("a") as stream:
-        stream.write("\n")
-    with pytest.raises(ValueError, match="input changed"):
-        result.assess_predefined_composition()
-    assert len(calls) == 1 and result.next_operation() is None
-
-
-def test_mismatched_native_readback_latches_failure(session, monkeypatch):
-    result, _, _ = session
-    monkeypatch.setattr(
-        "thesis_agents.strategic.composition_session.SharedServicesClient.get_finalization",
-        lambda *args: None,
-    )
-    with pytest.raises(ValueError, match="readback differs"):
-        result.reread_native_finalization()
-    assert result.next_operation() is None

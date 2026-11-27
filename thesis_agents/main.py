@@ -38,6 +38,11 @@ def main(argv: list[str] | None = None) -> int:
         "--backends", type=Path, help="Profilo JSON dei backend; default mock locali"
     )
     parser.add_argument(
+        "--knowledge-profile",
+        type=Path,
+        help="Profilo MCP informativo MITRE opzionale, indipendente dal caso CTI",
+    )
+    parser.add_argument(
         "--input", type=Path, help="JSON StaticTelemetry o TelemetryInput secondo il profilo"
     )
     parser.add_argument(
@@ -68,6 +73,14 @@ def main(argv: list[str] | None = None) -> int:
         # Legge solo .env nella directory corrente, senza cercare nei genitori.
         # override=False preserva eventuali variabili già impostate nella shell.
         load_dotenv(Path.cwd() / ".env", override=False)
+        from thesis_agents.knowledge.agent_tools import connect_knowledge
+        from thesis_agents.knowledge.client import KnowledgeProfile
+
+        knowledge = (
+            KnowledgeProfile.load(args.knowledge_profile) if args.knowledge_profile else None
+        )
+        if knowledge is not None and args.mode != "camel":
+            raise ValueError("MITRE knowledge tools require mode=camel; fixtures remains offline")
         if args.backend_mode == "real":
             from thesis_agents.execution_profiles import RealExecutionProfile
             from thesis_agents.execution_runtime import run_real
@@ -77,6 +90,10 @@ def main(argv: list[str] | None = None) -> int:
             if not args.backends or not args.input:
                 raise ValueError("backend-mode=real requires --backends and --input")
             profile = RealExecutionProfile.load(args.backends)
+            if knowledge is not None:
+                if profile.knowledge is not None and profile.knowledge != knowledge:
+                    raise ValueError("Conflicting informational knowledge profiles")
+                profile = profile.model_copy(update={"knowledge": knowledge})
             case = TelemetryInput.model_validate_json(args.input.read_bytes())
             settings = ModelSettings.from_env()
             stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
@@ -147,7 +164,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Modalità: {args.mode} | Output: {output.resolve()}", flush=True)
         # Gli import differiti caricano l'orchestrazione CAMEL solo quando serve.
         # Una stampa con flush rende subito visibile dove finiranno gli artefatti.
-        with connect_backends(session, backends):
+        with (
+            connect_backends(session, backends),
+            connect_knowledge(knowledge, output, session.run_id),
+        ):
             if settings:
                 from thesis_agents.orchestration.workforce import run_camel
 

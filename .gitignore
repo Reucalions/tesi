@@ -8,9 +8,13 @@ __pycache__/
 .ruff_cache/
 # Configurazione locale con possibili credenziali; .env.example resta versionato.
 .env
-# Output e log di singole esecuzioni possono essere numerosi e dipendono dal run.
-# Non sono necessari per reinstallare il prototipo o rieseguire i test.
+# Profili operativi locali e output delle esecuzioni. I risultati portabili
+# e gli ingressi necessari a riprodurre il report sono conservati in evaluation/.
 output/
+# Local recovery archives from documentation/output cleanup; may contain private profiles.
+archives/
+# Complete MITRE sources and derived read-only index; restored from the pinned lock.
+datasets/mitre-v1/
 camel_logs/
 workforce_logs/
 # Risultati del packaging e metadati locali del file manager macOS.

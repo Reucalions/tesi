@@ -28,6 +28,8 @@ dependencies = [
   "psutil==5.9.8",
   "uvicorn>=0.31,<1",
   "openai>=1.86,<3",
+  # Parsing the complete, pinned D3FEND ontology for the offline knowledge service.
+  "rdflib==7.6.0",
   # Caricamento opzionale della configurazione da .env nella CLI.
   "python-dotenv>=1,<2",
 ]

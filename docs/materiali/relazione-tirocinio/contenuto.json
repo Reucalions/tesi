@@ -1,29 +1,161 @@
 {
-  "titolo": "Relazione di fine tirocinio",
-  "sottotitolo": "Studio delle tecnologie e sviluppo di un prototipo multi-agente per la Cyber Threat Intelligence",
-  "autore": "Alessandro Costa",
+  "titolo": "Relazione finale di tirocinio interno",
+  "sottotitolo": "Studio e realizzazione di un mockup multi-agente per la Cyber Threat Intelligence",
+  "autore": "Costa Alessandro",
   "corso": "LM – Computer Science",
-  "sezioni": [
+  "intestazione": [
     {
-      "titolo": "Ricerca e studio delle tecnologie",
-      "paragrafi": [
-        "L’attività di tirocinio ha riguardato lo studio e la prima sperimentazione di un sistema multi-agente a supporto della Cyber Threat Intelligence, ossia della raccolta e dell’analisi di informazioni utili a comprendere le minacce informatiche. Il lavoro si è articolato in due momenti: una fase iniziale di approfondimento delle tecnologie e delle soluzioni disponibili, seguita dalla realizzazione di un piccolo prototipo eseguibile. L’obiettivo era verificare la possibilità di coordinare agenti con responsabilità diverse, fino alla formulazione di una raccomandazione motivata e coerente con i vincoli del contesto.",
-        "La ricerca è partita dall’analisi del problema: collegare le informazioni relative a un software e alla sua versione con le vulnerabilità note, per individuare possibili contromisure. È stata approfondita la distinzione tra dati osservati, conoscenza disponibile e ipotesi formulate dal sistema. In particolare, l’associazione tra un componente e una vulnerabilità non dimostra che sia avvenuto un attacco, mentre una contromisura proposta deve essere valutata rispetto alle condizioni operative prima di essere raccomandata.",
-        "Sono stati quindi studiati i sistemi multi-agente e il ruolo dei modelli linguistici nella cooperazione tra componenti specializzati. Il framework CAMEL è stato approfondito per la definizione dei ruoli, l’organizzazione delle attività e l’uso di strumenti da parte degli agenti. Ollama è stato utilizzato come ambiente di inferenza locale, consentendo di sperimentare il modello linguistico e le istruzioni assegnate ai singoli ruoli. L’attenzione si è concentrata sul rapporto tra la flessibilità della generazione linguistica e la necessità di controlli ripetibili sui risultati.",
-        "Un ulteriore ambito di studio ha riguardato la rappresentazione della conoscenza e il supporto alla decisione. Sono stati esaminati i grafi di conoscenza, le ontologie OWL, i modelli argomentativi con relazioni di supporto e attacco e il ragionatore semantico Tiny-ME, anche attraverso l’analisi dei componenti software già disponibili. Questi approfondimenti hanno aiutato a distinguere l’ordinamento delle alternative dalla verifica della loro compatibilità con capacità, prerequisiti e vincoli dello scenario.",
-        "Sono stati inoltre esaminati MCP per l’accesso agli strumenti esterni, OpenTelemetry per la telemetria, PROV-O per descrivere la provenienza dei risultati e Hyperledger Fabric per la registrazione tracciabile delle decisioni. Queste tecnologie hanno orientato l’architettura e le integrazioni successive; nel mockup i servizi esterni erano simulati. Lo studio di Python, JSON e Pydantic ha infine fornito gli strumenti per definire, scambiare e validare i dati del prototipo."
+      "etichetta": "Studente",
+      "righe": [
+        "Costa Alessandro [matricola: 596837]"
       ]
     },
     {
-      "titolo": "Realizzazione del prototipo mockup",
-      "paragrafi": [
-        "Sulla base dello studio svolto è stato realizzato un mockup in Python, come prototipo eseguibile del flusso di lavoro. Gli agenti utilizzavano CAMEL e un modello linguistico locale, mentre ricerca delle vulnerabilità, ranking e validazione erano affidati a servizi simulati. Questa impostazione ha permesso di verificare attività, interfacce e coerenza dei risultati con ingressi e componenti esterni controllabili.",
-        "Il prototipo è stato organizzato intorno a quattro ruoli. Il TelemetryAgent rappresentava le informazioni sul software e sul contesto di esecuzione; il VulnerabilityAgent le utilizzava per interrogare il servizio di ricerca e produrre un rapporto sulle vulnerabilità. Il CountermeasureAgent formulava le possibili contromisure, considerando le evidenze e il rapporto ricevuti. Lo StrategicAgent raccoglieva i risultati precedenti, richiamava gli strumenti di ordinamento e validazione e produceva una raccomandazione oppure un esito senza selezione. Le dipendenze tra le attività sono state descritte mediante un grafo diretto aciclico, rendendo esplicito quali informazioni fossero necessarie a ogni passaggio.",
-        "Particolare attenzione è stata dedicata allo scambio dei dati. Gli output degli agenti erano pubblicati come artefatti strutturati, validati e conservati separatamente dai messaggi conversazionali. Sono stati definiti controlli sulla corrispondenza tra input e risultati, sui riferimenti alle vulnerabilità e sulla coerenza della decisione finale. Il modello poteva proporre alternative e invocare strumenti, mentre le verifiche deterministiche impedivano che una semplice dichiarazione testuale sostituisse un risultato effettivamente prodotto e validato.",
-        "Il caso dimostrativo riguardava un’applicazione con una versione vulnerabile di Log4j, descritta attraverso dati di scenario. A partire dalle contromisure candidate, il mockup costruiva una rappresentazione argomentativa semplificata, con elementi favorevoli e contrari, e applicava una regola dimostrativa di ordinamento. Le alternative erano poi controllate nell’ordine ottenuto, tenendo conto delle capacità disponibili e delle azioni consentite. Il ranking non riproduceva l’algoritmo del servizio argomentativo reale e la validazione simulata non equivaleva all’esecuzione del ragionatore semantico.",
-        "Le verifiche hanno considerato quattro situazioni: un caso nominale, l’assenza di una finestra di manutenzione, il divieto delle azioni disponibili e un software non coperto dal servizio di ricerca simulato. Sono state utilizzate sia prove con dati prefissati, per controllare i passaggi in modo ripetibile, sia esecuzioni con gli agenti e il modello locale. I controlli automatici e l’esame degli artefatti hanno permesso di verificare il flusso, la registrazione dei rifiuti e la distinzione tra una decisione valida senza selezione e un errore di esecuzione.",
-        "La prima parte del tirocinio ha prodotto un prototipo funzionante sui casi controllati, con evidenze, proposte e motivazioni conservate. Nessuna contromisura era applicata a infrastrutture reali e le prove non misuravano l’efficacia operativa delle strategie. Il lavoro ha consolidato competenze nella documentazione tecnica, nella progettazione multi-agente e nella definizione di interfacce e verifiche, ponendo le basi per le successive integrazioni."
+      "etichetta": "Struttura ospitante",
+      "righe": [
+        "Laboratorio di Sistemi Informativi,",
+        "Dipartimento di Ingegneria Elettrica",
+        "e dell’Informazione,",
+        "Politecnico di Bari"
       ]
+    },
+    {
+      "etichetta": "Referente interno",
+      "righe": [
+        "Prof. Michele Ruta"
+      ]
+    },
+    {
+      "etichetta": "Periodo",
+      "righe": [
+        "Agosto - Ottobre 2026"
+      ]
+    }
+  ],
+  "sezioni": [
+    {
+      "titolo": "1. Contesto ed Obiettivi",
+      "blocchi": [
+        {
+          "tipo": "paragrafo",
+          "testo": "L’attività di tirocinio ha riguardato lo studio e la realizzazione di un sistema multi-agente a supporto della Cyber Threat Intelligence (CTI), cioè dell’analisi delle informazioni sulle minacce informatiche. L’obiettivo era costruire un prototipo capace di partire dai dati di un componente software, individuare una vulnerabilità nota e valutare più contromisure, fino a formulare una raccomandazione motivata. Il percorso si è sviluppato dallo studio delle tecnologie alla progettazione e alla verifica di un mockup eseguibile."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "La fase preliminare è partita dall’analisi del problema e dei dati necessari a descriverlo: software osservato, versione, caratteristiche del servizio e vincoli operativi. È stata approfondita la distinzione tra evidenza, conoscenza disponibile e ipotesi: una versione vulnerabile non dimostra che sia avvenuto un attacco. Anche una contromisura favorevole sul piano della sicurezza deve rispettare il contesto; per esempio, un aggiornamento può richiedere una finestra di manutenzione non disponibile."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Sono stati quindi studiati i sistemi multi-agente e il contributo dei modelli linguistici alla cooperazione tra ruoli specializzati. L’approfondimento di CAMEL ha riguardato l’assegnazione delle responsabilità, le dipendenze tra attività e il richiamo di strumenti. Ollama ha consentito di sperimentare l’inferenza locale e le istruzioni dei singoli agenti. L’attenzione si è concentrata su come trasformare una risposta generata dal modello in un risultato strutturato, controllabile e utilizzabile dal ruolo successivo."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Un ulteriore ambito di ricerca ha riguardato la rappresentazione della conoscenza e il supporto alla decisione. Sono stati esaminati grafi di conoscenza, ontologie OWL, modelli argomentativi con relazioni di supporto e attacco e il ragionatore semantico Tiny-ME, anche attraverso l’analisi dei componenti disponibili. La rappresentazione esplicita di concetti e relazioni è stata approfondita per mantenere distinti software, vulnerabilità e requisiti dei rimedi, evitando di assumere come fatti verificati i collegamenti suggeriti dal modello. Questo studio ha chiarito la differenza tra ordinare le alternative per beneficio e impatto e verificarne l’applicabilità: una proposta ben classificata può essere rifiutata quando mancano capacità o prerequisiti, rendendo necessario valutare la successiva."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Lo studio delle interfacce ha compreso MCP per l’accesso agli strumenti, OpenTelemetry per la telemetria, PROV-O per descrivere la provenienza e Hyperledger Fabric per la registrazione tracciabile delle decisioni. Questi approfondimenti hanno orientato la separazione tra agenti, dati e servizi. Nel perimetro del tirocinio gli ingressi erano controllati e i servizi esterni simulati: lo scopo era verificare il processo e le interfacce prima di dipendere da infrastrutture effettive."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "La preparazione si è tradotta in task operativi: predisporre l’ambiente Python e il modello locale, definire gli scenari, organizzare i contratti JSON con Pydantic e configurare ruoli e strumenti. Il criterio guida era poter ricostruire ogni raccomandazione, individuando le osservazioni di partenza, le alternative considerate e le ragioni di accettazione o rifiuto. Sono stati così definiti i risultati da conservare e gli scenari di verifica."
+        }
+      ],
+      "pagina": 2
+    },
+    {
+      "titolo": "2. Progettazione e realizzazione del mockup",
+      "blocchi": [
+        {
+          "tipo": "paragrafo",
+          "testo": "Il mockup è stato sviluppato in Python come prototipo funzionale del processo decisionale. Sono stati predisposti ingressi controllati con nome e versione del software, informazioni sul servizio, capacità disponibili e azioni vietate. Sono state configurate due modalità: una con dati prefissati per verificare le regole in modo ripetibile, l’altra con agenti CAMEL e inferenza locale tramite Ollama, nella quale il modello propone le contromisure e richiama gli strumenti."
+        },
+        {
+          "tipo": "figura",
+          "nome": "architettura-tirocinio",
+          "altezza": 166,
+          "didascalia": "Figura 1. Architettura realizzata. Le frecce mostrano il flusso informativo; gli strumenti esterni sono simulati. L’inferenza locale è utilizzata nella modalità con agenti."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Sono stati definiti quattro ruoli con istruzioni e strumenti dedicati. Il TelemetryAgent organizza i dati di ingresso in evidenze strutturate; il VulnerabilityAgent interroga la sorgente CTI simulata e collega la vulnerabilità al componente osservato. Il CountermeasureAgent propone aggiornamento, isolamento, blocco dei nuovi rilasci o monitoraggio, esplicitando prerequisiti e stime di beneficio e impatto. Lo StrategicAgent raccoglie questi risultati, richiede l’ordinamento delle alternative e ne controlla l’applicabilità, fino a scegliere la prima ammissibile o motivare l’astensione."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Le dipendenze tra le attività sono state esplicitate in un grafo diretto aciclico: ciascun ruolo riceve i risultati necessari dai precedenti. Sono stati implementati contratti Pydantic per validare struttura e riferimenti degli oggetti scambiati. Evidenze, rapporto CTI, candidate, ranking e decisione sono conservati separatamente dai messaggi conversazionali. Il completamento di un’attività richiede quindi un risultato pubblicato e valido, evitando che una risposta testuale dell’agente sia considerata sufficiente."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Sono stati realizzati strumenti simulati per ricerca delle vulnerabilità, costruzione del grafo argomentativo, ranking, verifica dei prerequisiti e registrazione della provenienza. La regola dimostrativa di ranking combina beneficio stimato e impatto operativo; la verifica successiva controlla capacità e divieti, registrando le motivazioni dei rifiuti. La provenienza locale associa i risultati agli agenti produttori e ai dati utilizzati, con impronte dei contenuti per verificarne la corrispondenza. Ogni esecuzione mantiene i propri artefatti separati. L’esame degli artefatti ha guidato la revisione delle istruzioni e dei controlli di pubblicazione dei risultati."
+        }
+      ],
+      "pagina": 3
+    },
+    {
+      "titolo": "3. Verifica funzionale e risultati",
+      "blocchi": [
+        {
+          "tipo": "paragrafo",
+          "testo": "Il caso dimostrativo utilizza un servizio con Log4j 2.14.1 e la vulnerabilità Log4Shell (CVE-2021-44228), riconosciuta dal servizio di ricerca simulato. Sono stati preparati quattro scenari, modificando i vincoli o la copertura della ricerca. Alle prove con dati prefissati sono state affiancate due esecuzioni con agenti per scenario, per un totale di otto esecuzioni con inferenza locale. Gli esiti conservati sono sintetizzati nella tabella seguente."
+        },
+        {
+          "tipo": "tabella",
+          "didascalia": "Tabella 1. Risultati del mockup: gli esiti con agenti sono concordi nelle due esecuzioni di ciascuno scenario.",
+          "colonne": [
+            "Scenario",
+            "Dati prefissati",
+            "Agenti CAMEL"
+          ],
+          "righe": [
+            [
+              "Condizioni nominali",
+              "Aggiornamento selezionato",
+              "Aggiornamento selezionato"
+            ],
+            [
+              "Manutenzione assente",
+              "Aggiornamento rifiutato; isolamento selezionato",
+              "Aggiornamento rifiutato; monitoraggio selezionato"
+            ],
+            [
+              "Tutte le azioni vietate",
+              "Nessuna strategia valida",
+              "Nessuna strategia valida"
+            ],
+            [
+              "Ricerca non supportata",
+              "Evidenza insufficiente",
+              "Evidenza insufficiente"
+            ]
+          ],
+          "larghezze": [
+            0.25,
+            0.36,
+            0.39
+          ]
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "La prova senza finestra di manutenzione rende visibile il funzionamento del prototipo: l’aggiornamento è inizialmente favorito, ma viene respinto perché manca un prerequisito obbligatorio; il sistema valuta quindi l’alternativa successiva. Con dati prefissati seleziona l’isolamento, mentre nelle due esecuzioni con agenti seleziona il monitoraggio, per effetto delle diverse stime e proposte del modello. Entrambi rispettano i vincoli simulati; il monitoraggio rappresenta una misura di osservazione e non elimina la vulnerabilità."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Sono stati predisposti controlli automatici sulla corrispondenza tra input ed evidenze, sui riferimenti delle candidate, sull’ordine delle validazioni e sulla coerenza tra decisione e risposte degli strumenti. L’esame degli artefatti ha verificato anche produttori, dipendenze e impronte dei contenuti. Tutte le otto esecuzioni hanno completato i controlli finali; i log hanno consentito di individuare anche tentativi da correggere e recuperi del coordinatore. Il divieto di tutte le azioni produce un’astensione motivata; una ricerca non supportata produce evidenza insufficiente, senza dichiarare sicuro il componente."
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Il materiale realizzato comprende scenari riutilizzabili, configurazioni dei ruoli e risultati delle prove. Gli artefatti conservati permettono di ripercorrere le alternative esaminate e le motivazioni della scelta, rendendo il comportamento del prototipo verificabile."
+        },
+        {
+          "tipo": "sottotitolo",
+          "testo": "Risultato del tirocinio"
+        },
+        {
+          "tipo": "paragrafo",
+          "testo": "Il risultato conseguito è un mockup eseguibile che collega osservazioni, vulnerabilità, proposte e decisioni tracciabili, dimostrando il coordinamento dei quattro agenti e il rispetto dei vincoli nei casi controllati. Il lavoro ha consolidato competenze nella progettazione di interfacce, nell’uso di modelli locali, nella validazione dei dati e nella verifica di sistemi multi-agente. Il tirocinio termina con questo prototipo: ranking e controlli esterni sono simulati, la provenienza è locale e nessuna contromisura viene applicata a infrastrutture reali. Le prove verificano il processo decisionale, senza misurare l’efficacia operativa delle strategie."
+        }
+      ],
+      "pagina": 4
     }
   ]
 }

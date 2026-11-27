@@ -1,6 +1,6 @@
 """Generate a standalone academic report; never modifies the manual documents.
 
-Use the separate document environment described in the accompanying README.
+Use the separate document environment described in the project README.
 The narrative is maintained in contenuto.json; data are frozen experimental results.
 """
 
@@ -11,7 +11,6 @@ import html
 import json
 import math
 import re
-import shutil
 import unicodedata
 from pathlib import Path
 from uuid import uuid4
@@ -274,6 +273,26 @@ def diagrams():
     d.label(480, 315, "Anello orientato di confronto", size=18)
     d.save("grafo-canonico")
 
+    d = Diagram(220)
+    d.box(20, 10, 260, 65, "Fonti MITRE fissate", "STIX · RDF · mapping", title_size=20)
+    d.box(345, 10, 270, 65, "Snapshot e indice", "SHA-256 · sola lettura", title_size=20)
+    d.box(680, 10, 260, 65, "MCP informativo", "Cinque tool · HTTP / stdio", title_size=20)
+    d.arrow([(280, 43), (345, 43)])
+    d.arrow([(615, 43), (680, 43)])
+    d.box(
+        20,
+        130,
+        570,
+        72,
+        "Quattro ruoli CAMEL autorizzati",
+        "Vulnerabilità · contromisure · preparazione · strategia",
+        title_size=21,
+    )
+    d.box(680, 130, 260, 72, "Validazione nativa", "Binding · policy · Tiny-ME", title_size=20)
+    d.arrow([(810, 75), (810, 102), (305, 102), (305, 130)])
+    d.arrow([(590, 166), (680, 166)])
+    d.save("conoscenza-mitre")
+
     d = Diagram(320)
     for x, title in [
         (20, "Evidenze e policy"),
@@ -526,7 +545,7 @@ def make_pdf():
             obj = FigureSpace(x.width, x.height)
             obj.name = x._report_figure
             story[i] = obj
-    path = HERE / "report.pdf"
+    path = HERE / "Report_AlessandroCosta.pdf"
     doc = BaseDocTemplate(
         str(path),
         pagesize=A4,
@@ -926,7 +945,7 @@ def make_markdown():
 
 
 def make_previews():
-    with pymupdf.open(HERE / "report.pdf") as pdf:
+    with pymupdf.open(HERE / "Report_AlessandroCosta.pdf") as pdf:
         thumbnails = []
         label_font = ImageFont.truetype(str(MATERIALS / "fonts/PT_Sans-Web-Bold.ttf"), 14)
         for index, page in enumerate(pdf, 1):
@@ -954,7 +973,7 @@ def make_previews():
 
 
 def verify():
-    pdf = pymupdf.open(HERE / "report.pdf")
+    pdf = pymupdf.open(HERE / "Report_AlessandroCosta.pdf")
     texts = [page.get_text() for page in pdf]
     if len(pdf) != len(DATA["pages"]) or len(pdf) > DATA["metadata"]["max_pages"]:
         raise ValueError(f"Unexpected pagination: {len(pdf)} pages")
@@ -1123,7 +1142,6 @@ def verify():
     original = json.loads((HERE / "originali-protetti.json").read_text())
     if any(sha(ROOT / p) != v for p, v in original.items()):
         raise ValueError("Manual document altered")
-    shutil.copy2(HERE / "report.pdf", HERE / "ReportFinale_AlessandroCosta.pdf")
     report = {
         "pdf_pages": len(pdf),
         "page_limit": DATA["metadata"]["max_pages"],
@@ -1168,6 +1186,7 @@ if __name__ == "__main__":
     from figure_plack import create as create_plack_figures
     from verifica_caso import verify as verify_semantic_case
     from verifica_dati import verify as verify_historical_data
+    from verifica_mitre import verify as verify_mitre_data
     from verifica_plack import verify as verify_plack_data
 
     register_fonts()
@@ -1179,5 +1198,6 @@ if __name__ == "__main__":
     verify_historical_data()
     verify_semantic_case()
     verify_plack_data()
+    verify_mitre_data()
     make_previews()
     verify()

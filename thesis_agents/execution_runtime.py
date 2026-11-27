@@ -172,6 +172,36 @@ def run_real(
     model=None,
     inference_mode="camel",
 ):
+    """Enable optional informational MCP access without changing frozen profiles."""
+    from thesis_agents.knowledge.agent_tools import connect_knowledge
+
+    knowledge = getattr(profile, "knowledge", None)
+    if knowledge is not None and Path(output_dir).exists():
+        raise FileExistsError("Knowledge-enabled execution requires a new output directory")
+    if knowledge is not None and inference_mode != "camel":
+        raise ValueError("Frozen deterministic baseline does not enable agent knowledge retrieval")
+    with connect_knowledge(knowledge, output_dir):
+        return _run_real(
+            profile,
+            case,
+            output_dir,
+            backend_factory,
+            workflow=workflow,
+            model=model,
+            inference_mode=inference_mode,
+        )
+
+
+def _run_real(
+    profile,
+    case,
+    output_dir,
+    backend_factory=None,
+    *,
+    workflow="pipeline",
+    model=None,
+    inference_mode="camel",
+):
     """Execute the artifact DAG through shared finalization, with no backend fallback."""
     from thesis_agents.agents.contracts import AGENT_CONTRACTS
     from thesis_agents.canonical.agent import run_preparation_agent
