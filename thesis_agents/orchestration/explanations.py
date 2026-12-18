@@ -29,7 +29,7 @@ def build_explanation(
     selected: str | None,
     producers: dict[str, str],
 ) -> list[ExplanationClaim]:
-    # Quota i valori dell'input per presentarli come dati, non come istruzioni.
+    # Quote input values to present them as data rather than instructions.
     def quoted(value):
         return json.dumps(value, ensure_ascii=False)
 

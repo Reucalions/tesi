@@ -1,9 +1,9 @@
-# Punto di ingresso minimale per eseguire il progetto con «python main.py».
-# La logica della CLI vive nel package, così lo script locale, il comando installato
-# «thesis-agents» e i test possono utilizzare tutti la stessa funzione main.
+# Minimal entry point for running the project with python main.py.
+# CLI logic lives in the package, allowing this script, the installed command,
+# and tests to share the same main function.
 from thesis_agents.main import main
 
-# Il blocco si attiva solo eseguendo questo file, non importandolo da un altro modulo.
-# SystemExit converte il risultato di main in un codice di uscita per la shell.
+# Execute only when this file is run directly, not when another module imports it.
+# SystemExit converts main's return value into a shell exit code.
 if __name__ == "__main__":
     raise SystemExit(main())

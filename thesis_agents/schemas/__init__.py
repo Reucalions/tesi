@@ -1,6 +1,6 @@
-# Punto di importazione pubblico dei contratti più usati. I consumatori possono
-# importare da thesis_agents.schemas senza conoscere il file di ogni modello.
-# Non viene creato alcun oggetto di dominio: qui si riesportano solo definizioni.
+# Public import surface for common contracts. Consumers can import from thesis_agents.schemas
+# without knowing each model's file. This module only re-exports definitions and creates no domain
+# objects.
 from .argumentation import ArgumentationGraph, RankingResult
 from .countermeasure import CandidateStrategies, CountermeasureCandidate, DecisionContext
 from .decision import FinalDecision, SemanticValidationReport, SemanticValidationResult
@@ -8,8 +8,8 @@ from .provenance import ProvenanceRecord
 from .telemetry import RuntimeEvidence, SoftwareObservation, StaticTelemetry
 from .vulnerability import LookupResult, VulnerabilityFinding, VulnerabilityReport
 
-# Elenco dei nomi pubblici per «from ... import *» e per rendere esplicita l'API.
-# I modelli ausiliari non elencati restano importabili dal rispettivo modulo.
+# Public names for from ... import * and explicit API documentation. Unlisted helper models remain
+# importable from their own modules.
 __all__ = [
     "ArgumentationGraph",
     "RankingResult",

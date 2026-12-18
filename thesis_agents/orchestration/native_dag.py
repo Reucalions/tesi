@@ -72,6 +72,7 @@ class NativeArtifactDAG:
         for dep in self.dependencies[task_id]:
             if self.state["nodes"][dep]["status"] != "completed":
                 raise ValueError(f"DAG prerequisite {dep} incomplete for {task_id}")
+            # Recheck completed artifacts too: a cached status cannot attest unchanged file bytes.
             self._validators[dep]()
 
     def complete_source(self, task_id, validator):

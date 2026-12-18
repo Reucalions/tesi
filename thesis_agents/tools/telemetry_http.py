@@ -84,7 +84,7 @@ class HTTPTelemetryTool:
             with httpx.Client(
                 timeout=self.settings.timeout_seconds, follow_redirects=False
             ) as client:
-                # Limite esplicito: il contesto dell'LLM non deve caricare un export illimitato.
+                # Explicit size bound prevents loading an unlimited export into LLM context.
                 with client.stream(
                     "POST", self.settings.url, json=request, headers=self.settings.headers()
                 ) as response:

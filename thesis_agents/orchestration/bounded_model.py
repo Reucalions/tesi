@@ -30,7 +30,7 @@ class BoundedCompatibleModel(OpenAICompatibleModel):
 
     @property
     def token_limit(self):
-        # Anche i cloni gestionali mantengono questo backend e il limite esplicito.
+        # Management clones retain this backend and its explicit limit.
         return self.context_tokens
 
     def _check_budget(self, messages, response_format=None, tools=None):

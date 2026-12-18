@@ -40,6 +40,7 @@ class KnowledgeTools:
         self._lock = Lock()
 
     def _call(self, name, request=None):
+        # Reserve calls under the lock; failed requests consume the retrieval budget as well.
         with self._lock:
             if self.remaining <= 0:
                 raise ValueError("Informational MCP call budget exhausted")
@@ -230,6 +231,7 @@ def connect_knowledge(profile, output, run_id=None):
             try:
                 yield
             finally:
+                # Restore the caller's context so another run cannot inherit this MCP binding.
                 CURRENT_KNOWLEDGE.reset(token)
     finally:
         audit()

@@ -48,7 +48,7 @@ class RecordedLogReference(Message):
     file: Text
     sha256: SHA256
     line: Annotated[int, Field(ge=1, strict=True)]
-    event_time_text: Text  # Ora nel body: non si assume un fuso orario mancante.
+    event_time_text: Text  # Timestamp supplied in the body: never assume a missing time zone.
 
 
 class RecordedApacheContext(Message):
@@ -60,7 +60,7 @@ class RecordedApacheContext(Message):
     host: Literal["webserver"]
     fqdn: Text
     service: Literal["apache2"] = "apache2"
-    # Etichetta di selezione deterministica, NON service.instance.id osservato.
+    # Deterministic selection label, not an observed service.instance.id.
     scope_id: Literal["dataset:russellmitchell:webserver:apache2"] = (
         "dataset:russellmitchell:webserver:apache2"
     )
@@ -87,7 +87,7 @@ class TelemetryObservation(Message):
     package: Text
     version: Text
     observed_time_unix_nano: Annotated[int, Field(gt=0, strict=True)]
-    # Nessuna assenza di attributo viene convertita in false.
+    # A missing attribute is never converted to false.
     endpoint_exposed: StrictBool | None = None
     deserialization_observed: StrictBool | None = None
     identity_basis: Literal[
@@ -112,7 +112,7 @@ class TelemetrySnapshot(Message):
     source_sha256: SHA256
     source_size_bytes: Count
     acquisition: Literal["recorded", "collector-file", "sdk-file"]
-    # L'ora di lettura non sostituisce i timestamp delle osservazioni.
+    # Acquisition time does not replace observation timestamps.
     acquired_at: AwareDatetime
     query: TelemetryQuery
     request_sha256: SHA256

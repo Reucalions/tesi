@@ -56,7 +56,7 @@ def query_osv(query, url, http):
 
 class Gateway:
     def __init__(self, sbom: Path, binding: AssetBinding, source_id, sbom_kind, osv_kind, osv_url):
-        # Legge una copia fissa all'avvio: nessun file modificato a metà run.
+        # Read a fixed copy at startup so input cannot change halfway through a run.
         with sbom.open("rb") as stream:
             raw = stream.read(1024 * 1024 + 1)
         if len(raw) > 1024 * 1024:

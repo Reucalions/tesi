@@ -40,8 +40,8 @@ class MavenComponent(Message):
     @model_validator(mode="after")
     def consistent_purl(self):
         base = f"pkg:maven/{self.group}/{self.name}@{self.version}"
-        # Il plugin CycloneDX Maven identifica il normale artefatto con type=jar.
-        # Altri tipi/classifier non vengono eliminati implicitamente dalla query OSV.
+        # The CycloneDX Maven plugin identifies the normal artifact with type=jar. Do not silently
+        # drop other types/classifiers from the OSV query.
         if self.purl not in (base, base + "?type=jar"):
             raise ValueError(
                 "Expected a Maven purl matching group/name/version, with optional type=jar only"
@@ -84,7 +84,7 @@ def select_component(document: dict, binding: AssetBinding, query: SupplyChainQu
     components = document.get("components")
     if not isinstance(components, list) or not 1 <= len(components) <= 500:
         raise ValueError("Expected 1..500 top-level SBOM components")
-    # Il sottoinsieme accettato è esplicito: non si ignorano componenti annidati.
+    # The supported subset is explicit: nested components are not silently ignored.
     if any(not isinstance(c, dict) or c.get("components") for c in components):
         raise ValueError("Nested or malformed SBOM components are not supported")
     refs = [c.get("bom-ref") for c in components]
@@ -236,7 +236,7 @@ class SupplyChainSnapshot(Message):
 class AdvisoryContext(Message):
     id: Text
     matched_cves: list[Text]
-    # Solo i range del pacchetto esatto; non sono una versione di upgrade scelta.
+    # Ranges for the exact package only, not a selected upgrade version.
     ranges: list[OSVRange]
 
 

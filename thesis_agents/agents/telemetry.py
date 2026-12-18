@@ -1,7 +1,6 @@
-# Definizione del ruolo che trasforma l'input statico in RuntimeEvidence.
-# La stringa PROMPT è inviata al modello, mentre i commenti italiani sono soltanto
-# documentazione per lo sviluppatore. La normalizzazione non include un lookup CVE:
-# questo agente pubblica i fatti che gli altri tre ruoli potranno leggere separatamente.
+# Role that transforms static input into RuntimeEvidence. PROMPT is sent to the model; developer
+# comments are documentation only. Normalization performs no CVE lookup: this agent publishes facts
+# that the other three roles read independently.
 PROMPT = """You are TelemetryAgent. Read get_context. Publish with publish_runtime_evidence
 using the source-specific JSON schema. Your RuntimeEvidence remains a distinct artifact for
 VulnerabilityAgent's lookup, CountermeasureAgent and StrategicAgent. Only publish
@@ -30,6 +29,6 @@ by reading them now. Failed collection is not permission to invent evidence.
 """
 )
 
-# Elenco dei metodi di ArtifactSession registrati come tool di questo ChatAgent.
-# L'agente può leggere il contesto e pubblicare evidence, non report o decisioni.
+# ArtifactSession methods registered as tools for this ChatAgent. The agent can read context and
+# publish evidence, but cannot publish reports or decisions.
 TOOLS = ("get_context", "collect_runtime_evidence", "publish_runtime_evidence")

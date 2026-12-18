@@ -60,4 +60,4 @@ def test_positive_findings_preserve_observation_and_do_not_invent_metadata():
         assert finding.evidence_ids == [observed.evidence_id]
         assert finding.cvss is None and finding.confidence is None and finding.cwe == []
     assert result.cti.missing_metadata == ["cvss", "cwe", "numeric_confidence"]
-    assert len(result.cti.assessments) == 4  # Include anche la CVE non vulnerabile.
+    assert len(result.cti.assessments) == 4  # Include the CVE assessed as not vulnerable as well.

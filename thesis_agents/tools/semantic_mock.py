@@ -1,7 +1,6 @@
-# Validatore locale basato su capacità disponibili e policy esplicite.
-# Non interpreta ontologie, descrizioni o constraints in linguaggio naturale;
-# «accepted» significa soltanto che questi controlli limitati sono soddisfatti.
-# Il modulo non implementa Tiny-ME e non esegue la contromisura proposta.
+# Local validator based on available capabilities and explicit policies. It does not interpret
+# ontologies, descriptions, or natural-language constraints; accepted means only these bounded
+# checks passed. This module neither implements Tiny-ME nor executes the proposed countermeasure.
 from thesis_agents.schemas import (
     CountermeasureCandidate,
     DecisionContext,
@@ -9,8 +8,8 @@ from thesis_agents.schemas import (
 )
 from thesis_agents.schemas.countermeasure import SID_GENERATOR_REQUIREMENTS
 
-# Requisiti stabiliti dal tool: il modello non può aggirarli omettendo una capacità
-# nella propria proposta. L'upgrade richiede anche una finestra di manutenzione.
+# Tool-defined requirements cannot be bypassed by omitting capabilities from a proposal. Upgrades
+# also require a maintenance window.
 REQUIRED_CAPABILITIES = {
     "upgrade": {"maintenance_window", "package_upgrade"},
     "isolate": {"network_isolation"},
@@ -26,22 +25,22 @@ class MockSemanticTool:
     def validate_countermeasure(
         self, strategy: CountermeasureCandidate, context: DecisionContext
     ) -> SemanticValidationResult:
-        # Unione fra requisiti obbligatori della categoria e prerequisiti aggiuntivi
-        # dichiarati dalla candidata. La differenza individua le capacità mancanti.
+        # Combine mandatory action requirements with extra candidate prerequisites. Set difference
+        # identifies missing capabilities.
         required = REQUIRED_CAPABILITIES[strategy.action] | set(strategy.prerequisites)
         missing = sorted(required - set(context.available_capabilities))
         conflicts = []
-        # Un'azione fattibile può essere vietata dalla policy del caso.
+        # A feasible action may still be prohibited by scenario policy.
         if strategy.action in context.prohibited_actions:
             conflicts.append(f"Action prohibited by scenario: {strategy.action}")
         known_cves = {v.cve_id for v in context.vulnerabilities.vulnerabilities}
-        # Il tool ricontrolla il legame con il report anche se la sessione valida
-        # già le candidate: la funzione mantiene un controllo utile se usata da sola.
+        # Recheck report linkage even though the session validates candidates, so the function
+        # remains useful when called independently.
         if not set(strategy.addressed_vulnerabilities) <= known_cves:
             conflicts.append("Strategy references a vulnerability absent from the report")
         valid = not missing and not conflicts
-        # Lo schema dell'esito verifica che flag, stato ed elenchi siano coerenti.
-        # La spiegazione e il backend rendono visibile il carattere simulato del controllo.
+        # The result schema checks consistency of flags, status, and lists. Explanation and backend
+        # identify the simulated nature of this check.
         return SemanticValidationResult(
             strategy_id=strategy.id,
             valid=valid,

@@ -1,16 +1,40 @@
 # Thesis Agents
 
-Prototipo di Cyber Threat Intelligence con agenti CAMEL, fonti OpenTelemetry,
-SBOM e CTI, validazione semantica e operativa, servizi MCP e Hyperledger Fabric.
-Il risultato è una raccomandazione motivata e verificabile; le contromisure
-sono valutate in dry-run.
+A research prototype for explainable Cyber Threat Intelligence (CTI), built
+with CAMEL agents, typed evidence contracts, MCP tools, semantic reasoning,
+and Hyperledger Fabric.
 
-La spiegazione del progetto, dell'architettura e della sperimentazione è in
-[PROGETTO.md](PROGETTO.md). Questo README raccoglie installazione e avvio.
+The system connects software observations to known vulnerabilities, compares
+countermeasures against tenant policies, and records a traceable recommendation
+or a justified abstention. Countermeasures are evaluated in **dry-run** mode;
+the prototype does not apply software updates or configuration changes.
 
-## 1. Installazione
+The project includes:
 
-Usare Python 3.11 o 3.12. Eseguire i comandi dalla radice del repository.
+- OpenTelemetry, SBOM, and CTI evidence acquisition and validation.
+- Agent orchestration with explicit dependencies and validated output artifacts.
+- Native ranking and semantic validation through the **MCP → SaaS → Fabric** path.
+- A two-tenant Plack case, a deterministic baseline, and a shared strategy registry.
+- Pinned ATT&CK and D3FEND datasets exposed through a read-only MCP service.
+- Frozen experimental results that can be verified without running the services.
+
+See [PROGETTO.md](PROGETTO.md) for architecture, experimental findings, and
+limitations. That document and the academic reports are written in Italian.
+
+## Requirements
+
+- **Python 3.11 or 3.12.** The dependency lock was verified on Python 3.12 and
+  macOS ARM64.
+- **Ollama**, or a configured model provider, for CAMEL inference.
+- **Docker** and the external CTI/ledger services for real-backend execution.
+
+The first example requires only the Python environment. Ollama, Docker, and
+the MITRE datasets are optional until their corresponding workflows are used.
+Run the commands below from the repository root unless stated otherwise.
+
+## Quickstart
+
+Create a virtual environment and install the locked dependencies:
 
 ```sh
 python3.12 -m venv .venv
@@ -20,35 +44,46 @@ python -m pip install --no-deps -e .
 python -m pip check
 ```
 
-Per uno sviluppo con dipendenze risolte nuovamente:
+Keep this virtual environment activated for the Python commands below. Activate
+it again when opening another terminal.
+
+Run the built-in Log4j example without a model or external services:
 
 ```sh
-python -m pip install -e '.[dev]'
+python main.py --backend-mode mockup --mode fixtures
 ```
 
-Il lock descrive l'ambiente verificato; CAMEL è fissato a 0.2.90 e MCP usa
-la serie 1. Docker e Ollama servono alle modalità reali, non alla prima prova.
+The launcher prints a new run directory under `output/` and the final decision.
+Each run preserves its input, evidence, vulnerability report, candidate
+strategies, ranking, validation results, decision, and provenance. This example
+checks the local contracts using fixed data and mock tools. Use a fresh output
+directory for each run when specifying `--output` explicitly.
 
-## 2. Prima prova senza servizi o modello
+To inspect the CLI or export the JSON schemas:
 
 ```sh
-.venv/bin/python main.py --backend-mode mockup --mode fixtures
+python main.py --help
+python main.py --export-schemas /tmp/thesis-agents-schemas
 ```
 
-Il comando usa dati prefissati e tool locali. La directory del nuovo run è
-stampata dal launcher sotto `output/`. Contiene input, evidenze, candidate,
-decisione e provenienza. Non dimostra un'esecuzione LLM o Fabric.
+Use a new schema export directory for each invocation.
 
-Per vedere le opzioni e i contratti:
+## Execution modes
 
-```sh
-.venv/bin/python main.py --help
-.venv/bin/python main.py --export-schemas /tmp/tesi-schemas
-```
+| Workflow | Inference | Domain services | Purpose |
+| --- | --- | --- | --- |
+| Mockup with fixtures | None | Local mocks | Quickstart and repeatable contract checks |
+| CAMEL with mockup | Configured model | Local mocks | Agent coordination and tool use |
+| CAMEL with real backends | Configured model | CTI, preparation, SaaS, and Fabric | Full decision workflow |
+| Plack deterministic baseline | None | The same real backends | Comparison with agent orchestration |
 
-## 3. Agenti CAMEL con Ollama e backend mock
+`--mode` selects fixtures or CAMEL; `--backend-mode` selects mockup or real
+services. The real baseline has its own launcher and is separate from fixture
+mode. A real-backend failure does not silently switch to a mock.
 
-Installare Ollama e scaricare il modello usato dal Modelfile:
+## Run CAMEL with Ollama
+
+Start Ollama, then prepare the model defined by the repository's `Modelfile`:
 
 ```sh
 ollama pull qwen3:4b-instruct
@@ -56,7 +91,7 @@ ollama create tesi-qwen3:4b -f Modelfile
 cp .env.example .env
 ```
 
-Compilare `.env`:
+Set these values in `.env`:
 
 ```dotenv
 LLM_MODEL=tesi-qwen3:4b
@@ -68,33 +103,69 @@ LLM_MAX_TOKENS=2048
 LLM_CONTEXT_TOKENS=16384
 ```
 
+Launch the four-agent mockup pipeline:
+
 ```sh
-.venv/bin/python main.py --backend-mode mockup --mode camel --workflow pipeline
+python main.py --backend-mode mockup --mode camel --workflow pipeline
 ```
 
-Ollama deve essere in esecuzione. La shell prevale su `.env`; contesto del
-modello e configurazione devono coincidere. Questo percorso usa agenti reali
-con servizi di dominio mock.
+Shell environment variables take precedence over `.env`. The configured context
+size must match the model server. This workflow uses actual model inference
+while keeping the domain tools simulated. CAMEL is pinned to `0.2.90`; the
+project uses MCP SDK version 1.
 
-## 4. Testbed reale Plack con due organizzazioni Fabric
+## Real backends and the Plack case
 
-Il testbed locale già predisposto utilizza due copie esterne del software:
+Real execution requires two companion repositories:
 
-- `agent-based-cti-argumentation-pipeline`: CTI MCP, generazione OWL/ALN e bridge SaaS;
-- `semantic-cti-ledger-argumentation`: rete Fabric, contratti e SaaS.
+- `agent-based-cti-argumentation-pipeline`: CTI MCP, OWL/ALN generation, and the SaaS bridge.
+- `semantic-cti-ledger-argumentation`: Fabric network, contracts, and SaaS services.
 
-Entrambe restano su `costa-thesis`; il framework utilizza il branch `full`
-concordato. I backend si selezionano tramite profili, senza cambiare branch.
-La configurazione locale richiede quei repository, il KG effettivo, immagini,
-certificati e volumi esistenti. Un clone di questo solo repository consente
-prova mock, test e ricalcolo offline; non contiene tutte le dipendenze private
-del deployment reale.
+The reference deployment uses branch `costa-thesis` in both repositories and
+branch `full` for this framework. A fresh clone of this repository supports the
+mockup, tests, and offline result verification. It does not include the local
+CTI database, deployment credentials, certificates, or operational profiles.
 
-### Riavvio dei container già creati
+For a new deployment, follow the
+[testbed preparation guide](PROGETTO.md#preparare-un-testbed-reale) and adapt
+[the backend profile example](config/backends.real.example.json). Configure
+the endpoints and environment variables referenced by your profile, then run:
 
-Avviare Docker Desktop. I comandi seguenti riavviano la rete Costa esistente,
-senza ricreare ledger o certificati. Se un nome non esiste, occorre preparare
-il testbed nei repository esterni come descritto in [PROGETTO.md](PROGETTO.md#preparare-un-testbed-reale).
+```sh
+python main.py --backend-mode real --mode camel --workflow pipeline \
+  --backends /path/to/backend-profile.json \
+  --input /path/to/telemetry-input.json \
+  --output output/real-run-new
+```
+
+For the prepared local Plack deployment, start its services using the runbook
+below, then choose a launcher:
+
+```sh
+python examples/observed-plack/run_baseline.py \
+  --profiles output/plack-camel-20261121/profiles \
+  --tenant tenant-a --output output/plack-baseline-a-new
+```
+
+```sh
+python examples/observed-plack/run_community.py \
+  --profiles output/plack-camel-20261121/profiles \
+  --tenant tenant-a --output output/plack-camel-a-new
+```
+
+Repeat with `tenant-b` and a new output directory. Tenant A permits an upgrade;
+tenant B prohibits it and permits the secure-generator alternative. The CAMEL
+launcher pins the experimental model `tesi-apache-qwen3:4b-32k`, its digest, and
+its settings. For a different model or deployment, create new profiles and use
+the general launcher above. Real runs can record new Fabric transactions.
+
+<details>
+<summary>Restart the existing local Plack testbed</summary>
+
+These commands assume the original containers, volumes, datasets, and ignored
+`output/` profiles are already present. They restart services without rebuilding
+the ledger or regenerating certificates. Start Docker first. If a container or
+profile is missing, use the testbed preparation guide linked above.
 
 ```sh
 docker start ca.org1.costa.test ca.org2.costa.test \
@@ -106,41 +177,32 @@ docker compose --project-name plack-feedback-saas \
   -f output/plack-feedback-20261123/services/compose.saas.json start
 ```
 
-La seconda riga richiede Bash o Zsh per l'espansione delle parentesi graffe.
-La topologia comprende **Org1MSP e Org2MSP, due peer per organizzazione,
-un orderer e il canale `consortium`**. I due SaaS usano rispettivamente
-`http://127.0.0.1:8801` e `http://127.0.0.1:8802`.
+Brace expansion requires Bash or Zsh. The network has **Org1MSP and Org2MSP,
+two peers per organization, one orderer, and the `consortium` channel**. The
+SaaS endpoints are `http://127.0.0.1:8801` and `http://127.0.0.1:8802`.
 
-Le directory operative in `output/` sono conservate perché contengono profili,
-ontologie, il bridge compilato e configurazioni montate dai servizi.
-
-### Gateway delle fonti
-
-Prima di avviare un server, verificare che la porta sia libera; se il servizio
-è già attivo, riusarlo. Eseguire ciascun gateway in un terminale dedicato.
-
-Il CTI MCP proviene dal repository della pipeline. Dalla sua radice:
+Reuse source gateways if they are already running. Otherwise, start each in a
+separate terminal. For CTI, run the following from the companion pipeline
+repository, replacing `THESIS_ROOT` with this repository's absolute path:
 
 ```sh
-PYTHONPATH=app/src /Users/reucalion/tesi/.venv/bin/python -m cti_mcp.server \
+THESIS_ROOT=/absolute/path/to/tesi
+PYTHONPATH=app/src "$THESIS_ROOT/.venv/bin/python" -m cti_mcp.server \
   --sqlite app/data/cve2owl_20260523_143950.affected.sqlite \
   --dataset-id cve2owl_20260523_143950 --dataset-kind real --port 8003
 ```
 
-Il percorso dell'interprete è quello dell'installazione locale: adattarlo se
-il workspace è diverso. Il dataset deve essere il vero SQLite, non un puntatore
-Git LFS. I profili verificano il suo digest.
-
-Dalla radice di questo repository:
+The CTI input must be the actual SQLite database; profiles verify its digest.
+Run the remaining gateways from this repository's root:
 
 ```sh
-.venv/bin/python services/otel_gateway/server.py \
+python services/otel_gateway/server.py \
   --file output/plack-source-rebinding-20261121/bundle-r2/sources/source-integration/baseline/otel.ndjson \
   --source-id plack-sdk-baseline --acquisition sdk-file --port 8004
 ```
 
 ```sh
-.venv/bin/python services/sbom_gateway/server.py \
+python services/sbom_gateway/server.py \
   --sbom output/plack-source-rebinding-20261121/bundle-r2/sources/source-integration/sbom.cdx.json \
   --source-id plack-cpan-installation --sbom-kind provided \
   --service-name observed-plack-session \
@@ -149,54 +211,11 @@ Dalla radice di questo repository:
   --osv-kind unsupported --port 8005
 ```
 
-Il binding SBOM deve coincidere con il `bom-ref` del documento conservato.
-I gateway espongono osservazioni registrate e inventario verificato; non
-producono nuovo traffico applicativo o nuove osservazioni di attacco.
+The SBOM binding must match its retained `bom-ref`. These gateways expose
+recorded observations and inventory. The stdio domain bridge is started and
+stopped by the client; it needs no separate terminal.
 
-### Eseguire il caso
-
-Il percorso deterministico riacquisisce le fonti e usa ranking, Tiny-ME,
-policy e finalizzazione reali, senza un modello:
-
-```sh
-.venv/bin/python examples/observed-plack/run_baseline.py \
-  --profiles output/plack-camel-20261121/profiles \
-  --tenant tenant-a --output output/plack-a-nuovo
-```
-
-Ripetere con `tenant-b` e una directory nuova. A consente l'upgrade; B lo
-vieta e consente il generatore sicuro. Il bridge stdio parte dal client e si
-chiude alla fine: non richiede un terminale proprio.
-
-Per CAMEL, con il modello sperimentale locale già presente:
-
-```sh
-.venv/bin/python examples/observed-plack/run_community.py \
-  --profiles output/plack-camel-20261121/profiles \
-  --tenant tenant-a --output output/plack-camel-a-nuovo
-```
-
-Questo launcher fissa `tesi-apache-qwen3:4b-32k`, digest, contesto e timeout
-della campagna. Non sostituirlo con il modello mock da 16k. Per un modello o
-un ambiente diversi, creare nuovi profili e usare il launcher generale:
-
-```sh
-set -a
-. output/plack-camel-20261121/profiles/services.env
-set +a
-```
-
-```sh
-.venv/bin/python main.py --backend-mode real --mode camel --workflow pipeline \
-  --backends /percorso/profilo-reale.json \
-  --input /percorso/telemetry-input.json --output output/run-reale-nuovo
-```
-
-I profili di esempio contengono placeholder. Le credenziali rimangono locali;
-le esecuzioni reali possono registrare nuove transazioni Fabric. Non occorre
-rieseguirle per consultare risultati e report.
-
-### Dashboard opzionale
+The optional monitoring stack can be restarted with:
 
 ```sh
 docker compose --project-name plack-metrics-20261123 \
@@ -204,102 +223,121 @@ docker compose --project-name plack-metrics-20261123 \
   -f output/plack-monitoring-services-20261123/compose.json start
 ```
 
-[Grafana](http://127.0.0.1:33000/d/plack-runs-v1),
-[Prometheus](http://127.0.0.1:39090), [exporter](http://127.0.0.1:38900/metrics).
-I pannelli distinguono repliche comparative, collaudi e dati storici.
+Open [Grafana](http://127.0.0.1:33000/d/plack-runs-v1),
+[Prometheus](http://127.0.0.1:39090), or the
+[metrics endpoint](http://127.0.0.1:38900/metrics).
 
-## 5. ATT&CK e D3FEND tramite MCP
+</details>
 
-Lo snapshot completo locale è in `datasets/mitre-v1/`. Per verificarlo:
+## ATT&CK and D3FEND knowledge service
+
+The service indexes complete pinned releases of ATT&CK Enterprise, Mobile,
+and ICS, the D3FEND ontology, and published mappings. Its source URLs and
+SHA-256 digests are recorded in the [dataset lock](thesis_agents/data/mitre-datasets-v1.lock.json).
+
+On a new installation, download the pinned sources and build the index:
 
 ```sh
-.venv/bin/python -m thesis_agents.knowledge.acquire --output datasets/mitre-v1 --verify-only
+python -m thesis_agents.knowledge.acquire --output datasets/mitre-v1
 ```
 
-Su una nuova installazione, il seguente comando scarica le fonti esatte del
-lock e costruisce l'indice. La destinazione deve essere nuova:
+The destination must not exist. To verify the source files of an existing snapshot:
 
 ```sh
-.venv/bin/python -m thesis_agents.knowledge.acquire --output datasets/mitre-v1
+python -m thesis_agents.knowledge.acquire --output datasets/mitre-v1 --verify-only
 ```
 
-Prova informativa senza LLM o Fabric, con output nuovo:
+Probe the MCP service without a model or Fabric:
 
 ```sh
-.venv/bin/python -m thesis_agents.knowledge.probe \
-  --profile config/mitre-knowledge.stdio.json --output output/mitre-prova-nuova
+python -m thesis_agents.knowledge.probe \
+  --profile config/mitre-knowledge.stdio.json --output output/mitre-probe-new
 ```
 
-In stdio il server viene gestito automaticamente. Per condividerlo via HTTP:
+The stdio profile manages the server lifecycle automatically. To expose the
+same snapshot over HTTP instead:
 
 ```sh
-.venv/bin/python -m thesis_agents.knowledge.server \
+python -m thesis_agents.knowledge.server \
   --snapshot datasets/mitre-v1 --transport streamable-http --port 8010
 ```
 
-Per abilitare i cinque tool nei quattro ruoli CAMEL autorizzati aggiungere
-`--knowledge-profile config/mitre-knowledge.stdio.json` al comando generale
-del caso reale. I profili HTTP e stdio fissano lo stesso snapshot. Le
-annotazioni recuperate richiedono ancora binding e validazione sul tenant.
+Use [the HTTP profile](config/mitre-knowledge.http.json) with an HTTP client.
+To enable knowledge tools in a CAMEL run, add
+`--knowledge-profile config/mitre-knowledge.stdio.json` to the general launcher.
+The profile grants `taxonomy_status`, `taxonomy_search`, `taxonomy_read`,
+`taxonomy_relations`, and `taxonomy_defenses` to four authorized agent roles.
+Retrieved references still require evidence binding and tenant validation before
+they can support a recommendation.
 
-## 6. Test e verifica dei risultati
+## Testing and reproducibility
+
+The locked environment includes development tools:
 
 ```sh
-.venv/bin/python -m pytest -q
-.venv/bin/ruff check thesis_agents services examples tests
+python -m pytest -q
+ruff check thesis_agents services examples tests
 ```
 
-La suite essenziale contiene **160 casi**, senza provider a pagamento o Fabric
-reale; alcuni aprono server temporanei su loopback. Le ragioni della selezione
-sono in [PROGETTO.md](PROGETTO.md#test-conservati).
+The suite currently collects **160 cases**. It uses temporary data, programmed
+model responses, and mock services; some tests bind temporary loopback ports.
+It does not require paid providers or a live Fabric network. See the
+[test selection rationale](PROGETTO.md#test-conservati) for coverage details.
+For development with freshly resolved dependencies, use `python -m pip install -e '.[dev]'`.
 
-Ricalcolo delle campagne pubblicate senza Docker, modello o repository esterni:
+Verify the frozen experimental results without Docker, inference, or the
+companion repositories:
 
 ```sh
-python3 -m evaluation.verify_final_bundle
-python3 evaluation/plack-comparison/reproduce.py \
+python -m evaluation.verify_final_bundle
+python evaluation/plack-comparison/reproduce.py \
   --results evaluation/plack-comparison/results-20261124 \
-  --output /tmp/tesi-plack-ricalcolo
+  --output /tmp/thesis-agents-plack-recomputed
 ```
 
-L'output del secondo comando deve essere nuovo.
+The second command requires a new output directory. It verifies artifact hashes
+and recomputes statistics from preserved inputs; it does not rerun the agents.
 
-## 7. Report e archivi
+## Repository layout
 
-[Report finale PDF](docs/materiali/report-finale/Report_AlessandroCosta.pdf),
-[Word](docs/materiali/report-finale/report.docx),
-[relazione di tirocinio](docs/materiali/relazione-tirocinio/RelazioneFineTirocinio_AlessandroCosta.pdf).
-Il PDF finale ha 40 pagine e usa PT Sans. La relazione di tirocinio occupa
-quattro pagine, con frontespizio e logo Poliba seguito da tre pagine sul lavoro
-fino alla verifica del mockup, ed è disponibile anche in
-[Word](docs/materiali/relazione-tirocinio/RelazioneFineTirocinio_AlessandroCosta.docx).
+| Path | Contents |
+| --- | --- |
+| `thesis_agents/` | Agents, contracts, orchestration, semantic preparation, MCP clients, and knowledge service |
+| `services/` | Evidence gateways, metrics exporter, and experimental adapters |
+| `config/` | Backend profiles, tenant policies, and pinned dataset definitions |
+| `examples/` | Observed workloads, preparation scripts, and case launchers |
+| `tests/` | Regression tests and integration fixtures |
+| `evaluation/` | Frozen results, evidence bundles, and verification tools |
+| `docs/materiali/` | Academic reports, presentation, fonts, and document generators |
+| `output/`, `datasets/`, `archives/` | Local run data, rebuilt datasets, and recovery archives |
 
-Per rigenerarlo usare un ambiente documentale separato:
+Local run outputs, credentials, the MITRE snapshot, and recovery archives are
+excluded from Git. Portable experimental packages are retained under `evaluation/`.
+
+## Documentation and reports
+
+- [Project guide](PROGETTO.md): architecture, MCP contracts, experiments, and limitations.
+- [Final report (PDF)](docs/materiali/report-finale/Report_AlessandroCosta.pdf)
+  and [editable Word version](docs/materiali/report-finale/report.docx).
+- [Internship report (PDF)](docs/materiali/relazione-tirocinio/RelazioneFineTirocinio_AlessandroCosta.pdf)
+  and [editable Word version](docs/materiali/relazione-tirocinio/RelazioneFineTirocinio_AlessandroCosta.docx).
+- [Final result bundle](evaluation/final-results-v1/README.md)
+  and [Plack comparison](evaluation/plack-comparison/results-20261124/README.md).
+
+To regenerate the documents, use a separate environment:
 
 ```sh
-python3.12 -m venv /tmp/tesi-report-venv
-/tmp/tesi-report-venv/bin/python -m pip install -r docs/materiali/report-finale/requirements.txt
-/tmp/tesi-report-venv/bin/python docs/materiali/report-finale/genera_report.py
+python3.12 -m venv /tmp/thesis-agents-report-venv
+/tmp/thesis-agents-report-venv/bin/python -m pip install -r docs/materiali/report-finale/requirements.txt
+/tmp/thesis-agents-report-venv/bin/python docs/materiali/report-finale/genera_report.py
+/tmp/thesis-agents-report-venv/bin/python docs/materiali/relazione-tirocinio/genera_relazione.py
 ```
 
-Nello stesso ambiente, per rigenerare la relazione di tirocinio:
+Report evidence is bundled with digests in `evaluation/report-evidence/` and
+extracted to a temporary directory when needed. Historical local archives are
+retained in `archives/`; inspect them by extracting into a separate directory.
 
-```sh
-/tmp/tesi-report-venv/bin/python docs/materiali/relazione-tirocinio/genera_relazione.py
-```
+## License
 
-Le fonti numeriche e semantiche necessarie sono raccolte con digest in
-`evaluation/report-evidence/`; il generatore le verifica ed estrae in una
-directory temporanea. La riproduzione non richiede i vecchi output sparsi.
-
-`archives/` conserva localmente la copia precedente di documentazione e test,
-gli esperimenti storici compressi e i manifest della pulizia. Per consultare
-un archivio, estrarlo in una directory separata:
-
-```sh
-mkdir -p /tmp/tesi-archivio
-tar -xzf archives/esperimenti-storici.tar.gz -C /tmp/tesi-archivio
-```
-
-Gli archivi e i profili operativi locali sono esclusi da Git. I pacchetti
-scientifici in `evaluation/` rimangono conservati con i loro manifest originali.
+This repository does not currently include a project-wide license file.
+Third-party software, datasets, and bundled fonts retain their respective licenses.

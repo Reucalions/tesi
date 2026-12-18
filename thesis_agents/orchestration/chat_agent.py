@@ -72,8 +72,8 @@ class ArtifactChatAgent(ChatAgent):
             "tool_policy": self.tool_policy.clone() if self.tool_policy else None,
             "knowledge_binding": self._knowledge_binding,
         }
-        # Ogni clone riceve memoria nuova. Gli artefatti restano nella sessione
-        # condivisa; non diventano riassunti generativi nella memoria del worker.
+        # Every clone receives fresh memory. Artifacts remain in the shared session rather than
+        # becoming generated summaries in worker memory.
         options.pop("memory", None)
         options.pop("agent_id", None)
         cloned = type(self)(
@@ -118,8 +118,8 @@ class ArtifactChatAgent(ChatAgent):
     def _phase_messages(self, messages):
         if self.tool_policy is None:
             return messages
-        # Indicazione per la singola richiesta: non modifica artefatti o memoria
-        # e viene conteggiata nel budget del backend insieme al payload completo.
+        # A per-request hint changes neither artifacts nor memory and counts toward the backend
+        # budget together with the complete payload.
         instruction = self.tool_policy.instruction()
         if self._knowledge_allowed("taxonomy_search"):
             instruction += (

@@ -34,7 +34,7 @@ def _positive(value):
 
 
 def write_json(path: Path, value):
-    # Sostituzione atomica del solo riepilogo, mai degli artefatti di dominio.
+    # Replace only the summary atomically, never the domain artifacts.
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n")
     temporary.replace(path)
@@ -51,7 +51,7 @@ def source_hashes():
 
 
 def local_model_info(model: str):
-    # Endpoint locale fisso; niente proxy, download o credenziali dal file .env.
+    # Fixed local endpoint: no proxies, downloads, or credentials from .env.
     opener = build_opener(ProxyHandler({}))
     with opener.open(f"{OLLAMA_URL}/api/tags", timeout=5) as response:
         installed = json.load(response)["models"]
@@ -160,7 +160,7 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     try:
-        # Rifiuta subito il riuso di una cartella: nessuna prova storica è sovrascritta.
+        # Reject directory reuse immediately to preserve historical evidence.
         stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
         batch = (args.output or Path("output") / f"demo-matrix-{stamp}-{uuid4().hex[:8]}").resolve()
         if batch.exists():

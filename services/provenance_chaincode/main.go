@@ -1,4 +1,4 @@
-// Chaincode PROV-O separato: nessuna modifica ai contratti delle baseline.
+// Separate PROV-O chaincode; baseline contracts remain unchanged.
 package main
 
 import (

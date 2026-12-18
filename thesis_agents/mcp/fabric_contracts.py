@@ -17,7 +17,7 @@ class NativeNode(Message):
 
 
 class NativeEdge(Message):
-    # Nomi identici a GraphInput del chaincode originale.
+    # Names match GraphInput in the original chaincode.
     from_: Text = Field(alias="from")
     to: Text
 
@@ -104,7 +104,7 @@ class FabricResponse(Message):
     ]
     channel: Text
     chaincode: Text
-    # Query eseguita sul peer: non è una verifica indipendente del commit sul blocco.
+    # Peer query only: this is not independent confirmation of a commit in a block.
     verification: Literal["peer-readback", "peer-query"]
     result: dict
 

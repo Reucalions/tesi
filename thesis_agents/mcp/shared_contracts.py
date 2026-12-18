@@ -372,8 +372,8 @@ RESPONSES = {
 
 
 def shared_contracts(operational_schema_version: int = 1, taxonomy_schema_version: int = 0) -> dict:
-    # Snapshot della discovery del bridge, senza descrizioni. L'assenza di
-    # outputSchema e esplicita: gli output sono sempre validati dai modelli sopra.
+    # Bridge discovery snapshot without descriptions. Missing outputSchema is explicit: outputs are
+    # always validated by the models above.
     if operational_schema_version not in (1, 2):
         raise ValueError("Unsupported operational MCP schema version")
     if taxonomy_schema_version not in (0, 1):

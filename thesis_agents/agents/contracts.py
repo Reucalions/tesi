@@ -89,8 +89,8 @@ AGENT_CONTRACTS = (
     ),
 )
 
-# Le viste sono di sola lettura. Il DAG passato a CAMEL e le condizioni degli
-# handler usano gli stessi contratti, senza una seconda lista di prerequisiti.
+# These views are read-only. The DAG passed to CAMEL and the handler checks use the same contracts,
+# avoiding a second prerequisite list.
 ROLE_INPUTS = MappingProxyType({c.role: c.inputs for c in AGENT_CONTRACTS})
 ROLE_OUTPUTS = MappingProxyType({c.role: c.outputs for c in AGENT_CONTRACTS})
 ARTIFACT_OWNERS = MappingProxyType(

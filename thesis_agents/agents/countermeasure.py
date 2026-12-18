@@ -1,7 +1,7 @@
-# Ruolo generativo del prototipo: propone alternative a partire da evidence e report.
-# Le istruzioni distinguono stime di beneficio/impatto dal ranking e richiedono
-# prerequisiti con nomi di capacità interpretabili dal mock. Le descrizioni restano
-# testo libero; Pydantic ne verifica la struttura, non la qualità della proposta.
+# Generative prototype role: proposes alternatives from evidence and the vulnerability report.
+# Instructions distinguish benefit/impact estimates from ranking and require capability names
+# understood by the mock. Descriptions remain free text; Pydantic checks structure, not proposal
+# quality.
 PROMPT = """You are CountermeasureAgent. Read get_context and GENERATE candidate
 strategies grounded in artifacts.runtime_evidence from TelemetryAgent and
 artifacts.vulnerability_report from VulnerabilityAgent, read separately via get_context.
@@ -56,8 +56,8 @@ target version: describe upgrading to a vendor-supported remediated version afte
 Publish JSON with publish_candidate_strategies. Finish only after publication succeeded.
 Do not rank candidates or decide semantic validity."""
 
-# Nessun tool di ranking o selezione: CountermeasureAgent produce soltanto candidate.
-# La stessa get_context rende disponibili entrambi gli input con produttori distinti.
+# CountermeasureAgent only produces candidates; it has no ranking or selection tools. A single
+# get_context call exposes both inputs with their separate producers.
 TOOLS = (
     "get_context",
     "collect_countermeasure_context",

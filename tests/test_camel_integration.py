@@ -1,7 +1,6 @@
-# Test di integrazione SDK: gli agenti e la Workforce sono quelli reali di CAMEL,
-# ma il backend di inferenza risponde secondo uno script locale. Questo verifica
-# scheduling, tool calling e consegna degli artefatti, non l'intelligenza del modello.
-# Nessun mock di produzione viene modificato per rendere il test deterministico.
+# SDK integration tests use actual CAMEL agents and Workforce with a scripted local inference
+# backend. They check scheduling, tool calls, and artifact delivery, not model intelligence.
+# Production mocks are unchanged to make tests deterministic.
 """Real CAMEL orchestration and tool dispatch, scripted inference ONLY for testing.
 
 This verifies SDK integration without a network call. It is not an LLM evaluation.
@@ -28,11 +27,11 @@ from thesis_agents.schemas.telemetry_source import TelemetryInput
 
 
 class ScriptedToolModel(StubModel):
-    # Backend solo di test con la stessa interfaccia sincrona/asincrona dell'SDK.
-    # Genera richieste di tool: è poi ChatAgent a eseguirle davvero sulla sessione.
+    # Test-only backend with the SDK's synchronous/asynchronous interface. It generates tool
+    # requests; ChatAgent executes them against the real session.
     def __init__(self, session):
-        # steps tiene il prossimo passo per ruolo; tool_calls registra le richieste;
-        # received_contexts conserva ciò che il modello riceve realmente da CAMEL.
+        # steps stores the next operation per role; tool_calls records requests; received_contexts
+        # captures what the model actually receives from CAMEL.
         super().__init__(ModelType.STUB)
         self.session = session
         self.steps = defaultdict(int)
@@ -46,14 +45,14 @@ class ScriptedToolModel(StubModel):
         return 128_000
 
     def _run(self, messages, response_format=None, tools=None):
-        # La lista dei tool identifica il ruolo senza dipendere dal suo UUID casuale.
-        # I modelli gestionali non hanno tool e ricevono invece un prompt di assegnazione.
+        # Identify roles by their tool lists rather than random UUIDs. Management models have no
+        # tools and receive an assignment prompt instead.
         tool_names = {t["function"]["name"] for t in tools or []}
         strategic = "You are StrategicAgent." in str(messages[0].get("content", ""))
         countermeasure = "You are CountermeasureAgent." in str(messages[0].get("content", ""))
         if not tool_names and not strategic and not countermeasure:
-            # Estrae gli ID dei worker dal prompt creato dall'SDK. Non si hardcodano
-            # UUID, così il test attraversa l'assegnazione della Workforce effettiva.
+            # Extract worker IDs from the SDK-generated prompt instead of hardcoding UUIDs,
+            # exercising actual Workforce assignment.
             prompt = messages[-1]["content"]
             workers = dict(re.findall(r"<([^>]+)>:<([A-Za-z]+Agent):", prompt))
             roles = {role: id_ for id_, role in workers.items()}
@@ -68,8 +67,8 @@ class ScriptedToolModel(StubModel):
             return self._completion(content=json.dumps(payload))
 
         if "publish_runtime_evidence" in tool_names:
-            # Ogni ruolo prima chiama get_context, poi esegue le proprie pubblicazioni.
-            # I payload prefissati sostituiscono solo la generazione dei dati nel test.
+            # Each role calls get_context before its publication tools. Fixed payloads replace only
+            # data generation inside the test.
             role = "telemetry"
             if isinstance(self.session.case, TelemetryInput):
                 script = [("get_context", {}), ("collect_runtime_evidence", {})]
@@ -92,8 +91,8 @@ class ScriptedToolModel(StubModel):
             role = "vulnerability"
             script = [("get_context", {}), ("lookup_vulnerabilities", {})]
             if self.session._lookup is not None:
-                # Il report può essere preparato solo dopo l'esecuzione del lookup:
-                # il test non riempie la cache né chiama direttamente il backend KG.
+                # Build the report only after lookup executes. The test neither populates the cache
+                # nor calls the KG backend directly.
                 script.append(
                     (
                         "publish_vulnerability_report",
@@ -140,8 +139,8 @@ class ScriptedToolModel(StubModel):
                 ("rank_graph", {}),
             ]
             if "ranking" in self.session._artifacts:
-                # Lo script usa soltanto esiti di tool già eseguiti da CAMEL:
-                # ripercorre i tentativi e propone il successivo dopo un rifiuto.
+                # Use only results of tools already executed by CAMEL: inspect prior attempts and
+                # propose the next candidate after rejection.
                 ranking = self.session.require("ranking", RankingResult).ranking
                 attempts = self.session._validation.validations
                 accepted = next((v.strategy_id for v in attempts if v.valid), None)
@@ -171,11 +170,9 @@ class ScriptedToolModel(StubModel):
         if step == 1 or (
             role == "countermeasure" and self.session.supply_chain_tool is not None and step == 3
         ):
-            # Verifica il vero messaggio di risposta del tool nella memoria passata
-            # al modello. Leggere qui session.get_context() aggirerebbe la consegna SDK
-            # e non dimostrerebbe che lo StrategicAgent abbia ricevuto i tre artefatti.
-            # Inspect what CAMEL actually delivered to the model after get_context,
-            # rather than reading ArtifactSession directly in this assertion.
+            # Inspect the actual tool response delivered to model memory through CAMEL. Reading
+            # session.get_context() directly here would bypass SDK delivery and would not
+            # demonstrate that StrategicAgent received all three artifacts.
             context_messages = [message for message in messages if message.get("role") == "tool"]
             assert context_messages, "CAMEL must deliver the get_context tool response"
             context_message = context_messages[-1]
@@ -183,13 +180,13 @@ class ScriptedToolModel(StubModel):
             try:
                 self.received_contexts[role] = json.loads(content)
             except json.JSONDecodeError:
-                # L'SDK può rendere il risultato come rappresentazione di un dict
-                # Python. literal_eval legge solo letterali, senza eseguire codice.
+                # The SDK may render results as Python dictionary representations. literal_eval
+                # reads literals without executing code.
                 self.received_contexts[role] = ast.literal_eval(content)
         self.steps[role] += 1
         if step >= len(script):
-            # Un TaskResult gestionale minimale consente a CAMEL di chiudere il task.
-            # Gli output autorevoli sono già stati pubblicati tramite i tool precedenti.
+            # A minimal management TaskResult lets CAMEL finish the task. Authoritative outputs were
+            # already published through the preceding tools.
             return self._completion(content=json.dumps({"content": "{}", "failed": False}))
         name, arguments = script[step]
         self.tool_calls.append(name)
@@ -204,14 +201,14 @@ class ScriptedToolModel(StubModel):
         )
 
     async def _arun(self, messages, response_format=None, tools=None):
-        # Le chiamate asincrone dei worker usano lo stesso script deterministico.
+        # Asynchronous worker calls use the same deterministic script.
         return self._run(messages, response_format, tools)
 
     @staticmethod
     def _completion(content=None, tool_calls=None):
-        # Costruisce una risposta nel formato ChatCompletion atteso da CAMEL.
-        # finish_reason distingue una richiesta di tool da una risposta conclusiva;
-        # token e timestamp sono fittizi e non misurano un'effettiva inferenza.
+        # Construct the ChatCompletion expected by CAMEL. finish_reason distinguishes a tool request
+        # from a final response. Token counts and timestamps are synthetic, not actual inference
+        # measurements.
         message = {"role": "assistant", "content": content}
         if tool_calls:
             message["tool_calls"] = tool_calls
@@ -234,8 +231,8 @@ class ScriptedToolModel(StubModel):
 
 
 def test_real_workforce_dispatches_four_agents_and_publishes_artifacts(case, tmp_path):
-    # Attraversa tutti i worker e confronta i tre modelli arrivati allo StrategicAgent
-    # con gli artefatti validati, controllando anche produttori e conservazione di evidence.
+    # Exercise every worker and compare the three models delivered to StrategicAgent against
+    # validated artifacts, including producers and retained evidence.
     session = ArtifactSession(case, tmp_path, mode="camel", model="scripted-test-only")
     backend = ScriptedToolModel(session)
     result = run_camel(session, lambda: backend)

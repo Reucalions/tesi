@@ -22,7 +22,7 @@ class NoSupplyChainSource(BaseModel):
 
 
 class SupplyChainHTTPSettings(MCPSettings):
-    # Riusa URL/timeout/header. Questo trasporto è HTTP applicativo, non MCP.
+    # Reuse URL, timeout, and header validation. This is application HTTP transport, not MCP.
     transport: Literal["http"] = "http"
     expected_kind: Literal["live", "mock", "unsupported"]
     source_id: Identifier

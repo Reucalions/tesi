@@ -1,6 +1,5 @@
-# Contratti delle strategie e del contesto passato al validatore semantico.
-# Le candidate appartengono al layer generativo CAMEL; non contengono ancora
-# un ranking autorevole né una decisione sulla loro validità semantica.
+# Strategy contracts and context passed to semantic validation. Candidates belong to the generative
+# CAMEL layer and carry neither an authoritative ranking nor a semantic-validity decision yet.
 from typing import Literal
 
 from pydantic import Field, model_validator
@@ -10,8 +9,8 @@ from .telemetry import RuntimeEvidence
 from .verification import VerificationRequest
 from .vulnerability import VulnerabilityReport
 
-# Vocabolario chiuso: il mock associa requisiti a queste categorie.
-# È distinto dalla descrizione libera, che specifica l'azione proposta nel caso.
+# Closed vocabulary: the mock maps requirements to these categories. The free-text description
+# separately specifies the proposed action in this case.
 Action = Literal["upgrade", "isolate", "block_deployment", "monitor", "configure_sid_generator"]
 
 SID_GENERATOR_REQUIREMENTS = (
@@ -24,26 +23,26 @@ SID_GENERATOR_REQUIREMENTS = (
 
 
 class CountermeasureCandidate(Message):
-    # ID stabile per collegare proposta, argomenti, ranking, validazione e decisione.
+    # Stable ID links the proposal, arguments, ranking, validation, and decision.
     id: Identifier
     action: Action
     description: Text
     addressed_vulnerabilities: list[Text] = Field(min_length=1)
-    # L'appartenenza delle CVE al report viene controllata dalla sessione: richiede
-    # un confronto fra artefatti, che questo modello isolato non può effettuare.
+    # The session checks CVE membership in the report because this requires comparing artifacts,
+    # which an isolated model cannot do.
     security_benefit: UnitScore
     operational_impact: UnitScore
-    # Sono stime della proposta (o numeri della fixture), non il risultato del ranking.
+    # Proposal estimates or fixture values, not the ranking result.
     prerequisites: list[Text]
     constraints: list[Text]
-    # prerequisites contiene nomi di capacità confrontabili automaticamente;
-    # constraints contiene caveat testuali che il mock non interpreta semanticamente.
+    # prerequisites holds capability names for automatic comparison. constraints holds textual
+    # caveats that the mock does not interpret semantically.
     rationale: Text
 
 
 class CandidateStrategies(Message):
-    # Fino a otto alternative per mantenere piccolo il caso. Il set vuoto è lecito
-    # nello schema; la sessione lo consente solo quando manca un finding utilizzabile.
+    # Limit the example to eight alternatives. The schema allows an empty set; the session permits
+    # it only when no usable finding exists.
     strategies: list[CountermeasureCandidate] = Field(max_length=8)
     verification_requests: list[VerificationRequest] = Field(
         default_factory=list, max_length=4, exclude_if=lambda value: not value
@@ -51,7 +50,7 @@ class CandidateStrategies(Message):
 
     @model_validator(mode="after")
     def unique_strategies(self):
-        # Un ID duplicato renderebbe ambigua la scelta effettuata dallo StrategicAgent.
+        # Duplicate IDs would make StrategicAgent's selection ambiguous.
         require_unique([s.id for s in self.strategies], "strategy IDs")
         require_unique([r.id for r in self.verification_requests], "verification request IDs")
         require_unique([r.kind for r in self.verification_requests], "verification request kinds")
@@ -67,9 +66,9 @@ class NonPackageCandidateStrategies(CandidateStrategies):
 
 
 class DecisionContext(Message):
-    # Contesto del singolo controllo semantico, non un nuovo artefatto sostitutivo.
-    # La strategia viene passata al tool come argomento separato. Evidence e report
-    # restano due modelli distinti, accompagnati dalle capacità e policy dell'input.
+    # Context for one semantic check, not a replacement artifact. The strategy is a separate tool
+    # argument. Evidence and report remain distinct models alongside input capabilities and
+    # policies.
     evidence: RuntimeEvidence
     vulnerabilities: VulnerabilityReport
     available_capabilities: list[Text]

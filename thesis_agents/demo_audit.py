@@ -24,7 +24,7 @@ def sha256(path: Path) -> str:
 
 
 def _tool_content(content):
-    # CAMEL 0.2.90 può serializzare il risultato del tool come repr Python.
+    # CAMEL 0.2.90 may serialize a tool result as a Python repr.
     if not isinstance(content, str):
         return content
     try:
@@ -183,7 +183,7 @@ def audit_run(run: Path, expected_input: StaticTelemetry, *, mode: str, model: s
             result["sources_resolved"] = sources_resolved
             check("provenance_mode", provenance.mode == mode and provenance.model == model)
             expected_entities = set(values) - {"provenance"}
-            # Non si segue un filename arbitrario del record: i nomi sono quelli canonici.
+            # Use canonical filenames rather than following an arbitrary filename from the record.
             check(
                 "provenance_hashes",
                 len(provenance.entities) == len(expected_entities)
@@ -226,8 +226,8 @@ def audit_run(run: Path, expected_input: StaticTelemetry, *, mode: str, model: s
 
 
 def _audit_messages(run, values, result):
-    # Contare messaggi di contesto non equivale a contare chiamate: la cronologia
-    # viene ripetuta nelle richieste. Le richieste/tool call sono contate a parte.
+    # Context-message counts are not call counts: request histories repeat messages. Requests and
+    # tool calls are counted separately.
     contexts, decisions = [], []
     roles, calls = Counter(), Counter()
     files = sorted((run / "llm").rglob("*.json"))

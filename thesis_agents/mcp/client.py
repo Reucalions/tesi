@@ -97,8 +97,8 @@ class MCPClient:
         stderr_path: Path | None = None,
     ):
         self.settings = type(settings).model_validate(settings.model_dump())
-        # name -> (input JSON Schema, output JSON Schema). Nessuna discovery libera
-        # di nuovi poteri dell'agente: si usano soltanto i contratti configurati.
+        # name -> (input JSON Schema, output JSON Schema). Discovery does not grant new agent
+        # capabilities; only configured contracts are available.
         self.contracts = contracts
         self.audit = audit or (lambda event: None)
         self._stack = None
@@ -132,7 +132,7 @@ class MCPClient:
             )
             return self
         except BaseException as exc:
-            # Un errore secondario di teardown non deve nascondere il primo errore.
+            # A secondary teardown error must not hide the original error.
             with suppress(Exception):
                 stack.close()
             self._stack = self._session = self._portal = None
@@ -146,8 +146,8 @@ class MCPClient:
                     "endpoint": self.settings.endpoint,
                 }
             )
-            # Gli errori del trasporto possono includere URL/risposte esterne.
-            # Al modello non inoltriamo traceback o contenuti arbitrari del server.
+            # Transport errors may contain external URLs or responses. Do not forward tracebacks or
+            # arbitrary server content to the model.
             raise MCPError("Connessione MCP o discovery dei contratti fallita") from None
 
     def __exit__(self, *exc):
@@ -218,8 +218,8 @@ class MCPClient:
                         if name not in tools:
                             raise MCPError("Tool MCP richiesto assente")
                         actual_input = dict(tools[name].inputSchema)
-                        # FastMCP omette questo vincolo al livello degli argomenti;
-                        # i nostri argomenti sono comunque validati localmente.
+                        # FastMCP omits this constraint at the argument level; arguments are still
+                        # validated locally.
                         actual_input.setdefault("additionalProperties", False)
                         if schema_shape(actual_input) != schema_shape(
                             expected_input
@@ -262,8 +262,8 @@ class MCPClient:
             event.update(status="failed", error_type=type(exc).__name__)
             if isinstance(exc, MCPToolError):
                 event["error_code"] = exc.code
-            # Dopo un timeout il task di trasporto può essere già fallito. Chiudi
-            # anche le risorse residue; un retry richiede una nuova connessione.
+            # After a timeout, the transport task may already have failed. Close remaining resources
+            # as well; retrying requires a new connection.
             self.__exit__(type(exc), exc, exc.__traceback__)
             if isinstance(exc, MCPToolError):
                 raise MCPToolError(exc.code) from None

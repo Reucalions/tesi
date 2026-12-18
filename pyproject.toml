@@ -1,65 +1,65 @@
-# Metadati di packaging e configurazione degli strumenti Python.
-# pip usa questo file per installare il package e le sue dipendenze. I commenti
-# spiegano le scelte; i valori restano quelli del prototipo verificato.
+# Python package metadata and tool configuration.
+# pip uses this file to install the package and its dependencies. Comments explain
+# configuration choices; values remain those of the verified prototype.
 [build-system]
-# setuptools costruisce il package, anche per l'installazione modificabile «-e».
+# setuptools also supports editable installation with -e.
 requires = ["setuptools>=75"]
 build-backend = "setuptools.build_meta"
 
 [project]
-# Nome distribuzione (con trattino) e versione sono distinti dal package importabile
-# thesis_agents (con underscore). L'intervallo Python segue il setup del prototipo.
+# Distribution name/version are separate from the importable thesis_agents package.
+# The Python range follows the prototype's supported environment.
 name = "thesis-agents"
 version = "0.1.0"
 description = "Prototipo CAMEL con contratti Pydantic e tool locali per la tesi"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-  # CAMEL e Pydantic sono fissati per stabilizzare API e contratti del primo MVP.
+  # Pin CAMEL and Pydantic to stabilize the initial MVP's APIs and contracts.
   "camel-ai==0.2.90",
   "pydantic==2.12.0",
-  # MCP 2 non è compatibile con l'import FastMCP usato da questa versione CAMEL.
-  # L'SDK OpenAI è un requisito anche quando i mock di dominio sono tutti locali.
+  # MCP 2 is incompatible with the FastMCP import used by this CAMEL version.
+  # The OpenAI SDK is required even when all domain backends are local mocks.
   "mcp>=1.30,<2",
-  # Il client MCP usa HTTP e un portal AnyIO; il server di prova usa Uvicorn.
-  # Le versioni dell'ambiente restano quelle già presenti in requirements.lock.
+  # The MCP client uses HTTP and an AnyIO portal; test servers use Uvicorn.
+  # Exact environment versions remain pinned in requirements.lock.
   "anyio>=4.5,<5",
   "httpx>=0.28,<1",
-  # Campionamento RSS dei launcher e dei discendenti; stessa versione del lock.
+  # Launcher/child-process RSS sampling, pinned to the locked version.
   "psutil==5.9.8",
   "uvicorn>=0.31,<1",
   "openai>=1.86,<3",
   # Parsing the complete, pinned D3FEND ontology for the offline knowledge service.
   "rdflib==7.6.0",
-  # Caricamento opzionale della configurazione da .env nella CLI.
+  # Optional CLI configuration loading from .env.
   "python-dotenv>=1,<2",
 ]
 
 [project.optional-dependencies]
-# L'extra dev aggiunge test e controlli statici: pip install -e '.[dev]'.
+# The dev extra adds tests and static checks: pip install -e '.[dev]'.
 dev = ["pytest>=8,<10", "ruff>=0.12,<1", "rdflib>=7,<8"]
 
 [project.scripts]
-# Crea il comando di shell «thesis-agents», equivalente alla funzione main del package.
+# Install the thesis-agents shell command, pointing to the package's main function.
 thesis-agents = "thesis_agents.main:main"
 
 [tool.setuptools.packages.find]
-# Include il codice applicativo, evitando di distribuire tests come package di runtime.
+# Package application code without shipping tests as a runtime package.
 include = ["thesis_agents*"]
 
 [tool.setuptools.package-data]
-# La fixture deve essere inclusa nell'installazione per essere letta con importlib.resources.
+# Include fixtures so installed packages can load them through importlib.resources.
 thesis_agents = ["data/*.json"]
 
 [tool.pytest.ini_options]
-# Limita la ricerca automatica dei test alla directory del progetto.
+# Restrict automatic test discovery to the project's test directory.
 testpaths = ["tests"]
 markers = ["mcp_http: test MCP/HTTP con server separati su loopback, senza LLM o servizi cloud"]
 
 [tool.ruff]
-# Le regole sintattiche seguono la versione minima Python supportata.
+# Syntax rules follow the minimum supported Python version.
 target-version = "py311"
 line-length = 100
 
 [tool.ruff.lint]
-# E: stile; F: errori Python; I: import; UP: sintassi moderna; B: errori comuni/bugbear.
+# E: style; F: Python errors; I: imports; UP: modern syntax; B: common bugs.
 select = ["E", "F", "I", "UP", "B"]

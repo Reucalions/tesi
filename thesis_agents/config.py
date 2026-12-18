@@ -1,6 +1,6 @@
-# Configurazione del modello separata dagli agenti e dai tool di dominio.
-# Il chiamante carica eventualmente .env; questo modulo legge soltanto le variabili
-# d'ambiente e costruisce il backend CAMEL richiesto, senza effettuare inferenza.
+# Model configuration is separate from agents and domain tools. The caller may load .env; this
+# module only reads environment variables and constructs the requested CAMEL backend without running
+# inference.
 import math
 import os
 from dataclasses import dataclass, field
@@ -8,9 +8,8 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class ModelSettings:
-    # frozen=True impedisce riassegnazioni accidentali durante un run.
-    # repr=False nasconde la chiave nella rappresentazione dell'oggetto, ma non
-    # cifra il valore: è comunque una credenziale conservata in memoria.
+    # frozen=True prevents accidental reassignment during a run. repr=False hides the key in the
+    # object representation but does not encrypt it; the credential remains in memory.
     model: str
     api_key: str = field(repr=False)
     base_url: str | None = None
@@ -21,8 +20,8 @@ class ModelSettings:
 
     @classmethod
     def from_env(cls) -> "ModelSettings":
-        # Il nome del modello è esplicito; per la chiave si accetta prima il nome
-        # generico del progetto e poi OPENAI_API_KEY per compatibilità di configurazione.
+        # The model name must be explicit. Credentials prefer the project variable, with
+        # OPENAI_API_KEY accepted for configuration compatibility.
         model = os.getenv("LLM_MODEL", "").strip()
         key = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY", "")
         if not model or not key:
@@ -31,8 +30,8 @@ class ModelSettings:
                 "Per verificare solo i tool senza LLM: python main.py --mode fixtures"
             )
         timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "120"))
-        # Il limite riguarda le richieste del backend. La Workforce e ChatAgent
-        # hanno anche limiti propri, configurati nel modulo di orchestrazione.
+        # This timeout applies to backend requests. Workforce and ChatAgent also have their own
+        # limits, configured by the orchestration module.
         if not 0 < timeout <= 600:
             raise ValueError("LLM_TIMEOUT_SECONDS deve essere compreso tra 0 e 600")
         value = os.getenv("LLM_TEMPERATURE", "").strip()
@@ -63,15 +62,15 @@ class ModelSettings:
         return cls(model, key, base_url, timeout, temperature, max_tokens, context_tokens)
 
     def create_backend(self):
-        # L'import locale mantiene la lettura della configurazione indipendente
-        # dall'importazione dell'SDK fino alla costruzione effettiva del backend.
+        # A local import keeps configuration loading independent of the SDK until a backend is
+        # actually constructed.
         from camel.models import ModelFactory
 
         model_config = {}
         if self.temperature is not None:
             model_config["temperature"] = self.temperature
-        # Limita ogni risposta, incluse le richieste di tool. Un output troncato
-        # deve comunque superare i contratti: il limite non completa né ripara JSON.
+        # Limit every response, including tool requests. Truncated output must still satisfy the
+        # contracts; this limit neither completes nor repairs JSON.
         if self.max_tokens is not None:
             model_config["max_tokens"] = self.max_tokens
         if self.context_tokens is not None:
@@ -87,15 +86,15 @@ class ModelSettings:
                 context_tokens=self.context_tokens,
             )
         return ModelFactory.create(
-            # Un URL esplicito seleziona il backend compatibile, utile anche per un
-            # server locale. Altrimenti viene scelto il backend OpenAI di CAMEL.
+            # An explicit URL selects the compatible backend, including local servers. Otherwise,
+            # use CAMEL's OpenAI backend.
             model_platform="openai-compatible-model" if self.base_url else "openai",
             model_type=self.model,
             api_key=self.api_key,
             url=self.base_url,
-            # Omette la temperatura salvo richiesta esplicita: alcuni provider o
-            # modelli non la supportano. Per Ollama la passiamo nel payload HTTP,
-            # senza dipendere dal default dell'endpoint compatibile OpenAI.
+            # Omit temperature unless explicitly configured: some providers or models do not support
+            # it. For Ollama, include it in the HTTP payload instead of relying on the
+            # OpenAI-compatible endpoint default.
             model_config_dict=model_config,
             timeout=self.timeout,
             max_retries=1,

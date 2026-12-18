@@ -35,8 +35,8 @@ def validate_response(payload: dict, request: AssessmentRequest, expected_kind: 
         raise ValueError("Il matching riguarda un asset diverso dalla richiesta")
     assessments = result.assessment.results
     eligible = [m for m in result.matching.matches if m.confidence == "high"]
-    # La baseline esclude dalla valutazione i match sotto soglia e gli asset
-    # privi di match ammissibili. Restano visibili nel risultato di matching.
+    # The baseline excludes below-threshold matches and assets without eligible matches from
+    # assessment. They remain visible in matching results.
     if len(assessments) != int(bool(eligible)):
         raise ValueError("Numero di asset valutati incoerente con la policy")
     if assessments and assessments[0].asset != asset:

@@ -44,8 +44,8 @@ class CTILookupEvidence(Message):
     backend_kind: Literal["real", "mock"]
     backend: Literal["cve2owl-symbolic-v1"]
     observed_software: SoftwareObservation
-    # Nessun alias automatico: la query preserva il nome osservato. L'identità
-    # restituita dal KG è documentata separatamente e può restare ambigua.
+    # No automatic aliases: preserve the observed name in the query. The KG identity is recorded
+    # separately and may remain ambiguous.
     identity_status: Literal["resolved", "ambiguous", "no_match"]
     identities: list[CTIIdentity]
     assessments: list[CTICVEAssessment]

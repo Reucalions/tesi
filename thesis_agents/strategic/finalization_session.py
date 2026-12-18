@@ -244,6 +244,8 @@ class NativeFinalizationSession:
                 self._finalized[cve] = response.model_copy(deep=True)
                 return response.model_dump(mode="json", by_alias=True)
             except BaseException:
+                # A remote write may already have committed. Stop this session rather than
+                # replaying the request.
                 self._failed = True
                 raise
 
@@ -261,6 +263,7 @@ class NativeFinalizationSession:
                 response = self.client.get_finalization(
                     original.record.document.ranking_decision_id, original.record.finalization_id
                 )
+                # A fresh backend read must match the complete receipt and recorded document.
                 if response != original:
                     raise ValueError(
                         "Independent finalization readback differs from original receipt/record"

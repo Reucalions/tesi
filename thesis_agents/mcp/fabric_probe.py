@@ -28,8 +28,8 @@ def main():
     )
     ontology = args.ontology.read_text()
     record = json.loads(args.provenance.read_text())
-    # L'ontologia e i due individui determinano la chiave di analisi, separata
-    # dai nomi TBox condivisi e quindi riutilizzabile senza collisioni tra casi.
+    # The ontology and two individuals determine the analysis key, separate from shared TBox names
+    # and reusable across cases without collisions.
     ontology_key = "analysis:" + digest(
         {
             "ontology": ontology,

@@ -43,7 +43,7 @@ from thesis_agents.tools.vulnerability_mock import MockVulnerabilityTool
 
 
 def strategic_fault(server, fault, data_dir):
-    # I guasti mantengono schemi corretti per esercitare i controlli sui riferimenti.
+    # Faults preserve valid schemas to exercise reference-consistency checks.
     service, _, error = fault.partition(":")
 
     def metadata(request, backend):
@@ -161,7 +161,7 @@ def main():
             @server.tool(name=LOOKUP_TOOL)
             async def faulty(software: SoftwareObservation) -> LookupResponse:
                 if args.fault == "disconnect":
-                    os._exit(2)  # Solo il processo server di prova viene terminato.
+                    os._exit(2)  # Terminate only the test-server process.
                 if args.fault == "timeout":
                     await asyncio.sleep(10)
                 if args.fault == "tool-error":
@@ -178,7 +178,7 @@ def main():
                     result=result,
                 )
 
-    # Il socket è riservato dal processo padre: nessuna gara per una porta libera.
+    # The parent reserves the socket, avoiding a race for a free port.
     with socket.socket(fileno=args.fd) as listener:
         uvicorn.Server(uvicorn.Config(server.streamable_http_app(), log_level="error")).run(
             sockets=[listener]

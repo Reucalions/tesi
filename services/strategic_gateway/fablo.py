@@ -71,7 +71,7 @@ class FabloClient:
                 else {}
             )
             response = self.http.post(path, json=body, headers=headers)
-            # 202 non viene trattato come una transazione completata.
+            # HTTP 202 is not treated as a completed transaction.
             if response.status_code != 200:
                 raise FabloError(f"Fablo HTTP {response.status_code}; operation not verified")
             data = response.json()

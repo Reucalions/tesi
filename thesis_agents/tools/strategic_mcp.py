@@ -84,7 +84,7 @@ class MCPProvenanceTool:
     def __init__(self, client: MCPClient, receipt_path: Path):
         self.client = client
         self.receipt_path = receipt_path
-        # Il record descrive il canale configurato; la ricevuta identifica il servizio.
+        # The record describes the configured channel; the receipt identifies the service.
         self.backend = f"mcp-provenance-{client.settings.expected_kind}-v1"
 
     def record_provenance(self, record: ProvenanceRecord) -> dict:
@@ -103,7 +103,8 @@ class MCPProvenanceTool:
             return receipt
 
         receipt = self.client.call_tool(PROVENANCE_TOOL, arguments, parse)
-        # Sidecar separato: il documento inviato non può contenere la propria ricevuta.
+        # Keep the receipt in a separate sidecar: a submitted document cannot contain its own
+        # receipt.
         payload = receipt.model_dump_json(indent=2) + "\n"
         if self.receipt_path.exists():
             if self.receipt_path.read_text(encoding="utf-8") != payload:

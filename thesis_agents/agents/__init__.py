@@ -1,4 +1,4 @@
-# Package delle definizioni dei quattro ruoli: ogni modulo espone PROMPT e TOOLS.
-# Gli oggetti ChatAgent vengono costruiti in orchestration/workforce.py, non qui.
-# Questa separazione permette di leggere le responsabilità senza duplicare il setup SDK.
+# Definitions of the four prototype roles: each module exposes PROMPT and TOOLS. ChatAgent instances
+# are constructed in orchestration/workforce.py. This separation keeps responsibilities readable
+# without duplicating SDK setup.
 """The four domain roles are real CAMEL ChatAgent instances."""

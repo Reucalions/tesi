@@ -1,8 +1,7 @@
-# Stato autorevole di un singolo run e confine fra agenti e backend sostituibili.
-# I tool pubblici validano JSON, applicano i vincoli fra artefatti e salvano file.
-# Gli agenti non modificano direttamente lo stato: usano pubblicazioni per ruolo
-# e leggono copie serializzate con get_context. Le docstring dei tool sono anche
-# usate da CAMEL per descriverli al modello; le spiegazioni aggiuntive sono commenti.
+# Authoritative state for one run and the boundary between agents and replaceable backends. Public
+# tools validate JSON, enforce cross-artifact constraints, and save files. Agents publish through
+# role-specific methods and read serialized copies through get_context rather than mutating state.
+# Tool docstrings also describe tools to CAMEL; additional developer explanations remain comments.
 import hashlib
 import json
 from datetime import UTC, datetime
@@ -52,10 +51,10 @@ from thesis_agents.tools.ranking_mock import MockRankingTool, build_graph
 from thesis_agents.tools.semantic_mock import MockSemanticTool
 from thesis_agents.tools.vulnerability_mock import MockVulnerabilityTool
 
-# T conserva per il type checker il tipo del modello passato a require/_commit.
+# T preserves the model type passed to require/_commit for the type checker.
 T = TypeVar("T", bound=BaseModel)
-# Registro degli otto output: usato per esportare gli schemi e verificare il run.
-# input.json è una copia aggiuntiva dell'ingresso, non uno degli otto risultati.
+# Registry of eight outputs, used for schema export and run verification. input.json is an
+# additional input copy, not one of these eight results.
 ARTIFACT_SCHEMAS = {
     "runtime_evidence": RuntimeEvidence,
     "vulnerability_report": VulnerabilityReport,
@@ -67,8 +66,8 @@ ARTIFACT_SCHEMAS = {
     "provenance": ProvenanceRecord,
 }
 
-# Produttori dei tre input strategici: metadati del contesto, non nuovi artefatti.
-# La provenienza completa viene registrata separatamente dopo la decisione.
+# Producers of the three strategic inputs are context metadata, not extra artifacts. Full provenance
+# is recorded separately after the decision.
 ARTIFACT_PRODUCERS = {name: ARTIFACT_OWNERS[name] for name in ROLE_INPUTS["StrategicAgent"]}
 
 
@@ -93,8 +92,8 @@ class ArtifactSession:
         semantic_tool: SemanticTool | None = None,
         provenance_tool: ProvenanceTool | None = None,
     ):
-        # Una directory non vuota potrebbe contenere risultati di un altro run:
-        # si rifiuta il riuso, così non si mescolano evidenze e decisioni precedenti.
+        # A nonempty directory may hold another run's results. Reject reuse to keep evidence and
+        # earlier decisions separate.
         if mode not in ("camel", "fixtures", "deterministic"):
             raise ValueError("Unknown execution mode")
         if mode == "deterministic" and (
@@ -115,7 +114,7 @@ class ArtifactSession:
             raise ValueError(f"Output directory must be empty: {output_dir}")
         self.output_dir = output_dir
         self.case = case.model_copy(deep=True)
-        # La copia profonda separa l'input interno da eventuali modifiche del chiamante.
+        # Deep-copy input to isolate session state from subsequent caller changes.
         self.mode = mode
         self.model = model
         self.run_id = f"run-{uuid4().hex}"
@@ -128,22 +127,22 @@ class ArtifactSession:
         self._telemetry_snapshot: TelemetrySnapshot | None = None
         self._telemetry_evidence: RuntimeEvidence | None = None
         self.vulnerability_tool = vulnerability_tool or MockVulnerabilityTool()
-        # Dependency injection: i backend forniti rispettano i Protocol del progetto.
-        # In loro assenza si usano i mock; gli agenti invocano le stesse interfacce.
+        # Dependency injection: supplied backends satisfy the project's Protocol interfaces. Use
+        # mocks when none are supplied; agents call the same interfaces.
         self.ranking_tool = ranking_tool or MockRankingTool()
         self.semantic_tool = semantic_tool or MockSemanticTool()
         self.provenance_tool = provenance_tool or MockProvenanceTool(output_dir)
         self._artifacts: dict[str, BaseModel] = {}
-        # _lookup memorizza il risultato autorevole del backend prima che l'agente
-        # lo pubblichi. _validation accumula i tentativi, inclusi quelli rifiutati.
+        # _lookup caches the authoritative backend response before agent publication. _validation
+        # accumulates attempts, including rejections.
         self._lookup: VulnerabilityReport | None = None
         self._validation = SemanticValidationReport(validations=[])
         self._provenance_receipt: dict | None = None
         self._commit("input", self.case)
 
     def _commit(self, name: str, value: T) -> T:
-        # Pubblicazione idempotente: ripetere gli stessi dati è consentito, cambiarli
-        # dopo la prima scrittura no. Questo permette retry senza riscrivere le evidenze.
+        # Publication is idempotent: identical retries are allowed, but changing data after the
+        # first write is forbidden. Retries therefore preserve evidence.
         if name in self._artifacts:
             if self._artifacts[name] != value:
                 raise ValueError(f"Artifact {name} is immutable once published")
@@ -151,8 +150,8 @@ class ArtifactSession:
         path = self.output_dir / f"{name}.json"
         with path.open("x", encoding="utf-8") as stream:
             stream.write(value.model_dump_json(indent=2) + "\n")
-        # Non conserviamo l'oggetto del chiamante: una successiva modifica a liste
-        # o campi annidati non deve cambiare retroattivamente ciò che è stato pubblicato.
+        # Do not retain caller-owned objects: later changes to lists or nested fields must not alter
+        # an existing publication.
         self._artifacts[name] = value.model_copy(deep=True)
         return value
 
@@ -161,9 +160,8 @@ class ArtifactSession:
         return ARTIFACT_SCHEMAS[name]
 
     def require(self, name: str, schema: type[T]) -> T:
-        # Un prerequisito mancante è un errore, non un valore predefinito inventato.
-        # La ricostruzione tramite model_validate restituisce una copia tipizzata
-        # e riesegue i controlli dello schema anche sui dati già presenti in memoria.
+        # A missing prerequisite is an error, not an invented default. Reconstructing through
+        # model_validate returns a typed copy and reruns schema checks even for in-memory data.
         if name not in self._artifacts:
             raise ValueError(f"Missing prerequisite artifact: {name}")
         return schema.model_validate(self._artifacts[name].model_dump())
@@ -175,9 +173,9 @@ class ArtifactSession:
             dict: Separate artifacts and their producers. StrategicAgent must read
                 runtime_evidence, vulnerability_report and candidate_strategies individually.
         """
-        # Ogni artefatto rimane sotto la propria chiave. model_dump produce dati
-        # serializzabili separati dai modelli interni; i consumatori non ricevono
-        # riferimenti mutabili allo stato. Sono esposti solo produttori già pubblicati.
+        # Each artifact retains its own key. model_dump returns serializable data separate from
+        # internal models, without mutable state references. Expose producers only for artifacts
+        # already published.
         context = {
             "run_id": self.run_id,
             "mode": self.mode,
@@ -198,8 +196,8 @@ class ArtifactSession:
                 for k in ("runtime_evidence", "vulnerability_report", "candidate_strategies")
             },
         }
-        # Lo schema esposto per la pubblicazione dipende dalla fonte. I dati
-        # salvati e letti dagli altri agenti restano nello schema RuntimeEvidence.
+        # The publication schema depends on the source. Stored data and downstream reads continue to
+        # use RuntimeEvidence.
         context["schemas"]["runtime_evidence"] = runtime_publication_schema(
             self.case
         ).model_json_schema()
@@ -259,8 +257,8 @@ class ArtifactSession:
         self,
     ) -> tuple[RuntimeEvidence, VulnerabilityReport, CandidateStrategies]:
         """Validate each producer's artifact independently, never a chain summary."""
-        # Tre letture distinte mantengono l'evidenza di TelemetryAgent indipendente
-        # dal rapporto e dalle strategie, anche se queste sono già state generate.
+        # Three separate reads keep TelemetryAgent evidence independent of the report and
+        # strategies, even when those outputs already exist.
         self._verify_supply_chain_snapshot()
         self._verify_package_verification_context()
         return (
@@ -284,8 +282,8 @@ class ArtifactSession:
                 raise ValueError("Call collect_runtime_evidence and preserve its exact evidence")
             self._verify_telemetry_snapshot()
             return self._commit("runtime_evidence", evidence).model_dump(mode="json")
-        # Pydantic controlla struttura e tipi; questo confronto aggiunge il controllo
-        # semantico minimo: il modello non può alterare software/versione o fatti booleani.
+        # Pydantic checks structure and types. This comparison adds a basic semantic constraint: the
+        # model cannot change software/version or Boolean facts.
         case = self.case
         if (
             evidence.service_name != case.service_name
@@ -322,7 +320,7 @@ class ArtifactSession:
             ) as stream:
                 stream.write(snapshot.model_dump_json(indent=2) + "\n")
             self._telemetry_snapshot = snapshot.model_copy(deep=True)
-        # Una query vuota/ambigua conserva lo snapshot per diagnosi, senza pubblicare.
+        # Retain empty or ambiguous lookup snapshots for diagnosis without publishing a report.
         self._telemetry_evidence = evidence_from_snapshot(self._telemetry_snapshot)
         self._verify_telemetry_snapshot()
         return self._telemetry_evidence.model_dump(mode="json")
@@ -354,8 +352,8 @@ class ArtifactSession:
         evidence = self.require("runtime_evidence", RuntimeEvidence)
         self._verify_telemetry_snapshot()
         if self._lookup is None:
-            # Nel primo MVP c'è una sola osservazione software. Il lookup riceve
-            # quella pubblicata, non un nome di pacchetto proposto liberamente dall'LLM.
+            # The initial MVP has one software observation. Lookup receives the published
+            # observation, not a package name freely proposed by the LLM.
             if isinstance(self.vulnerability_tool, RuntimeVulnerabilityTool):
                 if self._telemetry_snapshot is None:
                     raise ValueError("Runtime vulnerability lookup requires verified telemetry")
@@ -364,8 +362,8 @@ class ArtifactSession:
                 )
             else:
                 result = self.vulnerability_tool.lookup_vulnerabilities(evidence.software[0])
-            # Ricontrolla anche i backend Python: gli adapter remoti non sono
-            # l'unico confine possibile e un modello annidato può essere mutato.
+            # Recheck Python backends as well: remote adapters are not the only boundary, and nested
+            # models may have been mutated.
             result = LookupResult.model_validate(result.model_dump())
             report = VulnerabilityReport(
                 asset_id=evidence.service_name,
@@ -408,8 +406,8 @@ class ArtifactSession:
         """
         self.require("runtime_evidence", RuntimeEvidence)
         report = VulnerabilityReport.model_validate_json(payload)
-        # Il confronto con la cache impedisce all'agente di inventare CVE o cambiare
-        # CVSS/confidenza. La pubblicazione crea un report autonomo; non tocca evidence.
+        # Comparing against the cache prevents invented CVEs or altered CVSS/confidence. Publication
+        # creates a separate report and leaves evidence intact.
         if self._lookup is None or report != self._lookup:
             raise ValueError("Call lookup_vulnerabilities and preserve its exact report")
         self._verify_report_evidence(report)
@@ -493,8 +491,8 @@ class ArtifactSession:
         elif candidates.verification_requests:
             raise ValueError("Package verification requests require Ubuntu package evidence")
         known = {v.cve_id for v in report.vulnerabilities}
-        # Le strategie devono riferirsi a CVE note. Con lookup non supportato si
-        # richiede un set vuoto: non si scambia la mancanza di dati per una diagnosi.
+        # Strategies must reference known CVEs. Unsupported lookup requires an empty set; lack of
+        # data is not a diagnosis.
         if known and not candidates.strategies:
             raise ValueError("Generate at least one strategy for the known vulnerability")
         if not known and candidates.strategies:
@@ -615,8 +613,8 @@ class ArtifactSession:
             dict: ArgumentationGraph built from the candidates' estimates.
         """
         _, _, candidates = self._require_strategic_inputs()
-        # Il tool proietta le candidate nel grafo; non modifica le loro stime e non
-        # calcola la classifica. Gli altri due input devono comunque essere disponibili.
+        # Project candidates into the graph without changing estimates or computing rankings. Both
+        # other strategic inputs must still be available.
         graph = build_graph(candidates, f"graph:{self.run_id}")
         return self._commit("argumentation_graph", graph).model_dump(mode="json")
 
@@ -630,8 +628,8 @@ class ArtifactSession:
         if "ranking" in self._artifacts:
             return self.require("ranking", RankingResult).model_dump(mode="json")
         result = RankingResult.model_validate(self.ranking_tool.rank_graph(graph).model_dump())
-        # Oltre alla validità del modello, il risultato deve riferirsi esattamente
-        # al grafo e alle strategie di questo run, anche con un backend sostitutivo.
+        # Beyond model validity, the response must match this run's graph and strategies exactly,
+        # including with a substituted backend.
         ids = {a.strategy_id for a in graph.arguments if a.kind == "strategy"}
         if result.graph_id != graph.id or {r.strategy_id for r in result.ranking} != ids:
             raise ValueError("Ranking backend returned an unrelated graph or candidate set")
@@ -655,22 +653,22 @@ class ArtifactSession:
                 "Then call record_provenance."
             )
         for previous in self._validation.validations:
-            # Un retry restituisce la validazione già ottenuta senza aggiungere
-            # un secondo tentativo né richiamare il backend per la stessa strategia.
+            # An identical retry returns the cached validation without adding another attempt or
+            # calling the backend again for that strategy.
             if previous.strategy_id == strategy_id:
                 return previous.model_dump(mode="json")
         if any(v.valid for v in self._validation.validations):
             raise ValueError("The first accepted candidate has already been found")
         index = len(self._validation.validations)
-        # Il numero di tentativi identifica il prossimo candidato: non è ammesso
-        # saltare il primo classificato o continuare dopo un candidato accettato.
+        # The attempt count identifies the next candidate. Skipping the first-ranked entry or
+        # continuing after acceptance is forbidden.
         if index >= len(ranking.ranking) or ranking.ranking[index].strategy_id != strategy_id:
             raise ValueError("Validate strategies in ranking order without skipping candidates")
         candidates = self.require("candidate_strategies", CandidateStrategies)
         strategy = next(s for s in candidates.strategies if s.id == strategy_id)
         context = DecisionContext(
-            # Il validatore riceve la strategia separata dal contesto, che include
-            # evidence, report e capacità/policy del caso; non riceve un riassunto LLM.
+            # Pass the strategy separately from its context, which includes evidence, report, and
+            # scenario capabilities/policies, rather than an LLM summary.
             evidence=self.require("runtime_evidence", RuntimeEvidence),
             vulnerabilities=self.require("vulnerability_report", VulnerabilityReport),
             available_capabilities=self.case.available_capabilities,
@@ -686,8 +684,8 @@ class ArtifactSession:
         self._validation.validations.append(result)
         path = self.output_dir / "semantic_validation.json"
         temporary = path.with_suffix(".tmp")
-        # Questo è l'unico report aggiornato progressivamente. La scrittura su un
-        # temporaneo seguita da replace evita di esporre un JSON scritto solo a metà.
+        # This is the only progressively updated report. Write a temporary file and replace it
+        # atomically to avoid exposing partial JSON.
         temporary.write_text(self._validation.model_dump_json(indent=2) + "\n", encoding="utf-8")
         temporary.replace(path)
         self._artifacts["semantic_validation"] = self._validation.model_copy(deep=True)
@@ -711,25 +709,25 @@ class ArtifactSession:
         ranking = self.require("ranking", RankingResult)
         evidence, report, candidates = self._require_strategic_inputs()
         self._verify_telemetry_snapshot()
-        # Una validazione positiva da sola non basta: la decisione deve continuare
-        # a riferirsi alle candidate pubblicate e a entrambi gli artefatti di origine.
+        # Positive validation alone is insufficient: the decision must still reference published
+        # candidates and both original source artifacts.
         if {r.strategy_id for r in ranking.ranking} != {s.id for s in candidates.strategies}:
             raise ValueError("Final decision ranking must match the published candidate strategies")
         accepted = next((v for v in self._validation.validations if v.valid), None)
-        # Lo StrategicAgent fornisce ID e spiegazione, ma non può imporre score,
-        # ranking o esito semantico: questi valori vengono copiati dai risultati dei tool.
+        # StrategicAgent supplies the ID and explanation but cannot override scores, ranking, or
+        # semantic outcomes; those values come from tool results.
         expected_id = accepted.strategy_id if accepted else None
         if selected_strategy_id != expected_id:
             raise ValueError("Select exactly the first semantically accepted strategy")
         if accepted is None and len(self._validation.validations) != len(ranking.ranking):
             raise ValueError("Validate every ranked strategy before declaring none acceptable")
         if "semantic_validation" not in self._artifacts:
-            # Anche un ranking vuoto produce un report di validazione vuoto,
-            # mantenendo completo e uniforme l'insieme degli otto artefatti.
+            # An empty ranking still produces an empty validation report, preserving a complete,
+            # uniform set of eight artifacts.
             self._commit("semantic_validation", self._validation)
         status = "selected" if accepted else "no_valid_strategy"
         if report.lookup_status in ("unsupported", "ambiguous", "no_match", "not_evaluable"):
-            # «Nessuna strategia valida» e «dati insufficienti» sono esiti diversi.
+            # No valid strategy and insufficient evidence are distinct outcomes.
             status = "insufficient_evidence"
         elif report.lookup_status == "no_findings":
             status = "no_findings"
@@ -806,12 +804,12 @@ class ArtifactSession:
         self._verify_supply_chain_snapshot()
         self._verify_package_verification_context()
         if "provenance" in self._artifacts:
-            # Un retry restituisce anche l'identità/digest della ricevuta remota,
-            # senza ripetere una scrittura di cui abbiamo già conferma.
+            # Retries also return the remote receipt identity and digest without repeating an
+            # already confirmed write.
             return dict(self._provenance_receipt)
         stages = [
-            # Proiezione dichiarativa delle dipendenze di dominio. Non è un log
-            # di tutte le chiamate LLM o dei retry; collega used/generated ai file.
+            # Declarative projection of domain dependencies, linking used/generated entities to
+            # files. This is not a log of every LLM call or retry.
             ("telemetry", "TelemetryAgent", ["input"], ["runtime_evidence"]),
             ("lookup", "VulnerabilityAgent", ["runtime_evidence"], ["vulnerability_report"]),
             (
@@ -849,8 +847,8 @@ class ArtifactSession:
             ),
         ]
         entities = [
-            # L'hash riguarda i byte realmente salvati, inclusi indentazione e newline.
-            # Serve a confrontare i contenuti, ma non costituisce una firma digitale.
+            # Hash the bytes actually saved, including indentation and newlines. The digest supports
+            # content comparison but is not a digital signature.
             ProvenanceEntity(
                 id=name,
                 filename=f"{name}.json",
@@ -966,8 +964,8 @@ class ArtifactSession:
             )
             next(stage for stage in stages if stage[0] == "candidates")[2].append(name)
         record = ProvenanceRecord(
-            # La modalità fixtures rende esplicito che i produttori erano dati di
-            # prova; evita di attribuire a un LLM output che non ha generato.
+            # Fixture mode explicitly identifies test-data producers, avoiding attribution of
+            # outputs to an LLM that did not generate them.
             run_id=self.run_id,
             mode=self.mode,
             model=self.model,
@@ -988,9 +986,8 @@ class ArtifactSession:
             ),
         )
         receipt = self.provenance_tool.record_provenance(record)
-        # Un futuro backend potrebbe persistere altrove: la sessione conserva
-        # comunque una copia locale, verificando quella eventualmente già scritta.
-        # Keep the local artifact even if a future backend stores provenance remotely.
+        # A future backend may persist provenance elsewhere. Keep a local session copy and verify
+        # any file already written.
         path = self.output_dir / "provenance.json"
         if not path.exists():
             self._commit("provenance", record)
@@ -1002,8 +999,8 @@ class ArtifactSession:
         return receipt
 
     def assert_complete(self) -> FinalDecision:
-        # Controllo finale su presenza, schema e corrispondenza memoria/file. Non
-        # basta che il task CAMEL termini con DONE o che esista final_decision.json.
+        # Completion checks presence, schema validity, and agreement between memory and files. A
+        # CAMEL DONE status or final_decision.json alone is insufficient.
         self._verify_telemetry_snapshot()
         self._verify_supply_chain_snapshot()
         for name, schema in ARTIFACT_SCHEMAS.items():
@@ -1020,8 +1017,8 @@ class ArtifactSession:
             if receipt != self._provenance_receipt:
                 raise ValueError("Stored provenance receipt differs from validated state")
         decision = self.require("final_decision", FinalDecision)
-        # Ricostruisce la spiegazione dalle fonti: non basta che riferimenti e
-        # testo abbiano la forma corretta o che file e memoria coincidano.
+        # Rebuild explanations from their sources. Well-formed references/text and matching
+        # file/memory contents alone do not establish correctness.
         if decision.explanation_method != "artifact-derived-v1" or (
             decision.explanation_claims != self._decision_claims(decision.selected_strategy_id)
         ):
@@ -1030,6 +1027,6 @@ class ArtifactSession:
 
 
 def json_payload(value: BaseModel | dict) -> str:
-    # Uniforma la preparazione dei payload per i tool: modelli Pydantic o dizionari
-    # diventano una stringa JSON, poi nuovamente validata al confine di pubblicazione.
+    # Normalize tool payloads: serialize Pydantic models or dictionaries as JSON strings, then
+    # validate them again at publication boundaries.
     return value.model_dump_json() if isinstance(value, BaseModel) else json.dumps(value)

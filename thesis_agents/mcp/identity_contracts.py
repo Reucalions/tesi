@@ -54,7 +54,7 @@ class IdentityResolution(Message):
     resolver_sha256: SHA256
     status: Literal["resolved", "ambiguous", "no_match", "insufficient_evidence", "unreviewed"]
     normalized_query: SoftwareQuery | None
-    # Un gruppo può conservare più identità lessicali del medesimo prodotto.
+    # A group may retain several lexical identities for the same product.
     group_id: Literal["apache:http_server"] | None
     selected_identity_ids: list[Text]
     candidates: list[IdentityCandidate]

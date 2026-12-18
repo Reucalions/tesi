@@ -15,7 +15,7 @@ from pydantic import Field
 from thesis_agents.schemas.base import Message, Text
 from thesis_agents.schemas.telemetry_source import SHA256, RecordedApacheContext
 
-# Solo il messaggio di avvio di mpm_prefork, non banner arbitrari o righe YAML.
+# Accept only the mpm_prefork startup message, not arbitrary banners or YAML lines.
 STARTUP = re.compile(
     r"^\[(?P<time>[^\]\r\n]+)\] \[mpm_prefork:notice\] \[pid \d+\] "
     r"AH00163: Apache/(?P<version>\d+\.\d+\.\d+) \(Ubuntu\) "
@@ -24,7 +24,7 @@ STARTUP = re.compile(
 
 
 class SourceFile(Message):
-    path: Text  # Configurazione server: non serializzata nella risposta HTTP.
+    path: Text  # Server configuration is never serialized into the HTTP response.
     sha256: SHA256
 
 
@@ -104,8 +104,8 @@ class ApacheSource:
         match = STARTUP.fullmatch(body)
         if match is None:
             return None
-        # Questo adattatore tratta export privi di identità strumentata. Non
-        # sostituisce service.name o altre attribuzioni già presenti nella risorsa.
+        # This adapter handles exports without instrumented identity. It does not replace
+        # service.name or other resource attributes already present.
         if resource.get("attributes"):
             raise ValueError("Recorded Apache binding cannot replace resource attributes")
         originals = self.lines.get(body, [])
@@ -114,7 +114,7 @@ class ApacheSource:
         return {
             "service_name": self.context.service,
             "service_instance_id": self.context.scope_id,
-            "package": "Apache",  # Nome letterale: nessun alias CTI implicito.
+            "package": "Apache",  # Use the literal name without implicit CTI aliases.
             "version": match["version"],
             "identity_basis": "recorded-apache-startup",
             "original_log": {**originals[0], "event_time_text": match["time"]},
@@ -144,7 +144,7 @@ def prepare_binding(export: Path, members: Path, output: Path):
             if p.is_file()
         ],
     )
-    # La scrittura esclusiva impedisce di cambiare silenziosamente una fonte fissata.
+    # Exclusive writes prevent silent changes to a pinned source.
     with output.open("x") as stream:
         stream.write(binding.model_dump_json(indent=2) + "\n")
     return binding

@@ -20,6 +20,7 @@ class PhaseToolCompatibleModel(BoundedCompatibleModel):
     def _prepare_request_config(self, tools=None):
         config = super()._prepare_request_config(tools)
         if tools and len(tools) == 1:
+            # Phase policy selects the authorized tool; the model still supplies its arguments.
             config["tool_choice"] = {
                 "type": "function",
                 "function": {"name": tools[0]["function"]["name"]},

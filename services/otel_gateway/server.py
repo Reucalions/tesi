@@ -23,7 +23,7 @@ from thesis_agents.schemas.telemetry_source import (
 )
 
 if __name__ == "__main__" and not __package__:
-    # Mantiene il comando storico `python services/otel_gateway/server.py`.
+    # Preserve the established python services/otel_gateway/server.py entry point.
     from apache_recorded import ApacheSource
 else:
     from services.otel_gateway.apache_recorded import ApacheSource
@@ -67,8 +67,8 @@ def identify(resource, record):
             ),
         }
     body = record.get("body", {}).get("stringValue", "")
-    # La baseline contiene log strutturati del Collector: il JSON della risorsa
-    # è nel body, non negli attributi OTEL esterni (che descrivono solo l'host).
+    # The baseline contains structured Collector logs: resource JSON is in the body, while outer
+    # OTEL attributes describe only the host.
     start = body.find("{")
     if start < 0:
         return None
@@ -107,8 +107,8 @@ def read_snapshot(
         current = path.stat()
     if len(raw) > MAX_FILE_BYTES:
         raise ValueError("Export exceeds 16 MiB; rotate or partition it before querying")
-    # Controlla sia il descrittore letto sia il percorso: una rotazione può
-    # sostituire il file senza modificare il descrittore già aperto.
+    # Check both the open descriptor and the path: rotation can replace a file without changing the
+    # existing descriptor.
     signatures = {
         (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
         for stat in (before, after, current)
@@ -214,7 +214,7 @@ def handler_for(path, source_id, acquisition, apache_binding=None):
                     apache_binding=apache_binding,
                 )
             except (ValueError, OSError, KeyError, TypeError, AttributeError):
-                # Il client non riceve percorsi filesystem o frammenti di log.
+                # Do not expose filesystem paths or log fragments to the client.
                 self.send_json(422, {"error": "invalid_query_or_export"})
                 return
             self.send_json(200, result.model_dump(mode="json"))

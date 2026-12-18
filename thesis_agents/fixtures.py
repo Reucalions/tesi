@@ -1,6 +1,6 @@
-# Dimostrazione ripetibile degli stessi contratti usati dagli agenti CAMEL.
-# Qui le proposte sono dati prefissati: il flusso procedurale riguarda soltanto
-# la prova senza LLM e non sostituisce l'orchestrazione multi-agente del prototipo.
+# Repeatable demonstration of the same contracts used by CAMEL agents. Proposals here are fixed
+# data: procedural control applies only to the non-LLM check and does not replace the prototype's
+# multi-agent orchestration.
 """Contract demonstration only. This module does NOT simulate a real CAMEL run."""
 
 from thesis_agents.orchestration.artifacts import ArtifactSession, json_payload
@@ -9,8 +9,8 @@ from thesis_agents.schemas.countermeasure import CountermeasureCandidate
 
 
 def fixture_evidence(session: ArtifactSession) -> RuntimeEvidence:
-    # Copia i fatti del caso in un oggetto tipizzato, assegnando E1 all'osservazione
-    # software. Non aggiunge misurazioni né deduce che un exploit sia stato eseguito.
+    # Copy scenario facts into a typed object, assigning E1 to the software observation. This adds
+    # no measurements and does not infer that an exploit ran.
     case = session.case
     return RuntimeEvidence(
         service_name=case.service_name,
@@ -26,13 +26,13 @@ def fixture_evidence(session: ArtifactSession) -> RuntimeEvidence:
 
 
 def fixture_candidates(cves: list[str]) -> CandidateStrategies:
-    # Senza CVE note manca il fondamento per proporre strategie: il set è vuoto.
-    # Il normale flusso CAMEL genera invece le candidate tramite CountermeasureAgent.
+    # Without known CVEs there is no basis for strategies, so return an empty set. Normal CAMEL
+    # execution generates candidates through CountermeasureAgent.
     if not cves:
         return CandidateStrategies(strategies=[])
     specs = [
-        # Ogni tupla contiene ID, categoria, beneficio stimato, impatto operativo,
-        # prerequisiti e descrizione. I numeri servono ai test, non sono misure reali.
+        # Each tuple contains an ID, category, estimated benefit, operational impact, prerequisites,
+        # and description. Numbers are test inputs, not empirical measurements.
         (
             "S_UPGRADE",
             "upgrade",
@@ -67,8 +67,8 @@ def fixture_candidates(cves: list[str]) -> CandidateStrategies:
         ),
     ]
     return CandidateStrategies(
-        # Anche i dati statici attraversano Pydantic: una fixture incoerente deve
-        # fallire come una proposta malformata prodotta da un agente.
+        # Static data also pass through Pydantic: an inconsistent fixture must fail just like a
+        # malformed agent proposal.
         strategies=[
             CountermeasureCandidate(
                 id=id_,
@@ -87,21 +87,21 @@ def fixture_candidates(cves: list[str]) -> CandidateStrategies:
 
 
 def run_fixtures(session: ArtifactSession):
-    # Il controllo di modalità impedisce di registrare questa dimostrazione come
-    # una vera esecuzione CAMEL nella provenienza del run.
+    # The mode check prevents this demonstration from being recorded as a real CAMEL run in
+    # provenance.
     if session.mode != "fixtures":
         raise ValueError("Fixture runs must explicitly use mode=fixtures")
     session.publish_runtime_evidence(json_payload(fixture_evidence(session)))
-    # Il report nasce sempre dal tool di lookup: non si costruisce una scorciatoia
-    # che aggiri la dipendenza software/versione dall'evidenza pubblicata.
+    # Always obtain the report through lookup so the published software/version evidence remains a
+    # required dependency.
     report = session.lookup_vulnerabilities()
     session.publish_vulnerability_report(json_payload(report))
     candidates = fixture_candidates([v["cve_id"] for v in report["vulnerabilities"]])
     session.publish_candidate_strategies(json_payload(candidates))
     session.build_argumentation_graph()
     ranking = session.rank_graph()
-    # La classifica proviene dal backend. Si prova il primo elemento, poi si passa
-    # al successivo solo se rifiutato: None rimane valido se nessuno è accettabile.
+    # The backend supplies the ranking. Try its first entry, advancing only after rejection. None
+    # remains valid when no candidate is acceptable.
     selected = None
     for item in ranking["ranking"]:
         validation = session.validate_countermeasure(item["strategy_id"])
@@ -114,6 +114,6 @@ def run_fixtures(session: ArtifactSession):
         "All external backends are mocks; no CAMEL/LLM inference or remediation was executed.",
     )
     session.record_provenance()
-    # Non basta produrre una decisione: devono esistere tutti gli artefatti previsti
-    # e i loro file devono corrispondere agli oggetti validati nella sessione.
+    # A decision alone is insufficient: every required artifact must exist, and its file must match
+    # the validated session object.
     return session.assert_complete()

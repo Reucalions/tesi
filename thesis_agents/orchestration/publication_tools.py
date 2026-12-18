@@ -132,8 +132,8 @@ class PublicationTools:
             schema = get_openai_tool_schema(method)
             schema["function"]["name"] = name
             return FunctionTool(method, openai_tool_schema=schema)
-        # Solo le tre pubblicazioni richiedono un adapter. Gli altri tool restano
-        # i metodi originali della medesima sessione, inclusa get_context.
+        # Only the three publication tools need adapters. Other tools, including get_context, remain
+        # the original methods on the same session.
         if name in (
             "publish_runtime_evidence",
             "publish_vulnerability_report",
@@ -160,8 +160,8 @@ class PublicationTools:
             schema = get_openai_tool_schema(method)
             schema["function"]["name"] = name
             parameters = schema["function"]["parameters"]
-            # Espone direttamente l'oggetto del payload. CAMEL 0.2.90 omette la
-            # descrizione sui $ref; manteniamo i $defs per i modelli annidati.
+            # Expose the payload object directly. CAMEL 0.2.90 omits descriptions on $ref entries;
+            # retain $defs for nested models.
             reference = parameters["properties"]["payload"]["$ref"]
             parameters["properties"]["payload"] = {
                 **parameters["$defs"][reference.rsplit("/", 1)[-1]],

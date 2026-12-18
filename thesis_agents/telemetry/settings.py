@@ -14,7 +14,7 @@ class StaticSource(BaseModel):
 
 
 class TelemetryHTTPSettings(MCPSettings):
-    # Riusa solo validazione URL, timeout e header; il client non parla MCP.
+    # Reuse only URL, timeout, and header validation; this client does not speak MCP.
     transport: Literal["http"] = "http"
     expected_kind: Literal["otel-file-gateway-v1"] = "otel-file-gateway-v1"
     source_id: Identifier

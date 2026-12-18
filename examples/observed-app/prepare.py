@@ -75,7 +75,7 @@ def inspect_sources(export, sbom, started_at, finished_at, *, component="log4j-c
         package_name=title,
         start_time=started_at,
         end_time=finished_at,
-        # Policy esplicita della demo: nessun attuatore di mitigazione disponibile.
+        # Explicit demo policy: no mitigation actuator is available.
         available_capabilities=[],
         prohibited_actions=[],
     )
@@ -127,7 +127,8 @@ def prepare(output, *, skip_build=False, component="log4j-core", dependency_vers
                 timeout=600,
             )
     target = PROJECT / "target"
-    # Copia immutabile della build eseguita, non soltanto una SBOM generata in passato.
+    # Keep an immutable copy of the executed build rather than relying on a previously generated
+    # SBOM.
     for original, name in (
         (target / "bom.json", "sbom.cdx.json"),
         (target / "observed-app-1.0.0.jar", "application.jar"),

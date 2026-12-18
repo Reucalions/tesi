@@ -100,7 +100,7 @@ class BackendSettings(BaseModel):
     @field_validator("vulnerability", "ranking", "semantic", "provenance", mode="before")
     @classmethod
     def legacy_local_profile(cls, value):
-        # I profili del primo incremento usavano una stringa per i tre tool strategici.
+        # Early profiles represented the three strategic tools as strings.
         return {"transport": "local-mock"} if value == "local-mock" else value
 
     def remote_backends(self) -> dict[str, MCPConnectionSettings]:
@@ -135,7 +135,7 @@ def connect_backends(session, settings: BackendSettings | None):
     if settings is None:
         yield
         return
-    # La modalità fixtures resta indipendente dalla rete, anche con un profilo esplicito.
+    # Fixture mode stays independent of network services, even with an explicit profile.
     remote = settings.remote_backends()
     telemetry_http = isinstance(settings.telemetry, TelemetryHTTPSettings)
     supply_chain_http = isinstance(settings.countermeasure_input, SupplyChainHTTPSettings)
@@ -168,7 +168,7 @@ def connect_backends(session, settings: BackendSettings | None):
         yield
         return
 
-    # Import differiti: il percorso locale non carica lo stack HTTP MCP.
+    # Deferred imports keep the local path from loading the MCP HTTP stack.
     from thesis_agents.mcp.client import MCPClient
     from thesis_agents.tools.cti_mcp import CTIVulnerabilityTool, cti_contracts
     from thesis_agents.tools.evidence_strategic_mcp import (
@@ -253,8 +253,8 @@ def connect_backends(session, settings: BackendSettings | None):
                     "semantic": MCPSemanticTool,
                 }[name](client)
             adapters[name] = adapter
-        # Pubblica la configurazione solo dopo la discovery di tutti i servizi;
-        # ExitStack chiude anche i precedenti se una connessione successiva fallisce.
+        # Publish configuration only after discovering every service. ExitStack also closes earlier
+        # connections if a later connection fails.
         for name, adapter in adapters.items():
             setattr(session, f"{name}_tool", adapter)
         yield

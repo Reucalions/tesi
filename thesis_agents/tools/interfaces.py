@@ -1,8 +1,7 @@
-# Contratti dei backend esterni al ragionamento generativo degli agenti.
-# Protocol definisce una compatibilità strutturale: un adapter può soddisfare
-# l'interfaccia implementando il metodo richiesto, senza ereditarne la classe.
-# Le firme sono indicazioni di tipo, non implementazioni né controlli runtime;
-# ArtifactSession applica i controlli sui risultati ricevuti dai backend.
+# Backend contracts outside the agents' generative reasoning. Protocol defines structural
+# compatibility: an adapter can implement the required method without inheriting the interface
+# class. Signatures provide typing rather than implementations or runtime checks; ArtifactSession
+# validates backend results.
 from typing import Protocol, runtime_checkable
 
 from thesis_agents.schemas import (
@@ -29,8 +28,8 @@ class SupplyChainTool(Protocol):
 
 
 class VulnerabilityTool(Protocol):
-    # Ingresso: un'osservazione software già pubblicata, con riferimento all'evidenza.
-    # Uscita: finding correlati oppure indicazione che il backend non copre il caso.
+    # Input: a published software observation with its evidence reference. Output: correlated
+    # findings or an explicit indication that the case is unsupported.
     def lookup_vulnerabilities(self, software: SoftwareObservation) -> LookupResult: ...
 
 
@@ -44,20 +43,20 @@ class RuntimeVulnerabilityTool(Protocol):
 
 
 class RankingTool(Protocol):
-    # Riceve il grafo completo e restituisce un ordine deterministico di strategie.
-    # Un futuro adapter può incapsulare più chiamate MCP dietro questa singola firma.
+    # Receive the full graph and return a deterministic strategy order. A future adapter may
+    # encapsulate several MCP calls behind this signature.
     def rank_graph(self, graph: ArgumentationGraph) -> RankingResult: ...
 
 
 class SemanticTool(Protocol):
-    # Controlla una candidata alla volta usando evidence, report e policy del caso.
-    # Non sceglie il candidato successivo: è il flusso strategico a gestire il fallback.
+    # Check one candidate against evidence, report, and scenario policy. Strategic control handles
+    # fallback and chooses the next candidate.
     def validate_countermeasure(
         self, strategy: CountermeasureCandidate, context: DecisionContext
     ) -> SemanticValidationResult: ...
 
 
 class ProvenanceTool(Protocol):
-    # Persiste il record già costruito e restituisce una ricevuta. Nel mock la
-    # ricevuta conferma una scrittura locale, non una transazione su un ledger.
+    # Persist an already constructed record and return a receipt. A mock receipt confirms a local
+    # write, not a ledger transaction.
     def record_provenance(self, record: ProvenanceRecord) -> dict: ...

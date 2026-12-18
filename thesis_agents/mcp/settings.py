@@ -30,7 +30,7 @@ class MCPSettings(BaseModel):
             or parsed.fragment
         ):
             raise ValueError("MCP richiede un URL HTTP(S) senza credenziali, query o fragment")
-        # Verifica anche l'intervallo della porta prima di aprire una connessione.
+        # Validate the port range before opening a connection.
         _ = parsed.port
         return value
 
@@ -104,7 +104,7 @@ class MCPStdioSettings(BaseModel):
 
     @property
     def endpoint(self) -> str:
-        # Argomenti e valori d'ambiente non entrano negli eventi di audit.
+        # Keep process arguments and environment values out of audit events.
         return f"stdio:{Path(self.command).name}"
 
 

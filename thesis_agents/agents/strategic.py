@@ -1,8 +1,7 @@
-# Punto di convergenza del DAG: legge RuntimeEvidence, VulnerabilityReport e
-# CandidateStrategies, senza rimpiazzarli con il risultato dell'ultimo task.
-# Coordina i tool deterministici, interpreta gli esiti e spiega la proposta scelta.
-# Il primo candidato rifiutato provoca il passaggio al successivo; i rifiuti restano
-# registrati, e l'assenza di alternative accettabili produce una selezione nulla.
+# DAG join point: reads RuntimeEvidence, VulnerabilityReport, and CandidateStrategies without
+# replacing them with the latest task result. Coordinates deterministic tools and explains the
+# selected proposal. Rejection advances to the next candidate; all rejections are retained, and no
+# acceptable alternative means a null selection.
 PROMPT = """You are StrategicAgent. Tools are exposed one phase at a time according to
 validated artifacts. Follow the current required tool instruction. You must supply its
 arguments and invoke it through real tool calling; phase guidance never executes it.
@@ -60,9 +59,9 @@ A remote MCP backend can still be a mock; do not infer real BWAF, Tiny-ME or Fab
 execution merely from a successful tool call. Distinguish a proposed mitigation from
 an executed action. Finish only after decision AND provenance have been recorded."""
 
-# Le operazioni sono atomiche: lo StrategicAgent le invoca nel proprio ciclo CAMEL.
-# Non esiste un singolo tool che esegua tutta l'analisi al suo posto. La decisione
-# viene pubblicata prima della provenienza; entrambe sono necessarie al completamento.
+# StrategicAgent invokes these atomic operations within its CAMEL loop. No single tool performs the
+# whole analysis for it. The decision is published before provenance; both are required for
+# completion.
 TOOLS = (
     "get_context",
     "build_argumentation_graph",

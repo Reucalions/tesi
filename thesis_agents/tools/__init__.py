@@ -1,4 +1,3 @@
-# Package dei backend deterministici e delle loro interfacce.
-# I mock sono implementazioni locali dei Protocol di interfaces.py; il codice degli
-# agenti usa i tool della sessione e non deve conoscere i dettagli di questi backend.
+# Deterministic backends and their interfaces. Mocks implement the Protocols in interfaces.py
+# locally; agents use session tools without depending on backend implementation details.
 """Local implementations; external replacements implement interfaces.py."""

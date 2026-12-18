@@ -24,7 +24,7 @@ from thesis_agents.mcp.settings import MCPSettings
 def run_probe(settings: MCPSettings, software: SoftwareQuery, output_dir: Path):
     """Salva richiesta, risposta e audit; una prova fallita resta riconoscibile."""
     request = AssessmentRequest(software=software)
-    # Non sovrascrivere prove esistenti, incluse quelle fallite.
+    # Preserve existing probe evidence, including failed attempts.
     output_dir.mkdir(parents=True, exist_ok=False)
 
     def write(name, value):

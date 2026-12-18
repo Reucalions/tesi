@@ -1,7 +1,6 @@
-# Composizione della società CAMEL: quattro ruoli di dominio e agenti gestionali.
-# Questo modulo definisce chi lavora e quali dati deve attendere; i contratti e la
-# persistenza degli output restano in ArtifactSession. Il modello genera candidate,
-# mentre ranking e validazione vengono delegati ai tool registrati per ciascun ruolo.
+# Compose the CAMEL society from four domain roles and management agents. This module declares
+# workers and their dependencies; ArtifactSession owns contracts and persistence. The model
+# generates candidates, while role-specific tools handle ranking and validation.
 import logging
 
 from camel.messages import BaseMessage
@@ -28,17 +27,17 @@ from thesis_agents.orchestration.task_results import ArtifactTaskHandler
 from thesis_agents.schemas.telemetry_source import TelemetryInput
 from thesis_agents.tools.interfaces import RuntimeVulnerabilityTool
 
-# I moduli dei ruoli espongono PROMPT e TOOLS. La tabella permette di costruire
-# ChatAgent omogenei senza duplicare quattro volte configurazione e registrazione.
+# Role modules expose PROMPT and TOOLS. This table constructs consistent ChatAgent instances without
+# duplicating configuration and registration four times.
 ROLES = tuple((contract.role, contract.module) for contract in AGENT_CONTRACTS)
 
-# Queste istruzioni sono assegnazioni operative, distinte dai prompt di sistema.
-# Gli ID diventano i riferimenti stabili utilizzati dal DAG delle dipendenze.
+# Operational assignments are separate from system prompts. Task IDs become stable references in the
+# dependency DAG.
 TASKS = tuple((contract.task_id, contract.task) for contract in AGENT_CONTRACTS)
 
-# La descrizione per gli agenti gestionali deriva dalla stessa tabella della pipeline:
-# si mantiene coerente il DAG descritto nel prompt con quello configurato in CAMEL.
-# In modalità auto il modello deve tradurre queste istruzioni nella decomposizione.
+# Management-agent descriptions derive from the same pipeline table, keeping the prompt's DAG
+# consistent with CAMEL configuration. In auto mode, the model must translate these instructions
+# into task decomposition.
 DAG_INSTRUCTIONS = (
     "Preserve this data dependency DAG: "
     + "; ".join(
@@ -49,10 +48,9 @@ DAG_INSTRUCTIONS = (
     "evidence. StrategicAgent must read all three producer artifacts separately via get_context. "
 )
 
-# Regola comune: il riepilogo TaskResult serve a CAMEL, ma non è il dato di dominio
-# autorevole. Solo una pubblicazione riuscita tramite tool crea l'artefatto condiviso.
-# PROMPT e COMMON sono istruzioni eseguibili per il modello: i commenti di spiegazione
-# restano esterni alle stringhe per non cambiarne il comportamento.
+# TaskResult summaries serve CAMEL but are not authoritative domain data. Only successful tool
+# publication creates a shared artifact. PROMPT and COMMON are executable model instructions;
+# developer explanations stay outside these strings to preserve behavior.
 COMMON = """Execute this task by making real tool calls. Your FIRST action must be a
 get_context tool call with the empty arguments object {}. This tool accepts NO arguments:
 do not pass task_id, agent_id or artifact names. Read its returned artifacts and schemas
@@ -84,9 +82,9 @@ class ArtifactWorkforce(Workforce):
         self.blocked_tasks: dict[str, list[str]] = {}
 
     async def _post_ready_tasks(self):
-        # CAMEL 0.2.90 rende pronti anche i join di task falliti. Qui un fallimento
-        # definitivo non può sostituire l'artefatto richiesto dal DAG del prototipo.
-        # I tentativi intermedi non sono in _completed_tasks: il retry resta SDK.
+        # CAMEL 0.2.90 also readies joins of failed tasks. A terminal failure cannot substitute for
+        # an artifact required by this DAG. Intermediate attempts are absent from _completed_tasks,
+        # leaving retries to the SDK.
         if self.mode == WorkforceMode.PIPELINE:
             failed = {t.id for t in self._completed_tasks if t.state == TaskState.FAILED}
             changed = True
@@ -138,8 +136,8 @@ def build_workforce(
         if source_only
         else DAG_INSTRUCTIONS
     )
-    # Il coordinatore assegna i task; un clone funge da task agent e un altro da
-    # modello per eventuali nuovi worker dell'SDK. Non sono ulteriori ruoli di dominio.
+    # The coordinator assigns tasks; one clone serves as task agent and another supplies the SDK's
+    # potential new workers. These are not additional domain roles.
     management = ArtifactChatAgent(
         system_message=(
             f"Coordinate exactly {len(roles)} domain roles: "
@@ -156,8 +154,8 @@ def build_workforce(
         model=backend_factory(),
         max_iteration=12,
     )
-    # In pipeline i prerequisiti vengono forniti dal codice; in auto CAMEL decompone
-    # il task principale. Il controllo di validità degli artefatti vale in entrambi i casi.
+    # Pipeline mode supplies prerequisites in code; auto mode lets CAMEL decompose the main task.
+    # Both modes enforce artifact validity.
     workforce = ArtifactWorkforce(
         description="Thesis: acquired telemetry to validated countermeasure with configured tools",
         coordinator_agent=management,
@@ -166,20 +164,19 @@ def build_workforce(
         default_model=backend_factory(),
         mode=WorkforceMode.PIPELINE if workflow == "pipeline" else WorkforceMode.AUTO_DECOMPOSE,
         use_structured_output_handler=True,
-        # Le memorie conversazionali non sono condivise. La fonte comune esplicita
-        # è get_context, che legge gli output Pydantic dalla medesima sessione.
+        # Conversation memories are separate. get_context explicitly reads shared Pydantic outputs
+        # from the same session.
         share_memory=False,
         task_timeout_seconds=600,
-        # In CAMEL 0.2.90 max_retries conta i tentativi totali: 2 consente un solo
-        # recupero. L'handler indica gli output mancanti senza riscrivere lo stato.
+        # In CAMEL 0.2.90, max_retries counts total attempts: 2 allows one recovery. The handler
+        # identifies missing outputs without rewriting state.
         failure_handling_config={"max_retries": 2, "enabled_strategies": ["retry"]},
     )
     if current_observer() is not None:
         workforce._callbacks.append(MetricsWorkforceCallback(current_observer()))
     publications = PublicationTools(session)
-    # I tool di acquisizione sono disponibili solo quando il relativo ingresso
-    # è configurato. Un input statico viene normalizzato dall'agente, senza
-    # suggerirgli una chiamata OTel che la sessione rifiuterebbe comunque.
+    # Acquisition tools are available only when the corresponding source is configured. Static input
+    # is normalized by the agent without suggesting an OTel call the session would reject.
     acquisition_available = {
         "collect_runtime_evidence": isinstance(session.case, TelemetryInput)
         and session.telemetry_tool is not None,
@@ -189,8 +186,8 @@ def build_workforce(
         ),
     }
     for role, module in roles:
-        # Ogni ruolo riceve solo i metodi elencati nel proprio TOOLS: per esempio
-        # CountermeasureAgent non ha un tool per imporre direttamente una decisione.
+        # Each role receives only methods listed in its TOOLS. For example, CountermeasureAgent has
+        # no tool to impose a decision directly.
         prompt = (
             getattr(session, "catalog_prompt", None) if role == "CountermeasureAgent" else None
         ) or module.PROMPT
@@ -217,8 +214,8 @@ def build_workforce(
                 for name in module.TOOLS
                 if acquisition_available.get(name, True)
             ],
-            # I metodi sono associati alla stessa istanza di ArtifactSession: una
-            # pubblicazione diventa quindi leggibile dagli altri ruoli nel run.
+            # Methods are bound to the same ArtifactSession instance, so publications become
+            # readable by other roles within the run.
             max_iteration=20,
             retry_attempts=1,
             step_timeout=300,
@@ -229,14 +226,14 @@ def build_workforce(
             pool_max_size=1,
             enable_workflow_memory=False,
         )
-        # CAMEL 0.2.90 crea il SingleAgentWorker internamente. Personalizziamo solo
-        # il suo handler di TaskResult; scheduling e ciclo ChatAgent restano CAMEL.
+        # CAMEL 0.2.90 constructs SingleAgentWorker internally. Customize only its TaskResult
+        # handler; scheduling and the ChatAgent loop remain CAMEL responsibilities.
         workforce._children[-1].structured_handler = ArtifactTaskHandler(
             session, ROLE_OUTPUTS[role], ROLE_INPUTS[role]
         )
     if workflow == "pipeline":
-        # auto_depend=False disabilita l'arco implicito verso il task precedente;
-        # tutti gli archi necessari vengono dichiarati, compresi quelli convergenti.
+        # auto_depend=False disables the implicit edge to the preceding task. All required edges,
+        # including joins, are declared explicitly.
         for task_id, content in tasks:
             workforce.pipeline_add(
                 content,
@@ -267,8 +264,8 @@ def run_camel_sources(session, backend_factory, *, workflow="pipeline"):
 
 
 def run_camel(session: ArtifactSession, backend_factory, *, workflow: str = "pipeline"):
-    # Il task principale esprime l'obiettivo complessivo e il DAG; process_task
-    # delega a CAMEL assegnazione, esecuzione e gestione dei fallimenti dei worker.
+    # The main task expresses the overall goal and DAG. process_task delegates assignment,
+    # execution, and worker-failure handling to CAMEL.
     workforce = build_workforce(session, backend_factory, workflow=workflow)
     task = Task(
         id=session.run_id,
@@ -286,6 +283,6 @@ def run_camel(session: ArtifactSession, backend_factory, *, workflow: str = "pip
             "La Workforce non ha completato tutti i task; consulta gli artefatti parziali. "
             + workforce.failure_description()
         )
-    # Il successo gestionale di CAMEL non basta: si verifica anche il risultato
-    # di dominio, impedendo che un messaggio di successo mascheri output mancanti.
+    # CAMEL management success is insufficient: verify the domain result as well so a success
+    # message cannot mask missing outputs.
     return session.assert_complete()

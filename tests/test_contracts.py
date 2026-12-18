@@ -1,8 +1,6 @@
-# Test delle regole di dominio indipendenti dall'inferenza LLM.
-# Usano fixture esplicite e directory temporanee, verificando sia il percorso di
-# successo sia errori che un output generato potrebbe introdurre. Le alterazioni
-# di _artifacts presenti in alcuni test simulano corruzioni intenzionali dello stato;
-# non rappresentano un'API supportata per gli agenti o il codice applicativo.
+# Domain-rule tests independent of LLM inference. Explicit fixtures and temporary directories
+# exercise successful paths and invalid generated output. Tests that alter _artifacts intentionally
+# simulate corruption; this is not a supported API for agents or application code.
 import hashlib
 import json
 
@@ -20,8 +18,8 @@ from thesis_agents.schemas import (
 
 
 def prepare(session):
-    # Porta una sessione fino al ranking senza selezionare alcuna strategia.
-    # È il punto comune da cui molti test esercitano validazione e decisione.
+    # Prepare a session through ranking without selecting a strategy. Tests share this checkpoint
+    # when exercising validation and decision logic.
     session.publish_runtime_evidence(json_payload(fixture_evidence(session)))
     report = session.lookup_vulnerabilities()
     session.publish_vulnerability_report(json_payload(report))
@@ -31,8 +29,8 @@ def prepare(session):
 
 
 def test_full_fixture_run_and_provenance_hashes(session):
-    # Verifica l'intero contratto: strategia attesa, otto JSON validi, digest dei file
-    # e riferimenti delle attività. Il record deve dichiarare esplicitamente fixtures.
+    # Check the complete contract: expected strategy, eight valid JSON outputs, file digests, and
+    # activity references. Provenance must explicitly identify fixtures.
     decision = run_fixtures(session)
     assert decision.selected_strategy_id == "S_UPGRADE"
     assert decision.ranking[0].score == 0.875
@@ -54,8 +52,8 @@ def test_full_fixture_run_and_provenance_hashes(session):
 
 
 def test_rejected_best_candidate_falls_back(case, tmp_path):
-    # Manca una condizione dell'upgrade, non il beneficio stimato: resta primo nel
-    # ranking ma viene rifiutato semanticamente. Il secondo viene provato e selezionato.
+    # A missing upgrade prerequisite leaves its benefit unchanged: it still ranks first but fails
+    # validation. The next candidate is then checked and selected.
     case.available_capabilities.remove("maintenance_window")
     session = ArtifactSession(case, tmp_path, mode="fixtures")
     decision = run_fixtures(session)
@@ -69,8 +67,8 @@ def test_rejected_best_candidate_falls_back(case, tmp_path):
 
 
 def test_all_candidates_rejected(case, tmp_path):
-    # Senza capacità non deve comparire una selezione arbitraria. Si conservano
-    # quattro tentativi falliti per spiegare l'esito no_valid_strategy.
+    # Missing capabilities must not produce an arbitrary selection. Retain all four rejected
+    # attempts to explain no_valid_strategy.
     case.available_capabilities = []
     session = ArtifactSession(case, tmp_path, mode="fixtures")
     result = run_fixtures(session)
@@ -80,8 +78,8 @@ def test_all_candidates_rejected(case, tmp_path):
 
 
 def test_unknown_version_is_inconclusive_not_safe(case, tmp_path):
-    # Una versione fuori dalla fixture deve produrre insufficient_evidence,
-    # classifica vuota e nessuna validazione scelta; non una dichiarazione di sicurezza.
+    # A version outside fixture coverage must yield insufficient_evidence, an empty ranking, and no
+    # selected validation, rather than a safety claim.
     case.package_version = "99.0.0"
     session = ArtifactSession(case, tmp_path, mode="fixtures")
     result = run_fixtures(session)
@@ -92,16 +90,16 @@ def test_unknown_version_is_inconclusive_not_safe(case, tmp_path):
 
 
 def test_input_rejects_extra_fields_and_string_booleans(case):
-    # Controlla la rigidità del contratto: non si convertono silenziosamente stringhe
-    # in fatti booleani e non si ignorano campi non previsti nello schema.
+    # Check strict contracts: strings must not silently become Boolean facts, and unknown fields
+    # must not be ignored.
     for changes in ({"endpoint_exposed": "false"}, {"unrecognized": True}):
         with pytest.raises(ValidationError):
             StaticTelemetry.model_validate(case.model_dump() | changes)
 
 
 def test_llm_cannot_bypass_backend_prerequisites(case, tmp_path):
-    # Rimuovere dalla candidata i prerequisiti non deve rimuovere quelli obbligatori
-    # del backend: l'upgrade continua a richiedere una finestra di manutenzione.
+    # Removing candidate prerequisites must not remove mandatory backend requirements: upgrading
+    # still needs a maintenance window.
     case.available_capabilities.remove("maintenance_window")
     session = ArtifactSession(case, tmp_path, mode="fixtures")
     session.publish_runtime_evidence(json_payload(fixture_evidence(session)))
@@ -115,8 +113,8 @@ def test_llm_cannot_bypass_backend_prerequisites(case, tmp_path):
 
 
 def test_publication_immutable_and_output_not_overwritten(session):
-    # Verifica insieme retry identico, rifiuto della riscrittura e protezione di una
-    # directory già utilizzata. La prima pubblicazione resta la fonte autorevole.
+    # Check identical retries, rejection of changed publications, and protection of a used
+    # directory. The first publication remains authoritative.
     evidence = fixture_evidence(session)
     payload = evidence.model_dump_json()
     session.publish_runtime_evidence(payload)
@@ -129,8 +127,8 @@ def test_publication_immutable_and_output_not_overwritten(session):
 
 
 def test_fake_success_without_provenance_is_not_complete(session):
-    # Una decisione esistente non è una prova di completamento del run: deve esserci
-    # anche la provenienza. Il controllo finale non si basa solo sull'ultimo output.
+    # An existing decision does not establish completion; provenance is also required. The final
+    # check must not rely on the last output alone.
     prepare(session)
     session.validate_countermeasure("S_UPGRADE")
     session.publish_final_decision("S_UPGRADE", "Grounded in local tool outputs")

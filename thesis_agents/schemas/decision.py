@@ -1,6 +1,5 @@
-# Esiti della validazione e decisione finale. La selezione deve essere sostenuta
-# dai tool: il modello non può dichiarare accettata una strategia rifiutata.
-# Questi controlli interni si sommano ai confronti fra artefatti in ArtifactSession.
+# Validation outcomes and final decision. Tools must support selection: the model cannot accept a
+# rejected strategy. These local checks complement ArtifactSession's cross-artifact checks.
 from typing import Literal
 
 from pydantic import Field, StrictBool, model_validator
@@ -10,8 +9,8 @@ from .base import Identifier, Message, Text
 
 
 class SemanticValidationResult(Message):
-    # Un tentativo riguarda una sola strategia. missing_requirements elenca capacità
-    # assenti; conflicts elenca incompatibilità rilevate. backend identifica il tool.
+    # Each attempt concerns one strategy. missing_requirements lists absent capabilities, conflicts
+    # lists incompatibilities, and backend identifies the tool.
     strategy_id: Identifier
     valid: StrictBool
     status: Literal["accepted", "rejected"]
@@ -22,8 +21,8 @@ class SemanticValidationResult(Message):
 
     @model_validator(mode="after")
     def check_status(self):
-        # valid e status esprimono lo stesso esito e devono concordare. Un risultato
-        # accettato non può contemporaneamente dichiarare conflitti o requisiti mancanti.
+        # valid and status represent the same outcome and must agree. An accepted result cannot also
+        # report conflicts or missing requirements.
         if self.valid != (self.status == "accepted"):
             raise ValueError("Validation status disagrees with valid")
         if self.valid and (self.missing_requirements or self.conflicts):
@@ -32,13 +31,13 @@ class SemanticValidationResult(Message):
 
 
 class SemanticValidationReport(Message):
-    # Conserva tutti i tentativi eseguiti, anche i rifiuti che spiegano il fallback.
-    # L'ordine e l'arresto al primo successo sono imposti dalla sessione, non qui.
+    # Retain every attempted validation, including rejections explaining fallback. The session,
+    # rather than this model, enforces ordering and stopping at first acceptance.
     validations: list[SemanticValidationResult]
 
 
 class ExplanationSource(Message):
-    # JSON Pointer verso un campo dell'artefatto, non verso un riepilogo LLM.
+    # JSON Pointer to an artifact field, not to an LLM summary.
     artifact: Literal[
         "input",
         "runtime_evidence",
@@ -59,35 +58,35 @@ class ExplanationClaim(Message):
 
 
 class AgentCommentary(Message):
-    # Conserva il testo originale senza attribuirgli una verifica semantica.
+    # Retain original text without claiming semantic verification.
     text: Text
     verification: Literal["unverified"] = "unverified"
 
 
 class FinalDecision(Message):
-    # selected: proposta accettata; no_valid_strategy: tutte le alternative rifiutate;
-    # insufficient_evidence: copertura/identità insufficienti; no_findings: nessun
-    # finding nelle regole restituite e valutate. Non prova la sicurezza del software.
-    # «Selected» non esegue la contromisura.
+    # selected: an accepted proposal; no_valid_strategy: every alternative rejected;
+    # insufficient_evidence: inadequate coverage/identity; no_findings: no finding in the returned
+    # and assessed rules. These outcomes do not establish software safety. Selection does not
+    # execute the countermeasure.
     status: Literal["selected", "no_valid_strategy", "insufficient_evidence", "no_findings"]
     selected_strategy_id: Identifier | None
     ranking: list[RankedStrategy]
     semantic_validation: SemanticValidationResult | None
-    # Classifica completa e validazione della sola strategia scelta sono copiate
-    # dai tool. L'elenco di tutti i tentativi rimane in semantic_validation.json.
+    # Copy the full ranking and the selected strategy's validation from tools. All validation
+    # attempts remain in semantic_validation.json.
     evidence_ids: list[Identifier]
-    # Questi ID provengono dall'evidenza originale, non da un riepilogo del report KG.
+    # These IDs come from original evidence, not from a KG-report summary.
     explanation: Text
-    # I JSON storici restano leggibili, ma il testo legacy non diventa verificato.
+    # Historical JSON remains readable, but legacy text does not become verified.
     explanation_method: Literal["legacy-unverified", "artifact-derived-v1"] = "legacy-unverified"
     explanation_claims: list[ExplanationClaim] = Field(default_factory=list)
     agent_commentary: AgentCommentary | None = None
 
     @model_validator(mode="after")
     def check_selection(self):
-        # La verifica locale richiede una validazione accettata per lo stesso ID
-        # presente in classifica. La sessione controlla in più che sia il primo
-        # candidato accettato in ordine e che tutti gli input originali esistano.
+        # Local validation requires an accepted result for the same ranked ID. The session
+        # additionally checks that it is the first accepted candidate in order and that every
+        # original input exists.
         if self.status == "selected":
             if not self.semantic_validation or not self.semantic_validation.valid:
                 raise ValueError("Selection requires accepted semantic validation")

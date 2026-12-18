@@ -130,6 +130,7 @@ def preflight_real(profile, case):
     """Local/configuration checks only; no live availability probe or implicit deployment."""
     if not isinstance(profile.sources.telemetry, TelemetryHTTPSettings):
         raise ValueError("Real mode requires acquired telemetry")
+    # Input capabilities and backend policy must describe the same operational context.
     if set(case.available_capabilities) != set(profile.validation.available_capabilities) or set(
         case.prohibited_actions
     ) != set(profile.validation.prohibited_actions):
@@ -276,6 +277,7 @@ def _run_real(
         save()
 
         def source_validator(name):
+            # Pin the first validated publication so later DAG checks also detect file replacement.
             snapshot = []
 
             def validate():

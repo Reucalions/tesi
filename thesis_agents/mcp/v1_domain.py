@@ -1,8 +1,7 @@
 """Contratti wire v1 congelati prima dell'adapter cve2owl: non estenderli implicitamente."""
 
-# Contratti del lookup e del report pubblicato da VulnerabilityAgent.
-# Le CVE sono correlate all'evidenza originale tramite ID; il report non ingloba
-# RuntimeEvidence e non ne diventa il sostituto per gli agenti successivi.
+# Lookup and report contracts published by VulnerabilityAgent. CVEs refer to original evidence by
+# ID; the report neither embeds nor replaces RuntimeEvidence for downstream agents.
 from typing import Annotated, Literal
 
 from pydantic import Field, StrictBool, model_validator
@@ -27,38 +26,38 @@ class RuntimeEvidence(Message):
 
 
 class VulnerabilityFinding(Message):
-    # La regex controlla la forma dell'identificatore CVE, non la sua esistenza.
+    # The regex checks CVE identifier syntax, not whether the identifier exists.
     cve_id: Annotated[str, Field(pattern=r"^CVE-\d{4}-\d{4,}$")]
     package: Text
     observed_version: Text
     cvss: Annotated[float, Field(ge=0, le=10, allow_inf_nan=False)]
-    # CVSS usa la scala 0..10; confidence invece la scala 0..1. CWE identifica
-    # categorie di debolezza. I valori del mock sono fixture, non una misura live.
+    # CVSS uses a 0..10 scale; confidence uses 0..1. CWE identifies weakness categories. Mock values
+    # are fixtures, not live measurements.
     cwe: list[Text]
     confidence: UnitScore
     evidence_ids: list[Identifier] = Field(min_length=1)
-    # Il collegamento alle osservazioni e la fonte spiegano da dove arriva il finding.
+    # Observation references and source metadata explain where the finding came from.
     source: Text
 
 
 class LookupResult(Message):
-    # Risposta del backend prima della pubblicazione del report. «unsupported»
-    # significa che il mock non copre il caso, non che il software è privo di CVE.
+    # Backend response before report publication. 'unsupported' means the mock does not cover this
+    # case, not that the software has no CVEs.
     status: Literal["matched", "unsupported"]
     vulnerabilities: list[VulnerabilityFinding]
 
 
 class VulnerabilityReport(Message):
-    # Output pubblico dell'agente: aggiunge l'identità del servizio alla risposta
-    # del lookup. I finding restano quelli del tool, verificati da ArtifactSession.
+    # Public agent output adds service identity to the lookup response. Findings remain those
+    # returned by the tool and checked by ArtifactSession.
     asset_id: Identifier
     lookup_status: Literal["matched", "unsupported"]
     vulnerabilities: list[VulnerabilityFinding]
 
     @model_validator(mode="after")
     def check_findings(self):
-        # Evita CVE duplicate e stati contraddittori: matched richiede almeno un
-        # finding, mentre unsupported deve avere una lista vuota.
+        # Reject duplicate CVEs and contradictory states: matched requires at least one finding,
+        # while unsupported requires an empty list.
         require_unique([v.cve_id for v in self.vulnerabilities], "CVE IDs")
         if (self.lookup_status == "matched") != bool(self.vulnerabilities):
             raise ValueError("Matched reports require findings; unsupported reports must be empty")

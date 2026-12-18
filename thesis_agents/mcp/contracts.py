@@ -35,7 +35,7 @@ class LookupRequest(Message):
 
 
 class LookupResponse(Message):
-    # Il trasporto è reale anche se il servizio dichiara un backend mock.
+    # The transport is real even when the service declares a mock backend.
     contract: Literal["vulnerability-lookup-v1"]
     backend_kind: Literal["mock", "real"]
     backend: Text
@@ -73,8 +73,8 @@ class ProvenanceRequest(Message):
 class RemoteResponse(Message):
     backend_kind: Literal["mock", "real"]
     backend: Text
-    # Lega la risposta all'intero input, incluse policy e pesi, non soltanto agli ID.
-    # È una dichiarazione del servizio verificata dal client, non una firma/prova.
+    # Bind the response to the entire input, including policies and weights, rather than IDs alone.
+    # This is a service assertion checked by the client, not a signature or proof.
     request_sha256: SHA256
 
 

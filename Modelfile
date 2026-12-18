@@ -1,6 +1,6 @@
-# Riusa i pesi Qwen già presenti in Ollama; nessuna credenziale cloud.
+# Reuse Qwen weights already available in Ollama; no cloud credentials are needed.
 FROM qwen3:4b-instruct
-# Gli schemi Pydantic e gli artefatti richiedono spazio nel contesto del modello.
+# Pydantic schemas and artifacts require room in the model's context window.
 PARAMETER num_ctx 16384
-# Riduce la variabilità; non garantisce esecuzioni identiche.
+# Reduce variability without guaranteeing identical executions.
 PARAMETER temperature 0

@@ -67,7 +67,7 @@ class StrategicToolPolicy(ResponseTerminator):
     def is_terminated(self, messages):
         if self.next_tool() is None:
             return True, "All strategic artifacts published"
-        # Un solo recupero in-sessione per una risposta testuale prematura.
-        # Alla seconda il normale ArtifactTaskHandler respinge l'incompletezza.
+        # Allow one in-session recovery for a premature text response. A second occurrence is
+        # rejected as incomplete by the normal ArtifactTaskHandler.
         self.premature_responses += 1
         return self.premature_responses >= 2, "Required strategic publications still missing"

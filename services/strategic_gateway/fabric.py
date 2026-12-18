@@ -51,7 +51,7 @@ def validate_ranking(ranking, graph):
         names.append(entry["name"])
     if len(names) != len(set(names)) or set(names) != strategies:
         raise FabloError("Native ranking differs from stored strategies")
-    # Conserva spiegazioni, ordine e scala del motore originale.
+    # Preserve the original engine's explanations, ordering, and score scale.
     return ranking
 
 
@@ -83,7 +83,7 @@ class FabricGateway:
     def __init__(self, client):
         self.client = client
         self.settings = client.settings
-        # Serializza i cicli scrittura/rilettura di questo processo.
+        # Serialize this process's write/readback cycles.
         self.lock = RLock()
 
     def response(self, operation, request, chaincode, result, *, written=False):
@@ -108,8 +108,8 @@ class FabricGateway:
     def store_graph(self, request: StoreGraphRequest):
         graph = request.graph.model_dump(mode="json", by_alias=True)
         with self.lock:
-            # ID content-addressed: il caller non può sovrascrivere uno stesso caso
-            # con un grafo diverso. Il chaincode storico rimane invariato.
+            # Content-addressed IDs prevent callers from replacing a case with a different graph.
+            # The historical chaincode stays unchanged.
             expected = f"graph:{digest(graph)}"
             if request.graph_id != expected:
                 raise ValueError("Native graph_id must be graph:<canonical graph SHA-256>")
@@ -203,8 +203,8 @@ class FabricGateway:
         if request.ontology_key != request.content_key():
             raise ValueError("Ontology analysis key must bind its content and both individuals")
         with self.lock:
-            # AnalyzeOntology richiede una seconda codifica Base64: REST decodifica
-            # il transient e il chaincode decodifica nuovamente il suo contenuto.
+            # AnalyzeOntology requires a second Base64 encoding: REST decodes the transient field,
+            # and chaincode decodes its contents again.
             ontology = base64.b64encode(request.ontology.encode())
             transient = {"ontology": base64.b64encode(ontology).decode()}
             result = self.client.call(

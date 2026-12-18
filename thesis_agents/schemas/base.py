@@ -1,28 +1,27 @@
-# Tipi e regole comuni a tutti i contratti di dominio. Non dipende da CAMEL:
-# gli stessi modelli possono essere usati da test, tool locali o futuri adapter.
+# Types and rules shared by all domain contracts, independent of CAMEL. Tests, local tools, and
+# future adapters can use the same models.
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
-# Annotated associa a un tipo Python i vincoli che Pydantic applica ai valori.
-# Identifier ammette ID leggibili come E1, S_UPGRADE e graph:<run>, senza spazi.
+# Annotated associates a Python type with constraints enforced by Pydantic. Identifier accepts
+# readable IDs such as E1, S_UPGRADE, and graph:<run>, without spaces.
 Identifier = Annotated[str, Field(min_length=1, pattern=r"^[A-Za-z0-9_.:-]+$")]
-# Text richiede almeno un carattere; non controlla il significato della frase.
+# Text requires at least one character; it does not check the sentence's meaning.
 Text = Annotated[str, Field(min_length=1)]
-# Le stime devono essere finite e normalizzate: NaN e infinito renderebbero
-# ambiguo il confronto e l'ordinamento delle strategie.
+# Estimates must be finite and normalized: NaN and infinity would make strategy comparison and
+# ordering ambiguous.
 UnitScore = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
 
 
 class Message(BaseModel):
-    # extra="forbid" intercetta anche campi inventati dal modello.
-    # validate_assignment ricontrolla le assegnazioni ai campi, ma non rende
-    # immutabili le liste annidate: la sessione usa copie profonde per isolarle.
+    # extra='forbid' also catches fields invented by the model. validate_assignment rechecks field
+    # assignments but does not freeze nested lists; the session isolates them with deep copies.
     model_config = ConfigDict(extra="forbid", validate_assignment=True)
 
 
 def require_unique(values: list[str], label: str) -> None:
-    # Un set elimina i duplicati: una lunghezza diversa segnala collisioni di ID.
-    # Il nome del campo nel messaggio rende l'errore utilizzabile anche dall'agente.
+    # A set removes duplicates, so a different length reveals ID collisions. Naming the field in the
+    # error also makes it useful to the agent.
     if len(values) != len(set(values)):
         raise ValueError(f"Duplicate {label}")
